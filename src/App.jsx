@@ -37,7 +37,20 @@ const TODAS_ACTIVAS = [...PREGUNTAS_ACTIVAS, ...REALES_ACTIVAS];
 // Repaso espaciado: solo entran los temas que tienen alguna pregunta en el reparto estimado de
 // Pamplona. Los fallos de los demás siguen saliendo en las sesiones de su bloque y en «Repasar mis fallos» (en «Más modos»).
 const entraEnRepaso = (tema) => (REPARTO_PAMPLONA[tema] || 0) > 0;
-const ACTIVAS_REPASO = TODAS_ACTIVAS.filter((q) => entraEnRepaso(q.tema));
+// Variantes de fallos: preguntas nuevas sobre el mismo artículo que una pregunta fallada (campo
+// variante_de con el id de la original). No entran solas en el repaso ni en el simulacro: cuando a la
+// original le toca repaso sale, en su lugar, la versión que menos has visto, y el resultado cuenta para
+// la original. Así el repaso obliga a saber la regla y no a recordar la pregunta.
+const VARIANTES = new Map();
+for (const q of TODAS_ACTIVAS) {
+  if (!q.variante_de) continue;
+  if (!VARIANTES.has(q.variante_de)) VARIANTES.set(q.variante_de, []);
+  VARIANTES.get(q.variante_de).push(q);
+}
+const ACTIVAS_REPASO = TODAS_ACTIVAS.filter((q) => entraEnRepaso(q.tema) && !q.variante_de);
+// Las preguntas ya vistas salen con las opciones barajadas, para que no sirva acordarse de la posición.
+// No se barajan las que tienen opciones que dependen del orden («Todas…», «Ninguna…», «a) y c)…»).
+const DEPENDE_ORDEN = /anteriores|todas (las|ellas|son)|ninguna (de|es)|ambas|las dos|[a-d]\)\s*(y|e|o)\s*[a-d]\)/i;
 // Todas las preguntas, también retiradas y repetidas, para ver tandas antiguas.
 const PREGUNTA_POR_ID = new Map([...PREGUNTAS, ...REALES].map((q) => [q.id, q]));
 const realesDeExamen = (codigo) =>
@@ -1585,9 +1598,15 @@ const preguntasAprendido = BANCO.filter(
 // del día, con más peso para lo no visto, lo fallado y los temas que más caen. Todo mezclado.
 const seleccionHoy = () => {
   const cupo = Math.min(vencidasHoy.length, Math.round(numHoy * 0.6));
-  const repaso = vencidasHoy.slice(0, cupo);
-  const usados = new Set(repaso.map((q) => q.id));
-  const delBloque = TODAS_ACTIVAS.filter((q) => bloque.temas.includes(q.tema) && !usados.has(q.id));
+  const vistasDe = (x) => Number(state.preguntas?.[x.id]?.vistas) || 0;
+  // Entre la original y sus variantes, la que menos veces ha salido (a igualdad, una variante).
+  const elegirVersion = (q) => {
+    const vs = VARIANTES.get(q.id);
+    return vs && vs.length ? [...vs, q].reduce((m, x) => (vistasDe(x) < vistasDe(m) ? x : m)) : q;
+  };
+  const repaso = vencidasHoy.slice(0, cupo).map(elegirVersion);
+  const usados = new Set(repaso.flatMap((q) => [q.id, q.variante_de].filter(Boolean)));
+  const delBloque = TODAS_ACTIVAS.filter((q) => bloque.temas.includes(q.tema) && !q.variante_de && !usados.has(q.id));
   const nuevas = seleccionarAdaptativas(delBloque, state.preguntas, state.falladas, numHoy - repaso.length,
     (t) => 0.5 + (REPARTO_PAMPLONA[t] || 0) / 4);
   return intercalar([...repaso, ...nuevas]);
@@ -1605,11 +1624,11 @@ const seleccionPamplona = () => {
   const elegidas = [];
   for (const [t, n] of Object.entries(REPARTO_PAMPLONA)) {
     if (!n) continue;
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => q.tema === t), n));
+    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => q.tema === t && !q.variante_de), n));
   }
   if (elegidas.length < 100) {
     const usados = new Set(elegidas.map((q) => q.id));
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => !usados.has(q.id) && (REPARTO_PAMPLONA[q.tema] || 0) > 0), 100 - elegidas.length));
+    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => !usados.has(q.id) && !q.variante_de && (REPARTO_PAMPLONA[q.tema] || 0) > 0), 100 - elegidas.length));
   }
   return intercalar(elegidas);
 };
@@ -1649,7 +1668,9 @@ const iniciar = () => {
 
   const seleccion = seleccionBase.map((q) => ({
     ...q,
-    _order: ordenOpciones(q),
+    _order: modo !== "examenreal" && (Number(state.preguntas?.[q.id]?.vistas) || 0) > 0 && !(q.o || []).some((x) => DEPENDE_ORDEN.test(x))
+      ? shuffle(ordenOpciones(q))
+      : ordenOpciones(q),
   }));
   
     setPool(seleccion);
@@ -1730,8 +1751,11 @@ const iniciar = () => {
       // (si fue suerte, se fallará en la siguiente vuelta y volverá a empezar).
       const suerte = r.ok && conf[i] === "ciegas";
       const t = next.temas[r.tema] || { vistas: 0, aciertos: 0, fallos: 0 }; t.vistas += 1;
-      if (r.ok) { t.aciertos += 1; next.falladas = next.falladas.filter((x) => x !== r.id); }
-      else if (!r.blank) { t.fallos += 1; next.falladas = [...next.falladas.filter((x) => x !== r.id), r.id]; }
+      // Una variante cuenta para su original en la lista de fallos y en el repaso.
+      const original = pool[i]?.variante_de || null;
+      const idFallos = original || r.id;
+      if (r.ok) { t.aciertos += 1; next.falladas = next.falladas.filter((x) => x !== idFallos); }
+      else if (!r.blank) { t.fallos += 1; next.falladas = [...next.falladas.filter((x) => x !== idFallos), idFallos]; }
       next.temas[r.tema] = t;
       const pq = next.preguntas[r.id] || { vistas: 0, aciertos: 0, fallos: 0, ultima: null };
       const repaso = siguienteRepaso(pq, suerte ? "suerte" : r.ok ? "ok" : r.blank ? "blanco" : "fallo");
@@ -1744,6 +1768,11 @@ const iniciar = () => {
         caja: repaso.caja,
         proxima: repaso.proxima,
       };
+      if (original) {
+        const po = next.preguntas[original] || { vistas: 0, aciertos: 0, fallos: 0, ultima: null };
+        const ro = siguienteRepaso(po, suerte ? "suerte" : r.ok ? "ok" : r.blank ? "blanco" : "fallo");
+        next.preguntas[original] = { ...po, caja: ro.caja, proxima: ro.proxima };
+      }
     });
     // Seguridad: aciertos y fallos según lo seguro que ibas (los blancos no cuentan).
     const confianza = { ...(state.confianza || {}) };
@@ -2103,6 +2132,7 @@ next.sesiones = [
     );
   }
   if (fase === "run" && cur) {
+    const barajada = cur._order.some((o, k) => o !== k);
     return (
       <Ficha codigo={`${cur.tema} · ${temaTitulo(cur.tema)}`} titulo={`Pregunta ${idx + 1} / ${pool.length}`}>
         <p style={{ ...p, fontWeight: 600, fontSize: 16 }}>{cur.q}</p>
@@ -2115,7 +2145,8 @@ next.sesiones = [
               <button key={shownIdx} onClick={() => !shown && setSel(shownIdx)} disabled={shown} className="opt"
                 style={{ textAlign: "left", padding: "12px 14px", background: bg, border: `1.5px solid ${border}`, borderRadius: 4, cursor: shown ? "default" : "pointer", fontFamily: SANS, fontSize: 14.5, color: C.ink, display: "flex", gap: 10, lineHeight: 1.45 }}>
                 <span style={{ fontFamily: MONO, fontWeight: 700, color: shown && isC ? C.ok : C.ink2 }}>{String.fromCharCode(97 + shownIdx)})</span>
-                <span>{cur.o[origIdx]}</span>
+                <span style={{ flex: 1 }}>{cur.o[origIdx]}</span>
+                {shown && barajada && <span style={{ fontFamily: MONO, fontSize: 10, color: C.ink2, alignSelf: "center", whiteSpace: "nowrap" }}>orig. {String.fromCharCode(97 + origIdx)})</span>}
               </button>
             );
           })}
@@ -2124,6 +2155,7 @@ next.sesiones = [
         {shown && (
           <div style={{ borderLeft: `3px solid ${C.slate}`, padding: "8px 14px", background: C.card, margin: "4px 0 16px" }}>
             <div style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: 1, color: C.slate, marginBottom: 4 }}>EXPLICACIÓN</div>
+            {barajada && <p style={{ ...pSmall, margin: "0 0 6px", fontStyle: "italic" }}>Como ya la habías visto, las opciones salen barajadas. La explicación usa las letras originales (las de «orig.»).</p>}
             <p style={{ ...pSmall, margin: 0 }}>{cur.exp}</p>
             {(sel === null || cur._order[sel] !== cur.c) && <ApuntarRegla key={cur.id} q={cur} state={state} persist={persist} />}
           </div>
@@ -2254,14 +2286,17 @@ next.sesiones = [
           const fuera = rs.filter((r, i) => !r.ok && !enCola(i)).length;
           const suertes = rs.filter((r, i) => r.ok && conf[i] === "ciegas" && enCola(i)).length;
           if (!(fallosCola + suertes + fuera)) return null;
-          const partes = [fallosCola ? `Los ${fallosCola} fallos y blancos` : "", suertes ? `${fallosCola ? "y los" : "Los"} ${suertes} aciertos que marcaste a ciegas` : ""].filter(Boolean).join(" ");
+          const txtFallos = fallosCola === 1 ? "El fallo o blanco" : `Los ${fallosCola} fallos y blancos`;
+          const txtSuerte = suertes === 1 ? `${fallosCola ? "y el" : "El"} acierto que marcaste a ciegas` : `${fallosCola ? "y los" : "Los"} ${suertes} aciertos que marcaste a ciegas`;
+          const partes = [fallosCola ? txtFallos : "", suertes ? txtSuerte : ""].filter(Boolean).join(" ");
+          const unoSolo = fallosCola + suertes === 1;
           const notaFuera = fuera ? ` ${fuera === 1 ? "Un fallo es" : `${fuera} fallos son`} de temas que no tienen preguntas en el reparto estimado: no ${fuera === 1 ? "entra" : "entran"} en el repaso, pero te ${fuera === 1 ? "saldrá" : "saldrán"} en las sesiones de su bloque.` : "";
-          return <p style={{ ...pSmall, marginBottom: 14 }}>{partes ? `${partes} vuelven mañana en la sesión de hoy. Cada vez que los aciertes cuando les toque, también marcando dudo, se espacian más: 3, 7, 14 y 30 días. No hace falta repetirlos ahora: lo que los fija es recordarlos esos días, cuando ya se te empiezan a olvidar.` : ""}{notaFuera}</p>;
+          return <p style={{ ...pSmall, marginBottom: 14 }}>{partes ? `${partes} ${unoSolo ? "vuelve" : "vuelven"} mañana en la sesión de hoy. Cada vez que ${unoSolo ? "la aciertes cuando le toque" : "los aciertes cuando les toque"}, también marcando dudo, se espacian más: 3, 7, 14 y 30 días. No hace falta repetirlos ahora: lo que los fija es recordarlos esos días, cuando ya se te empiezan a olvidar.` : ""}{notaFuera}</p>;
         })()}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button className="cta" style={ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>
           {f + b > 0 && <button className="cta" style={ctaGhost} onClick={() => {
-            const falladas = pool.filter((q, i) => !rs[i].ok);
+            const falladas = pool.filter((q, i) => !rs[i].ok).map((q) => ({ ...q, _order: ordenOpciones(q) }));
             setCola(shuffle(falladas)); setSelRep(null); setShownRep(false); setRondaRep({ total: falladas.length, intentos: 0 }); setFase("repite");
           }}>Repetir los {f + b} fallos ahora (opcional)</button>}
         </div>
