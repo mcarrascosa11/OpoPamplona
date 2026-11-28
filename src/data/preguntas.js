@@ -86,6 +86,8 @@ import E56 from "./preguntas/E56.js";
 import E57 from "./preguntas/E57.js";
 import E58 from "./preguntas/E58.js";
 import E59 from "./preguntas/E59.js";
+// Variantes de fallos (preguntas nuevas sobre los artículos que más se fallan): src/data/variantes.js
+import { VARIANTES } from "./variantes.js";
 
 export const PREGUNTAS = [
   ...G1,
@@ -160,4 +162,5 @@ export const PREGUNTAS = [
   ...E57,
   ...E58,
   ...E59,
+  ...VARIANTES,
 ];
