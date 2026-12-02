@@ -50,9 +50,10 @@ import ATNAV25 from "./reales/ATNAV25.js";
 import ATUPNA25 from "./reales/ATUPNA25.js";
 import ATNAV23 from "./reales/ATNAV23.js";
 import ATNAV20 from "./reales/ATNAV20.js";
+import { EXPLICACIONES_REALES, RETIRADAS_REALES } from "./explicacionesReales.js";
 
 // Primero Navarra, después los de arquitecto técnico de Navarra y al final el resto; dentro de cada grupo, del más reciente al más antiguo.
-export const EXAMENES_REALES = [
+const EXAMENES = [
   { codigo: "NAV26", titulo: "Gobierno de Navarra · Oposición · 7-3-2026", grupo: "Navarra", preguntas: NAV26 },
   { codigo: "ZIZ26", titulo: "Ayuntamiento de Zizur Mayor · 31-1-2026", grupo: "Navarra", preguntas: ZIZ26 },
   { codigo: "NAV26L", titulo: "Gobierno de Navarra · Listas · 14-1-2026", grupo: "Navarra", preguntas: NAV26L },
@@ -85,5 +86,13 @@ export const EXAMENES_REALES = [
   { codigo: "CAM19", titulo: "Comunidad de Madrid · 18-5-2019", grupo: "Otras administraciones", preguntas: CAM19 },
   { codigo: "MAD18", titulo: "Ayuntamiento de Madrid · 30-6-2018", grupo: "Otras administraciones", preguntas: MAD18 },
 ];
+
+// Explicación completa y retiradas de la revisión de diciembre de 2026 (src/data/explicacionesReales.js).
+const ajustar = (q) => {
+  if (RETIRADAS_REALES[q.id]) return { ...q, estado: "retirada", motivo: RETIRADAS_REALES[q.id] };
+  const extra = EXPLICACIONES_REALES[q.id];
+  return extra ? { ...q, exp: `${q.exp} ${extra}` } : q;
+};
+export const EXAMENES_REALES = EXAMENES.map((e) => ({ ...e, preguntas: e.preguntas.map(ajustar) }));
 
 export const REALES = EXAMENES_REALES.flatMap((e) => e.preguntas);
