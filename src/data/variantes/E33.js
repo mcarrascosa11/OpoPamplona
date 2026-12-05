@@ -43,4 +43,18 @@ export default [
     "c": 2,
     "exp": "Decreto Foral Legislativo 1/2017, art. 230.2: «Los ingresos obtenidos mediante enajenación de terrenos y sustitución del aprovechamiento correspondiente a la Administración por su equivalente metálico, se destinarán a la conservación y ampliación del patrimonio municipal del suelo o a las siguientes finalidades», entre ellas la de la letra d): «Operaciones de iniciativa pública de rehabilitación, renovación o regeneración urbanas, así como ayudas a la iniciativa privada con la misma finalidad». Por eso la c) es correcta. La a) no figura en la lista: los gastos de elaboración de los instrumentos de planeamiento y gestión urbanística son un destino de los ingresos del Banco Foral de Suelo Público (art. 236.3), no de los del patrimonio municipal del suelo. La b) incumple la condición de la letra c): los equipamientos colectivos u otras instalaciones de uso público municipal han de ser «promovidos por las Administraciones públicas o sus sociedades instrumentales». La d) cambia el destino de la letra f), que es la «Compra y/o rehabilitación de edificios para vivienda protegida o equipamiento público», no para vivienda libre."
   },
+  {
+    "id": "E33-F04",
+    "tema": "E33",
+    "variante_de": "E33-14",
+    "q": "Señale la respuesta INCORRECTA en relación con el procedimiento que permite delimitar, al margen del planeamiento territorial y urbanístico, zonas en las que las transmisiones de terrenos y edificaciones queden sometidas a los derechos de tanteo y retracto, conforme a lo establecido en el artículo 242.2 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo:",
+    "o": [
+      "La aprobación inicial corresponde, mediante orden foral, al titular del Departamento competente en ordenación del territorio y urbanismo.",
+      "Tras la aprobación inicial se abre información pública durante veinte días, con audiencia de las entidades locales afectadas.",
+      "La Comisión de Ordenación del Territorio emite su informe sobre las alegaciones presentadas en la información pública.",
+      "La aprobación que pone fin al procedimiento corresponde al Gobierno de Navarra y se adopta mediante decreto foral."
+    ],
+    "c": 1,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 242.2: la delimitación de las zonas podrá efectuarse con arreglo al siguiente procedimiento: «a) Aprobación inicial por orden foral del titular del Departamento competente en materia de ordenación del territorio y urbanismo. b) Información pública durante un mes y audiencia de las entidades locales afectadas. c) Informe de la Comisión de Ordenación del Territorio sobre las alegaciones presentadas. d) Aprobación mediante decreto foral del Gobierno de Navarra». La b) es la INCORRECTA: la información pública dura un mes, no veinte días. La a), la c) y la d) recogen los trámites a), c) y d) del artículo: aprobación inicial por orden foral del titular del Departamento, informe de la Comisión de Ordenación del Territorio sobre las alegaciones presentadas y aprobación mediante decreto foral del Gobierno de Navarra. Este procedimiento es una vía alternativa («Asimismo») a la delimitación en el planeamiento territorial y urbanístico por el Gobierno de Navarra y los Ayuntamientos (242.1)."
+  },
 ];

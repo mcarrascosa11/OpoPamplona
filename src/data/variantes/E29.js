@@ -85,4 +85,32 @@ export default [
     "c": 3,
     "exp": "Decreto Foral Legislativo 1/2017, art. 25.1: los convenios de gestión urbanística tienen por objeto «los términos y las condiciones de la ejecución del planeamiento territorial o urbanístico, sin que de su cumplimiento pueda derivarse ninguna alteración de dicho planeamiento». La d) es la INCORRECTA: el compromiso de tramitar una modificación del planeamiento es propio de los convenios sobre planeamiento, que tienen por objeto «la aprobación o modificación del planeamiento urbanístico» (art. 24.1) y en los que el Ayuntamiento queda obligado a tramitar la alteración comprometida (art. 24.3). Las demás son ciertas: la a) es el art. 25.5 (el plazo se cuenta desde la publicación en el Boletín Oficial de Navarra); la b), el art. 25.4; y la c), el art. 25.6, que exige la solicitud de los interesados y que las parcelas «no estén edificadas»."
   },
+  {
+    "id": "E29-F07",
+    "tema": "E29",
+    "variante_de": "R-NOA22A-013",
+    "q": "Señale la respuesta INCORRECTA en relación con el cumplimiento del estándar mínimo de vivienda sujeta a algún régimen de protección pública, conforme a lo establecido en el artículo 54.3 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo:",
+    "o": [
+      "Deberá garantizarse en la misma zona o área de reparto, salvo que ello no fuera posible o recomendable por razones socio urbanísticas.",
+      "Las parcelas concretas que se adscriben a estos usos residenciales se fijarán en la sectorización derivada de la ordenación estructurante.",
+      "La fijación de estos usos residenciales se mantendrá con carácter de mínima en posteriores modificaciones y revisiones del planeamiento municipal.",
+      "El departamento competente del Gobierno de Navarra podrá requerir un estudio de viabilidad económica de la ordenación antes de aprobarla."
+    ],
+    "c": 1,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 54.3, párrafo segundo: «La fijación de estos usos residenciales se deberá concretar en la sectorización derivada de la ordenación estructurante, y se mantendrá con carácter de mínima en posteriores modificaciones y revisiones del planeamiento municipal. El planeamiento que establezca la ordenación pormenorizada del suelo o los instrumentos de gestión urbanística fijarán en cada caso las parcelas concretas que se adscriben a tales usos residenciales». La b) es la INCORRECTA: en la sectorización derivada de la ordenación estructurante se concreta la fijación de los usos de vivienda protegida (en suelo urbanizable, el porcentaje obligatorio es determinación estructurante, art. 49.2.d), pero las parcelas concretas las fijan el planeamiento de ordenación pormenorizada o los instrumentos de gestión urbanística. Las demás recogen el mismo art. 54.3: la a), su párrafo primero («deberá garantizarse en la misma zona o área de reparto. Cuando ello no fuera posible o recomendable por razones socio urbanísticas podrá garantizarse en otras zonas, áreas de reparto o unidades de ejecución», con aprobación de sus determinaciones previa o simultánea a la de la vivienda libre y justificación suficiente); la c), el inciso del carácter de mínima, y la d), la facultad del departamento competente del Gobierno de Navarra de «requerir un estudio o análisis de viabilidad económica de la ordenación de vivienda protegida como condición previa a su aprobación»."
+  },
+  {
+    "id": "E29-F08",
+    "tema": "E29",
+    "variante_de": "R-NOA22A-013",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, el Plan General Municipal de un municipio no incluido en el ámbito del planeamiento supramunicipal de la Comarca de Pamplona, que con las previsiones del planeamiento contará con 6.000 habitantes, delimita un sector de suelo urbanizable residencial que se desarrollará mediante Plan Parcial. El planeamiento anterior no preveía viviendas en esos terrenos, la nueva ordenación prevé 40 y no se plantea ninguna reducción del estándar. ¿Cuántas viviendas sujetas a algún régimen de protección pública deben asegurarse como mínimo conforme a su artículo 54, y qué carácter tiene, según su artículo 49, la fijación del porcentaje obligatorio de esas viviendas en el suelo urbanizable?",
+    "o": [
+      "Al menos 14, y es una determinación de ordenación estructurante.",
+      "Al menos 14, y es una determinación de ordenación pormenorizada.",
+      "Al menos 20, y es una determinación de ordenación estructurante.",
+      "Al menos 20, y es una determinación de ordenación pormenorizada."
+    ],
+    "c": 0,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 54. En los municipios que, teniendo en cuenta las previsiones del planeamiento, cuenten con una población igual o superior a 2.000 e inferior a 10.000 habitantes, el estándar mínimo es «el 35% de la nueva capacidad residencial prevista en actuaciones de nueva urbanización, dotación y renovación o reforma de la urbanización» (54.1.b). El incremento es la diferencia entre las viviendas de la nueva ordenación y las del planeamiento anterior (54.2): 40 − 0 = 40, y el 35 % de 40 son 14 viviendas. Como el incremento supera las 10 viviendas, el Pleno no puede reducir ni eliminar el estándar por esa vía, y el enunciado descarta la reducción por inviabilidad. En cuanto al carácter, el art. 49.2.d) cuenta entre las determinaciones estructurantes, «En suelo urbanizable, la edificabilidad máxima y los usos globales de cada sector y la fijación del porcentaje obligatorio de viviendas sujetas a algún tipo de protección pública». Que el sector se desarrolle mediante Plan Parcial no la convierte en pormenorizada: al planeamiento de ordenación pormenorizada o a los instrumentos de gestión urbanística les corresponde fijar las parcelas concretas que se adscriben a esos usos (54.3). Por eso es la a). La c) y la d) aplican el 50 %, que rige en la Comarca de Pamplona y en los municipios de 10.000 o más habitantes (54.1.a); la b) y la d) califican la fijación del porcentaje como determinación pormenorizada."
+  },
 ];

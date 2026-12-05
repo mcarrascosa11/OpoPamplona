@@ -29,4 +29,18 @@ export default [
     "c": 2,
     "exp": "RDPH, art. 245.1. «Son vertidos indirectos tanto los realizados en aguas superficiales a través de azarbes, redes de colectores de recogida de aguas residuales o de aguas pluviales o por cualquier otro medio de desagüe [...] así como los realizados en aguas subterráneas mediante filtración a través del suelo o del subsuelo»: el primero, que llega al río por una red de colectores de pluviales, es indirecto. «Son vertidos directos los que se produzcan como consecuencia de la emisión directa de contaminantes a las aguas continentales [...] así como la descarga de contaminantes en el agua subterránea mediante inyección sin percolación a través del suelo o del subsuelo»: el segundo es directo. Por eso la c) es la correcta. En las aguas subterráneas lo que separa ambos supuestos es la percolación: filtración a través del suelo (indirecto) frente a inyección sin percolación (directo); en las superficiales, el paso por un medio de desagüe hace indirecto el vertido."
   },
+  {
+    "id": "E40-F03",
+    "tema": "E40",
+    "variante_de": "E40-V2-03",
+    "q": "Conforme al artículo 9.2 del Real Decreto 849/1986, de 11 de abril, por el que se aprueba el Reglamento del Dominio Público Hidráulico, que desarrolla los títulos Preliminar, I, IV, V, VI y VII de la Ley 29/1985, de 2 de agosto, de Aguas, para delimitar la zona de flujo preferente se calculan, con la avenida de 100 años de periodo de retorno, el calado y la velocidad en cuatro puntos de la llanura de inundación. ¿En cuál de ellos NO se considera que puedan producirse graves daños sobre las personas y los bienes?",
+    "o": [
+      "Calado de 0,40 m y velocidad de 1,10 m/s.",
+      "Calado de 0,65 m y velocidad de 0,75 m/s.",
+      "Calado de 0,90 m y velocidad de 0,60 m/s.",
+      "Calado de 1,10 m y velocidad de 0,20 m/s."
+    ],
+    "c": 1,
+    "exp": "RDPH (Real Decreto 849/1986), art. 9.2: «se considerará que pueden producirse graves daños sobre las personas y los bienes cuando las condiciones hidráulicas durante la avenida satisfagan uno o más de los siguientes criterios: a) Que el calado sea superior a 1 m. b) Que la velocidad sea superior a 1 m/s. c) Que el producto de ambas variables sea superior a 0,5 m2/s». Basta con cumplir uno. En el punto de la b) ni el calado (0,65 m) supera 1 m ni la velocidad (0,75 m/s) supera 1 m/s, y su producto, 0,4875 m²/s, no supera 0,5 m²/s: no cumple ningún criterio, y por eso es la respuesta. En la a) la velocidad de 1,10 m/s supera 1 m/s, aunque el producto sea solo de 0,44 m²/s. En la c) ni el calado ni la velocidad superan 1, pero el producto, 0,54 m²/s, supera 0,5 m²/s. En la d) el calado de 1,10 m supera 1 m, aunque el producto sea solo de 0,22 m²/s. La zona donde pueden producirse graves daños, unida a la vía de intenso desagüe, forma la zona de flujo preferente; los 0,3 m del mismo artículo no son un umbral de daños, sino la sobreelevación máxima que define la vía de intenso desagüe."
+  },
 ];

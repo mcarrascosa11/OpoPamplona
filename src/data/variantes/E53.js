@@ -29,4 +29,60 @@ export default [
     "c": 0,
     "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 31.C): la exigencia de previsión del número de plazas de aparcamiento «no será de aplicación a las dotaciones, salvo que la Normativa Urbanística Particular prevea lo contrario», y el apartado se refiere por igual a las dotaciones públicas y a las privadas. En el centro cívico y en el colegio la Normativa Urbanística Particular no prevé nada, así que rige la regla general y no hay exigencia; en el polideportivo sí la prevé y entra en juego la salvedad. Por eso solo es exigible en el polideportivo (a). La b) somete el colegio a la exigencia por ser una dotación privada, distinción que el artículo no hace; la c) aplica la exigencia a todas, como si las dotaciones siguieran el régimen de las parcelas residenciales o terciarias del art. 31.A y B; y la d) ignora la salvedad a favor de la Normativa Urbanística Particular. Si se instala garaje en una dotación, solo puede ir en planta de sótano bajo la edificación y siempre que no impida la actividad dotacional (art. 31.C)."
   },
+  {
+    "id": "E53-F03",
+    "tema": "E53",
+    "variante_de": "E53-33",
+    "q": "Conforme a lo establecido en el artículo 42 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), para una zona de suelo urbano el Plan Municipal prevé una reforma interior mediante un planeamiento pormenorizado que todavía no se ha aprobado. ¿Qué situación es y en qué categoría de suelo urbano se incluye?",
+    "o": [
+      "Zona de Nuevo Desarrollo («Z.N.»), en suelo urbano no consolidado por la urbanización.",
+      "Zona de Ordenación Remitida («Z.O.R.»), en suelo urbano no consolidado por la urbanización.",
+      "Zona de Nuevo Desarrollo («Z.N.»), en suelo urbano consolidado por la urbanización.",
+      "Zona de Ordenación Remitida («Z.O.R.»), en suelo urbano consolidado por la urbanización."
+    ],
+    "c": 3,
+    "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 42.1.c): la «Zona de Ordenación Remitida para la que el Plan Municipal prevé una reforma interior mediante un planeamiento pormenorizado que ordene y regule ese ámbito» se identifica como «Z.O.R.» y pertenece al SUELO URBANO CONSOLIDADO POR LA URBANIZACIÓN, junto con la «Z.» y la «Z.O.»; además, «En tanto no se apruebe el planeamiento pormenorizado se regula como si de una “Z.” se tratase» (d). La b) la lleva al suelo no consolidado por estar pendiente de planeamiento, pero los arts. 22 y 42 la incluyen en el consolidado. La a) y la c) la confunden con la «Z.N.», Zona de Nuevo Desarrollo, para la que el Plan prevé un desarrollo (no una reforma interior) mediante planeamiento pormenorizado; la «Z.N.» es suelo urbano no consolidado (art. 42.2.d), así que la c) falla además en la categoría."
+  },
+  {
+    "id": "E53-F04",
+    "tema": "E53",
+    "variante_de": "E53-33",
+    "q": "Conforme a lo establecido en el artículo 42 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), ¿cuántas de las siguientes situaciones pertenecen a la categoría de suelo urbano consolidado por la urbanización: Zona de Ordenación Remitida («Z.O.R.»), Zona («Z.»), Zona de Nuevo Desarrollo Ordenado («Z.N.O.») y Zona Ordenada («Z.O.»)?",
+    "o": [
+      "Una.",
+      "Dos.",
+      "Tres.",
+      "Cuatro."
+    ],
+    "c": 2,
+    "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 42: el suelo urbano consolidado por la urbanización comprende la «Z.» (Zona que se regula directamente por la Normativa Urbanística Particular), la «Z.O.» (Zona Ordenada, regulada por planeamiento pormenorizado aprobado en desarrollo del P.G.O.U. de 1984 que el Plan incorpora) y la «Z.O.R.» (Zona de Ordenación Remitida, para la que el Plan prevé una reforma interior mediante planeamiento pormenorizado y que, en tanto no se apruebe, «se regula como si de una “Z.” se tratase»); el suelo urbano no consolidado comprende la «Z.N.» (Zona de Nuevo Desarrollo) y la «Z.N.O.» (Zona de Nuevo Desarrollo Ordenado). De las cuatro de la lista, son suelo consolidado la «Z.», la «Z.O.» y la «Z.O.R.»: tres (c). Una (a) resulta de quedarse solo con la «Z.», la única regulada directamente por la Normativa Urbanística Particular; dos (b), de excluir la «Z.O.R.» por estar pendiente de planeamiento pormenorizado; y cuatro (d), de sumar la «Z.N.O.» porque, como la «Z.» y la «Z.O.», no necesita planeamiento pormenorizado."
+  },
+  {
+    "id": "E53-F05",
+    "tema": "E53",
+    "variante_de": "E53-70",
+    "q": "Según la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), ¿a qué ámbito espacial se refiere el uso característico?",
+    "o": [
+      "A la Zona, Sector o Área.",
+      "A la Unidad Básica o a la parcela.",
+      "Al Área de Reparto.",
+      "A las edificaciones."
+    ],
+    "c": 2,
+    "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 13: el Área de Reparto, cuya finalidad es la obtención del aprovechamiento tipo, «También constituye el ámbito al que se refiere el uso característico tal y como se refleja en los artículos 46 y 58 de esta normativa», que fijan el uso y la tipología característicos de cada Área de Reparto (ARZ en suelo urbano no consolidado y ARS en suelo urbanizable) (c). Las otras opciones son los ámbitos de los tipos de uso del art. 27.a): el uso global se asigna a la Zona, Sector o Área (a); el pormenorizado, a la Unidad Básica o a las parcelas (b; también arts. 10.5 y 11); y el detallado, a las edificaciones existentes y a las que se construyan (d). No hay que confundir el «Área» de suelo no urbanizable (art. 12) con el Área de Reparto (art. 13)."
+  },
+  {
+    "id": "E53-F06",
+    "tema": "E53",
+    "variante_de": "E53-70",
+    "q": "Conforme a lo establecido en el artículo 13 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), las Áreas de Reparto delimitadas en el plano general número 7 y en el plano particular número 2 constituyen también el ámbito al que se refiere:",
+    "o": [
+      "El uso global.",
+      "El uso característico.",
+      "El uso pormenorizado.",
+      "El uso detallado."
+    ],
+    "c": 1,
+    "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 13 (Áreas de Reparto): su finalidad consiste en la obtención del aprovechamiento tipo y «También constituye el ámbito al que se refiere el uso característico tal y como se refleja en los artículos 46 y 58 de esta normativa» (b). Además, el aprovechamiento tipo se expresa en metros cuadrados de techo construibles del uso característico por metro cuadrado de suelo (art. 33), y los coeficientes de uso se fijan respecto del característico de cada Área de Reparto (arts. 47 y 59), aunque el ámbito de cómputo del aprovechamiento es la parcela. Los demás usos tienen otros ámbitos (art. 27.a): el global, la Zona, el Sector o el Área (a); el pormenorizado, la Unidad Básica o las parcelas (c); y el detallado, las edificaciones (d)."
+  },
 ];

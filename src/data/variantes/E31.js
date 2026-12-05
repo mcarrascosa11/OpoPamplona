@@ -197,4 +197,32 @@ export default [
     "c": 1,
     "exp": "Decreto Foral Legislativo 1/2017, art. 174.8: «El plazo para que el Ayuntamiento resuelva sobre la aprobación y adjudicación de un Programa de Actuación Urbanizadora será de cuarenta días desde la finalización del plazo de presentación de propuestas», es decir, desde el 10 de marzo. El 6 de febrero es el anuncio que abre el período de concurrencia pública (174.2); el 2 de abril, la propuesta de aprobación que hace el Ayuntamiento tras estudiar las alternativas (174.3), y el 20 de abril, la aceptación de las modificaciones por el proponente seleccionado, tras la cual se le adjudica el Programa (174.6). Ninguno de esos momentos inicia el cómputo."
   },
+  {
+    "id": "E31-F15",
+    "tema": "E31",
+    "variante_de": "E31-12",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, en una unidad de ejecución que se desarrolla por el sistema de cooperación, la Administración actuante prevé invertir en las obras de urbanización 50.000 € cada mes durante los doce meses siguientes. Conforme a su artículo 176.1, ¿por qué importe podrá exigir a los propietarios afectados el pago de cantidades a cuenta de los gastos de urbanización?",
+    "o": [
+      "50.000 €.",
+      "150.000 €.",
+      "300.000 €.",
+      "600.000 €."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 176.1: la Administración actuante podrá exigir a los propietarios afectados el pago de cantidades a cuenta de los gastos de urbanización «por el importe correspondiente a las inversiones a realizar en los seis meses siguientes». Seis meses a 50.000 € son 300.000 €, la c). 600.000 € corresponderían a las inversiones de doce meses y 150.000 €, a las de tres. 50.000 € serían las de un solo mes, que confunde el período de las inversiones con el plazo de pago, que es el que se señale, «nunca inferior a un mes, desde el requerimiento»."
+  },
+  {
+    "id": "E31-F16",
+    "tema": "E31",
+    "variante_de": "E31-12",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, la Administración actuante en una unidad de ejecución por el sistema de cooperación va a requerir a los propietarios afectados el pago de cantidades a cuenta de los gastos de urbanización. ¿Qué requerimiento se ajusta a lo establecido en su artículo 176.1?",
+    "o": [
+      "Por las inversiones a realizar en los seis meses siguientes, con un plazo de pago de dos meses.",
+      "Por las inversiones a realizar en los seis meses siguientes, con un plazo de pago de quince días.",
+      "Por las inversiones a realizar en los doce meses siguientes, con un plazo de pago de dos meses.",
+      "Por las inversiones a realizar en los doce meses siguientes, con un plazo de pago de quince días."
+    ],
+    "c": 0,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 176.1: las cantidades a cuenta se exigen «por el importe correspondiente a las inversiones a realizar en los seis meses siguientes», y el pago «deberá efectuarse en el plazo que se señale, nunca inferior a un mes, desde el requerimiento que se formule por la Administración». Un plazo de dos meses respeta ese mínimo; uno de quince días no. Por eso solo la a) se ajusta. La b) concede menos de un mes para pagar; la c) extiende la exigencia a las inversiones de doce meses, y la d) incurre en los dos errores. Transcurrido el plazo, la Administración procede a la exacción de las cuotas por vía de apremio (176.1), y puede convenir con los propietarios un aplazamiento cuando las circunstancias lo aconsejen (176.2)."
+  },
 ];
