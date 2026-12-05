@@ -218,7 +218,7 @@ export default function App() {
       <style>{baseCSS}</style>
       <Header tab={tab} setTab={setTab} saving={saving} darkMode={darkMode} toggleDark={toggleDark} />
       <main style={{ maxWidth: 920, margin: "0 auto", padding: "0 18px 64px" }}>
-        {tab === "inicio" && <Inicio state={state} setTab={setTab} abrirSesion={abrirSesion} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
+        {tab === "inicio" && <Inicio state={state} persist={persist} setTab={setTab} abrirSesion={abrirSesion} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
         {tab === "temas" && <VistaLectura state={state} persist={persist} />}
         {tab === "resumenes" && <Resumenes state={state} persist={persist} />}
         {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} />}
@@ -266,15 +266,23 @@ function Header({ tab, setTab, saving, darkMode, toggleDark }) {
 /* ---------- INICIO + sincronización ---------- */
 // Lo que toca hoy según la semana tipo del plan de estudio, con la semana en un calendario:
 // cada día hecho, pendiente u hoy. Tocar un día pendiente abre su sesión en Test.
-function HoyToca({ state, abrirSesion }) {
+// Un día atrasado se puede «saltar»: cuenta como hecho sin tanda (state.planSaltados).
+function HoyToca({ state, persist, abrirSesion }) {
   const hoy = new Date();
   const dia = hoy.getDay();
   const bloque = bloqueDelDia(hoy);
   const vencidas = preguntasVencidas(ACTIVAS_REPASO, state.preguntas, state.falladas).length;
   const simulacros = (state.sesiones || []).filter((s) => s.titulo === TITULO_SIMULACRO_PAMPLONA).slice(-6);
-  const semana = semanaPlan(state.sesiones, hoy);
+  const [, refrescar] = useState(0); // para repintar al descartar la tanda a medias (vive en localStorage)
+  const saltados = state.planSaltados || [];
+  const semana = semanaPlan(state.sesiones, hoy, saltados);
   const tandaAMedias = leerTanda();
-  const pendientes = sesionesPendientes(state.sesiones, hoy);
+  const pendientes = sesionesPendientes(state.sesiones, hoy, saltados);
+  // Saltar un día atrasado: queda como hecho y, si la tanda a medias era la de ese día, se descarta.
+  const saltar = (d) => {
+    if (tandaAMedias && tandaAMedias.planFecha === d.iso) borrarTanda();
+    persist({ ...state, planSaltados: [...new Set([...saltados, d.iso])] });
+  };
   const deHoy = semana.find((d) => d.iso === isoLocal(hoy));
   const titulo = bloque ? `${bloque.nombre} · ${bloque.titulo}` : dia === 6 ? "Sábado · Simulacro Pamplona" : "Domingo · Día libre";
   // Lo que se marca como «seguro» tiene que acertarse siempre: el objetivo es 100 para asegurar 90.
@@ -283,6 +291,7 @@ function HoyToca({ state, abrirSesion }) {
   const abrir = (d) => abrirSesion(d.item.tipo === "simulacro" ? { modo: "pamplona", fecha: d.iso } : { modo: "hoy", bloque: d.item.bloque.dia, fecha: d.iso });
   const estilo = {
     hecha: { bg: C.okSoft, border: C.ok, color: C.ok, marca: "✓ hecha" },
+    saltada: { bg: "transparent", border: C.ok, color: C.ok, marca: "saltada (cuenta como hecha; tócala si al final quieres hacerla)" },
     pendiente: { bg: C.redSoft, border: C.red, color: C.red, marca: "pendiente" },
     hoy: { bg: C.card, border: C.ink, color: C.ink, marca: "hoy" },
     futura: { bg: "transparent", border: C.hair, color: C.ink2, marca: "" },
@@ -294,13 +303,13 @@ function HoyToca({ state, abrirSesion }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 4, marginBottom: 12 }}>
         {semana.map((d) => {
           const e = estilo[d.estado];
-          const pulsable = d.estado === "pendiente" || d.estado === "hoy";
+          const pulsable = d.estado === "pendiente" || d.estado === "hoy" || d.estado === "saltada";
           return (
             <button key={d.iso} className="opt" disabled={!pulsable} onClick={() => abrir(d)}
               title={`${d.largo} · ${d.nombre}${e.marca ? ` · ${e.marca}` : ""}`}
               style={{ minWidth: 0, padding: "6px 2px", borderRadius: 4, border: `1.5px solid ${e.border}`, background: e.bg, cursor: pulsable ? "pointer" : "default", textAlign: "center", fontFamily: MONO, color: e.color }}>
               <div style={{ fontSize: 11, fontWeight: 700 }}>{d.corto}</div>
-              <div style={{ fontSize: 9.5, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{d.estado === "hecha" ? "✓" : d.estado === "pendiente" ? "pend." : d.estado === "hoy" ? "hoy" : d.estado === "libre" ? "libre" : d.item.tipo === "simulacro" ? "simul." : "·"}</div>
+              <div style={{ fontSize: 9.5, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{d.estado === "hecha" ? "✓" : d.estado === "saltada" ? "salt." : d.estado === "pendiente" ? "pend." : d.estado === "hoy" ? "hoy" : d.estado === "libre" ? "libre" : d.item.tipo === "simulacro" ? "simul." : "·"}</div>
             </button>
           );
         })}
@@ -308,7 +317,10 @@ function HoyToca({ state, abrirSesion }) {
       {tandaAMedias && (
         <div style={{ border: `1.5px solid ${C.red}`, borderRadius: 6, padding: 12, marginBottom: 12 }}>
           <p style={{ ...pSmall, margin: "0 0 8px" }}>Tienes una tanda sin terminar: {tandaAMedias.titulo || "tanda"}, con {contestadasTanda(tandaAMedias)} contestadas.</p>
-          <button className="cta" style={ctaPrimary} onClick={() => abrirSesion({ continuar: true })}>Continuar donde la dejé →</button>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button className="cta" style={ctaPrimary} onClick={() => abrirSesion({ continuar: true })}>Continuar donde la dejé →</button>
+            <button className="cta" style={ctaGhost} onClick={() => { borrarTanda(); refrescar((n) => n + 1); }}>Descartarla</button>
+          </div>
         </div>
       )}
       {bloque && deHoy?.estado !== "hecha" && (
@@ -320,10 +332,16 @@ function HoyToca({ state, abrirSesion }) {
       {pendientes.length > 0 && (
         <div style={{ marginBottom: 12 }}>
           <Label>Atrasadas · toca una para hacerla</Label>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-            {pendientes.map((d) => <Chip key={d.iso} onClick={() => abrir(d)}>{d.corto} · {d.nombre}</Chip>)}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
+            {pendientes.map((d) => (
+              <span key={d.iso} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                <Chip onClick={() => abrir(d)}>{d.corto} · {d.nombre}</Chip>
+                <button className="opt" onClick={() => saltar(d)} title="Marcarla como hecha sin hacerla"
+                  style={{ fontFamily: MONO, fontSize: 11.5, padding: "6px 10px", borderRadius: 20, cursor: "pointer", border: `1.5px dashed ${C.hair}`, background: "transparent", color: C.ink2 }}>Saltar</button>
+              </span>
+            ))}
           </div>
-          <p style={{ ...pSmall, margin: 0 }}>No hace falta recuperarlas todas. Tus fallos no se pierden: se acumulan y salen primero en la siguiente sesión. Si solo puedes hacer una, mejor la de hoy; si un día puedes más, recupera la atrasada que más pesa.</p>
+          <p style={{ ...pSmall, margin: 0 }}>No hace falta recuperarlas todas. Tus fallos no se pierden: se acumulan y salen primero en la siguiente sesión. Si solo puedes hacer una, mejor la de hoy; si un día puedes más, recupera la atrasada que más pesa. Si no la vas a hacer, «Saltar» la marca como hecha y la quita de aquí.</p>
         </div>
       )}
       {simulacros.length > 0 && (
@@ -341,7 +359,7 @@ function HoyToca({ state, abrirSesion }) {
   );
 }
 
-function Inicio({ state, setTab, abrirSesion, reload }) {
+function Inicio({ state, persist, setTab, abrirSesion, reload }) {
   const [codigo, setCod] = useState(getCodigo());
   const [backupMsg, setBackupMsg] = useState(null); // { ok, texto }
   const [syncMsg, setSyncMsg] = useState(null);
@@ -413,7 +431,7 @@ function Inicio({ state, setTab, abrirSesion, reload }) {
 
   return (
     <div>
-      <HoyToca state={state} abrirSesion={abrirSesion} />
+      <HoyToca state={state} persist={persist} abrirSesion={abrirSesion} />
       <Ficha codigo="PLAN DE ATAQUE" titulo="Cómo se gana esta plaza">
         <p style={p}>Dos pruebas eliminatorias que se suman. La <b>1ª</b> (test, 100 preguntas, 30 pts, penaliza 1/3, mínimo 15) y la <b>2ª</b> (supuestos, 70 pts, mínimo 35). <b>Primero el test, apuntando a 100 de 100 para asegurar 90; los supuestos, después.</b></p>
         <p style={p}>Sin consulta de textos en ninguna prueba: hay que llevar artículos, plazos y umbrales memorizados. Por eso el test cita el artículo en cada explicación.</p>
@@ -1522,7 +1540,7 @@ function Test({ state, persist, preset, clearPreset }) {
   const [bloqueSel, setBloqueSel] = useState(() => preset?.bloque || (bloqueDelDia() || BLOQUES_SEMANA[0]).dia);
   // Día del plan que cubre esta sesión: hoy si es lo que toca hoy, si no el día atrasado
   // que tenga ese mismo bloque (o simulacro). Sin día (null) es una tanda extra.
-  const pendientesPlan = sesionesPendientes(state.sesiones);
+  const pendientesPlan = sesionesPendientes(state.sesiones, undefined, state.planSaltados || []);
   const hoyIso = isoLocal(new Date());
   const planPara = (tipo, dia) => {
     const hoyItem = planDelDia(new Date());

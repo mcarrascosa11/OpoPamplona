@@ -7,6 +7,10 @@
    Las tandas antiguas, sin plan, cuentan para el día en que se
    hicieron si son del mismo tipo.
    Los días anteriores al inicio del plan no cuentan como pendientes.
+   Un día atrasado que se decide no hacer se puede «saltar» desde
+   Inicio: su fecha se guarda en state.planSaltados y cuenta como
+   hecho (estado «saltada»), sin tanda. Si después se hace, pasa a
+   «hecha».
    ------------------------------------------------------------------ */
 import { BLOQUES_SEMANA } from "../data/reparto.js";
 
@@ -36,13 +40,14 @@ function hecha(sesiones, fecha, item) {
   });
 }
 
-function describir(fecha, hoyIso, sesiones) {
+function describir(fecha, hoyIso, sesiones, saltados = []) {
   const iso = isoLocal(fecha);
   const item = planDelDia(fecha);
   let estado;
   if (item.tipo === "libre") estado = "libre";
   else if (iso < PLAN_INICIO) estado = "antes";
   else if (hecha(sesiones, fecha, item)) estado = "hecha";
+  else if (saltados.includes(iso)) estado = "saltada";
   else if (iso === hoyIso) estado = "hoy";
   else if (iso < hoyIso) estado = "pendiente";
   else estado = "futura";
@@ -55,18 +60,18 @@ function describir(fecha, hoyIso, sesiones) {
 }
 
 // Semana actual, de lunes a domingo.
-export function semanaPlan(sesiones, hoy = new Date()) {
+export function semanaPlan(sesiones, hoy = new Date(), saltados = []) {
   const hoyIso = isoLocal(hoy);
   const lunes = sumarDias(hoy, -((hoy.getDay() + 6) % 7));
-  return Array.from({ length: 7 }, (_, i) => describir(sumarDias(lunes, i), hoyIso, sesiones));
+  return Array.from({ length: 7 }, (_, i) => describir(sumarDias(lunes, i), hoyIso, sesiones, saltados));
 }
 
 // Sesiones atrasadas de los últimos 14 días, de la más reciente a la más antigua.
-export function sesionesPendientes(sesiones, hoy = new Date()) {
+export function sesionesPendientes(sesiones, hoy = new Date(), saltados = []) {
   const hoyIso = isoLocal(hoy);
   const out = [];
   for (let i = 1; i <= 14; i++) {
-    const d = describir(sumarDias(hoy, -i), hoyIso, sesiones);
+    const d = describir(sumarDias(hoy, -i), hoyIso, sesiones, saltados);
     if (d.estado === "pendiente") out.push(d);
   }
   return out;
