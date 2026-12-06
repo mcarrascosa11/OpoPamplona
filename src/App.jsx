@@ -121,6 +121,18 @@ const ordenOpciones = (q) => (q && Array.isArray(q.o) ? q.o.map((_, i) => i) : [
 // No modifica el historial: solamente decide qué preguntas merecen volver a
 // aparecer hoy. La prioridad combina el fallo aún pendiente, el rendimiento
 // histórico y el tiempo transcurrido desde la última vez que se vio.
+// Refuerzo: los temas que más preguntas te cuestan en el examen estimado de Pamplona, es decir,
+// lo que pesa cada tema en el reparto por lo que fallas en él (con menos de 10 contestadas se toma un 50 %).
+const temasRefuerzo = (temas = {}, n = 5) => Object.entries(REPARTO_PAMPLONA)
+  .filter(([, peso]) => peso > 0)
+  .map(([tema, peso]) => {
+    const st = temas[tema] || {}; const vistas = st.vistas || 0;
+    const acierto = vistas >= 10 ? (st.aciertos || 0) / vistas : 0.5;
+    return { tema, peso, acierto, vistas, pierdes: peso * (1 - acierto) };
+  })
+  .sort((a, b) => b.pierdes - a.pierdes)
+  .slice(0, n);
+const NUM_REFUERZO = 15;
 const seleccionarAdaptativas = (preguntas, historial, falladas, cantidad, pesoTema = null) => {
   const ahora = Date.now();
   const pendientes = new Set(falladas || []);
@@ -275,6 +287,7 @@ function HoyToca({ state, persist, abrirSesion }) {
   const simulacros = (state.sesiones || []).filter((s) => s.titulo === TITULO_SIMULACRO_PAMPLONA).slice(-6);
   const [, refrescar] = useState(0); // para repintar al descartar la tanda a medias (vive en localStorage)
   const saltados = state.planSaltados || [];
+  const refuerzo = temasRefuerzo(state.temas);
   const semana = semanaPlan(state.sesiones, hoy, saltados);
   const tandaAMedias = leerTanda();
   const pendientes = sesionesPendientes(state.sesiones, hoy, saltados);
@@ -355,6 +368,11 @@ function HoyToca({ state, persist, abrirSesion }) {
         </p>
       )}
       {deHoy && deHoy.estado === "hoy" && <button className="cta" style={ctaPrimary} onClick={() => abrir(deHoy)}>{dia === 6 ? "Empezar el simulacro →" : "Empezar la sesión de hoy →"}</button>}
+      <div style={{ borderTop: `1px solid ${C.hair}`, marginTop: 16, paddingTop: 12 }}>
+        <Label>¿Tienes más tiempo? · Refuerzo</Label>
+        <p style={{ ...pSmall, margin: "0 0 10px" }}>{NUM_REFUERZO} preguntas de los temas que más puntos te quitan en el examen (lo que pesan por lo que fallas): {refuerzo.map((r) => `${r.tema}${r.vistas >= 10 ? ` (${Math.round(r.acierto * 100)} %)` : ""}`).join(", ")}. Con corrección al momento; es una tanda extra y no cuenta para el calendario.</p>
+        <button className="cta" style={ctaGhost} onClick={() => abrirSesion({ modo: "refuerzo" })}>Hacer un refuerzo →</button>
+      </div>
     </Ficha>
   );
 }
@@ -1535,7 +1553,7 @@ function Test({ state, persist, preset, clearPreset }) {
   // Por defecto, lo que toca según el plan: el sábado el simulacro Pamplona y el resto de días la sesión de hoy.
   // Lo que viene del calendario de Inicio manda; si no, lo del día: el sábado el simulacro y el resto la sesión de hoy.
   const esSabado = preset ? preset.modo === "pamplona" : new Date().getDay() === 6;
-  const [modo, setModo] = useState(esSabado ? "pamplona" : "hoy"); const [num, setNum] = useState(10);
+  const [modo, setModo] = useState(preset?.modo === "refuerzo" ? "refuerzo" : esSabado ? "pamplona" : "hoy"); const [num, setNum] = useState(10);
   const [masModos, setMasModos] = useState(false);
   const [bloqueSel, setBloqueSel] = useState(() => preset?.bloque || (bloqueDelDia() || BLOQUES_SEMANA[0]).dia);
   // Día del plan que cubre esta sesión: hoy si es lo que toca hoy, si no el día atrasado
@@ -1555,7 +1573,7 @@ function Test({ state, persist, preset, clearPreset }) {
   const elegirBloque = (dia) => { setBloqueSel(dia); setPlanFecha(planPara("bloque", dia)); };
   const [numHoy, setNumHoy] = useState(45);
   // Seguridad de cada respuesta (seguro / dudo / a ciegas), en paralelo a answers.
-  const [conSeguridad, setConSeguridad] = useState(esSabado);
+  const [conSeguridad, setConSeguridad] = useState(esSabado || preset?.modo === "refuerzo");
   const [conf, setConf] = useState([]);
   // Origen de las preguntas: banco de estudio, exámenes reales o ambos.
   const [fuente, setFuente] = useState("banco");
@@ -1583,6 +1601,7 @@ const preguntasAprendido = BANCO.filter(
     if (m === "pamplona") { setExamen(true); setTiempoExamen(100); setConSeguridad(true); }
     if (m === "pamplona") setPlanFecha(fecha !== undefined ? fecha : planPara("simulacro"));
     if (m === "hoy") setPlanFecha(fecha !== undefined ? fecha : planPara("bloque", bloqueSel));
+    if (m === "refuerzo") { setExamen(false); setConSeguridad(true); }
   };
   const recuperar = (d) => {
     if (d.item.tipo === "simulacro") elegirModo("pamplona", d.iso);
@@ -1614,20 +1633,44 @@ const preguntasAprendido = BANCO.filter(
 
 // Sesión de hoy: los fallos que vuelven hoy (hasta el 60 % de la tanda) y preguntas del bloque
 // del día, con más peso para lo no visto, lo fallado y los temas que más caen. Todo mezclado.
+const vistasDe = (x) => Number(state.preguntas?.[x.id]?.vistas) || 0;
+// Entre la original y sus variantes, la que menos veces ha salido (a igualdad, una variante).
+const elegirVersion = (q) => {
+  const vs = VARIANTES.get(q.id);
+  return vs && vs.length ? [...vs, q].reduce((m, x) => (vistasDe(x) < vistasDe(m) ? x : m)) : q;
+};
 const seleccionHoy = () => {
   const cupo = Math.min(vencidasHoy.length, Math.round(numHoy * 0.6));
-  const vistasDe = (x) => Number(state.preguntas?.[x.id]?.vistas) || 0;
-  // Entre la original y sus variantes, la que menos veces ha salido (a igualdad, una variante).
-  const elegirVersion = (q) => {
-    const vs = VARIANTES.get(q.id);
-    return vs && vs.length ? [...vs, q].reduce((m, x) => (vistasDe(x) < vistasDe(m) ? x : m)) : q;
-  };
   const repaso = vencidasHoy.slice(0, cupo).map(elegirVersion);
   const usados = new Set(repaso.flatMap((q) => [q.id, q.variante_de].filter(Boolean)));
   const delBloque = TODAS_ACTIVAS.filter((q) => bloque.temas.includes(q.tema) && !q.variante_de && !usados.has(q.id));
   const nuevas = seleccionarAdaptativas(delBloque, state.preguntas, state.falladas, numHoy - repaso.length,
     (t) => 0.5 + (REPARTO_PAMPLONA[t] || 0) / 4);
   return intercalar([...repaso, ...nuevas]);
+};
+
+// Refuerzo: 15 preguntas de los temas que más puntos quitan (temasRefuerzo). Cada tema tiene un cupo
+// proporcional a lo que quita (mínimo 2); hasta la mitad del cupo son fallos pendientes de ese tema y el
+// resto se elige como en las demás tandas (lo no visto y lo fallado antes). De cada fallo sale la versión
+// que menos has visto (la original o una variante).
+const refuerzo = useMemo(() => temasRefuerzo(state.temas), [state.temas]);
+const seleccionRefuerzo = () => {
+  const total = refuerzo.reduce((sum, r) => sum + r.pierdes, 0) || 1;
+  const base = refuerzo.map((r) => ({ tema: r.tema, x: (NUM_REFUERZO * r.pierdes) / total }));
+  const cupos = Object.fromEntries(base.map((b) => [b.tema, Math.max(2, Math.floor(b.x))]));
+  let resto = NUM_REFUERZO - Object.values(cupos).reduce((sum, n) => sum + n, 0);
+  for (const b of [...base].sort((u, v) => (v.x % 1) - (u.x % 1))) { if (resto <= 0) break; cupos[b.tema] += 1; resto -= 1; }
+  while (resto < 0) { const t = Object.keys(cupos).sort((u, v) => cupos[v] - cupos[u])[0]; cupos[t] -= 1; resto += 1; }
+  const fallados = new Set(state.falladas || []);
+  const elegidas = [];
+  for (const { tema } of base) {
+    const candidatas = TODAS_ACTIVAS.filter((q) => q.tema === tema && !q.variante_de);
+    const deFallos = shuffle(candidatas.filter((q) => fallados.has(q.id))).slice(0, Math.ceil(cupos[tema] / 2));
+    const usados = new Set(deFallos.map((q) => q.id));
+    const otras = seleccionarAdaptativas(candidatas.filter((q) => !usados.has(q.id)), state.preguntas, state.falladas, cupos[tema] - deFallos.length);
+    elegidas.push(...deFallos, ...otras);
+  }
+  return intercalar(elegidas.map((q) => (fallados.has(q.id) ? elegirVersion(q) : q)));
 };
 
 // Simulacro Pamplona: 100 preguntas con el reparto estimado por tema. Para medir el nivel
@@ -1653,7 +1696,7 @@ const seleccionPamplona = () => {
 
 const iniciar = () => {
   let base = BANCO;
-  const especial = modo === "hoy" ? seleccionHoy() : modo === "pamplona" ? seleccionPamplona() : null;
+  const especial = modo === "hoy" ? seleccionHoy() : modo === "pamplona" ? seleccionPamplona() : modo === "refuerzo" ? seleccionRefuerzo() : null;
 
   if (modo === "falladas") {
     const ids = alcanceFallos === "recientes"
@@ -1734,6 +1777,7 @@ const iniciar = () => {
   const tituloTanda = () => {
     if (modo === "hoy") return `Sesión de hoy · ${bloque.titulo} · ${pool.length} preguntas`;
     if (modo === "pamplona") return `${TITULO_SIMULACRO_PAMPLONA} · ${pool.length} preguntas`;
+    if (modo === "refuerzo") return `Refuerzo · ${[...new Set(pool.map((q) => q.tema))].join(", ")} · ${pool.length} preguntas`;
     if (modo === "tema") return `${parteR}${temaUnico} · ${pool.length} preguntas`;
     if (modo === "rango") {
       const lo = Math.min(desde, hasta), hi = Math.max(desde, hasta);
@@ -1814,6 +1858,8 @@ const iniciar = () => {
       ? `Sesión de hoy · ${bloque.titulo}`
       : modo === "pamplona"
       ? TITULO_SIMULACRO_PAMPLONA
+      : modo === "refuerzo"
+      ? `Refuerzo · ${temasSeleccionados.join(", ")}`
       : modo === "tema"
       ? temasSeleccionados.join(" · ")
       : modo === "rango"
@@ -1917,6 +1963,7 @@ next.sesiones = [
           <Chip on={masModos} onClick={() => setMasModos((v) => !v)}>{masModos ? "Menos modos ▴" : "Más modos ▾"}</Chip>
         </div>
         {masModos && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+          <Chip on={modo === "refuerzo"} onClick={() => elegirModo("refuerzo")}>Refuerzo de temas flojos ({NUM_REFUERZO})</Chip>
           <Chip on={modo === "todos"} onClick={() => setModo("todos")}>Todo el banco ({BANCO.length})</Chip>
           <Chip on={modo === "tema"} onClick={() => setModo("tema")}>Un solo tema</Chip>
           <Chip on={modo === "rango"} onClick={() => setModo("rango")}>Por rango de temas</Chip>
@@ -1954,7 +2001,7 @@ next.sesiones = [
           </div>
         )}
 
-        {modo !== "falladas" && modo !== "examenreal" && modo !== "hoy" && modo !== "pamplona" && (
+        {modo !== "falladas" && modo !== "examenreal" && modo !== "hoy" && modo !== "pamplona" && modo !== "refuerzo" && (
           <>
             <Label>Preguntas</Label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
@@ -2048,7 +2095,13 @@ next.sesiones = [
             </div>
           </>
         )}
-        {modo !== "examenreal" && modo !== "hoy" && modo !== "pamplona" && (
+        {modo === "refuerzo" && (
+          <div style={{ border: `1px solid ${C.hair}`, borderRadius: 6, padding: 14, marginBottom: 16, background: C.paper }}>
+            <Label>Refuerzo · {NUM_REFUERZO} preguntas</Label>
+            <p style={{ ...pSmall, margin: 0 }}>De los temas que más puntos te quitan en el examen estimado (lo que pesa cada tema por lo que fallas en él): {refuerzo.map((r) => `${r.tema} (${r.peso} de 100${r.vistas >= 10 ? `, aciertas el ${Math.round(r.acierto * 100)} %` : ""})`).join(", ")}. Salen más preguntas de los temas que más quitan; en cada tema, hasta la mitad son fallos tuyos pendientes y el resto, sobre todo lo que no has visto. De tus fallos con variantes sale la versión que menos has visto. Es una tanda extra: no cuenta para el calendario. La lista se actualiza sola según vayas mejorando.</p>
+          </div>
+        )}
+        {modo !== "examenreal" && modo !== "hoy" && modo !== "pamplona" && modo !== "refuerzo" && (
           <>
             <Label>Nº de preguntas</Label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
