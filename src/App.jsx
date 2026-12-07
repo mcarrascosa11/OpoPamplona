@@ -244,7 +244,7 @@ export default function App() {
 function Header({ tab, setTab, saving, darkMode, toggleDark }) {
   const tabs = [["inicio", "Inicio"], ["temas", "Leer temas"], ["resumenes", "Resúmenes"], ["test", "Test · 1ª"], ["supuestos", "Supuestos · 2ª"], ["progreso", "Progreso"]];
   return (
-    <header style={{ borderBottom: `2px solid ${C.ink}`, marginBottom: 24, background: C.paper, position: "sticky", top: 0, zIndex: 5 }}>
+    <header className="cabecera" style={{ borderBottom: `2px solid ${C.ink}`, marginBottom: 24, background: C.paper }}>
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "14px 18px 0" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
           <div>
@@ -1801,6 +1801,14 @@ const iniciar = () => {
     } catch {}
   }, [fase, pool, idx, answers, hechas, conf, segRestantes]);
   useEffect(() => { if (fase === "fin") borrarTanda(); }, [fase]);
+  // En el móvil la cabecera no se queda fija: al empezar y al cambiar de pregunta, la pantalla
+  // sube al principio de la pregunta (o del cronómetro en el simulacro) y la cabecera queda fuera.
+  const runRef = useRef(null);
+  useEffect(() => {
+    if (fase !== "run" || !runRef.current || window.innerWidth > 720) return;
+    const arriba = runRef.current.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({ top: Math.max(0, arriba) });
+  }, [idx, fase]);
 
   const finalizar = async (ansParam) => {
     const respDadas = ansParam || answers;
@@ -2143,7 +2151,7 @@ next.sesiones = [
     const ultima = idx + 1 === pool.length;
     const bajoTiempo = segRestantes <= 300;
     return (
-      <div>
+      <div ref={runRef} className="pantalla-test">
         <div style={{ textAlign: "center", padding: "18px 16px 14px", background: bajoTiempo ? C.redSoft : C.hairA, borderRadius: 8, marginBottom: 14, border: `1.5px solid ${bajoTiempo ? C.red : C.hair}` }}>
           <div style={{ fontFamily: MONO, fontSize: 48, fontWeight: 700, letterSpacing: 3, color: bajoTiempo ? C.red : C.ink, lineHeight: 1 }}>{fmtTime(segRestantes)}</div>
           <div style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: 0.5, color: bajoTiempo ? C.red : C.ink2, marginTop: 6 }}>
@@ -2205,6 +2213,7 @@ next.sesiones = [
   if (fase === "run" && cur) {
     const barajada = cur._order.some((o, k) => o !== k);
     return (
+      <div ref={runRef} className="pantalla-test">
       <Ficha codigo={`${cur.tema} · ${temaTitulo(cur.tema)}`} titulo={`Pregunta ${idx + 1} / ${pool.length}`}>
         <p style={{ ...p, fontWeight: 600, fontSize: 16 }}>{cur.q}</p>
         <div style={{ display: "grid", gap: 8, margin: "16px 0" }}>
@@ -2243,6 +2252,7 @@ next.sesiones = [
           })()}
         </div>
       </Ficha>
+      </div>
     );
   }
   if (fase === "repite") {
@@ -3101,5 +3111,5 @@ const baseCSS = `
   --c-paper: #18181B; --c-card: #232326; --c-ink: #E8E6E1; --c-ink2: #A8A399; --c-hair: #3F3F46; --c-hair-a: rgba(63,63,70,0.4);
   --c-red: #E5484D; --c-redsoft: #3B1E20; --c-ok: #4ADE80; --c-oksoft: #1C3324; --c-slate: #93C5FD; --c-amber: #FBBF24;
 }
-* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }`;
+* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .cabecera { position: sticky; top: 0; z-index: 5; } @media (max-width: 720px) { .cabecera { position: static; } .pantalla-test { min-height: 100vh; } }`;
 
