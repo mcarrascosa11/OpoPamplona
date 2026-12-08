@@ -8,7 +8,7 @@ export default [
   // 15 activas con la mezcla de Zizur Mayor 2026 (GUIA_PREGUNTAS.md, sección 2 bis): 3 META (06, 20, 24), 3 DATO
   // (13, 25, 26), 2 NEG (01, 16), 1 LISTA (11), 1 LIT (12), 1 AFIRM (14), 1 SEL (09), 1 DEF (02), 1 ALCANCE (22)
   // y 1 COMB2 (07). Reescritas in situ con su id: E25-01, 02, 06, 07, 09, 11, 12, 13, 14, 16, 20, 22, 24 y 25.
-  // Nueva: E25-26 (art. 4.1.a, 75 millones de pesetas). E25-14 sigue la pregunta 89 de Zizur Mayor 2026 (art. 7.2).
+  // Nueva: E25-26 (art. 4.1.a, 75 millones de pesetas, con las opciones en euros: 450.759,08). E25-14 sigue la pregunta 89 de Zizur Mayor 2026 (art. 7.2).
   // Retiradas (no se borran: el historial va por id): E25-03 (art. 2.3; la excepción del cabeza de familia pasa a
   // E25-01), E25-04 y E25-05 (art. 3; pasan a E25-06), E25-08 (art. 4.1.c), E25-10 (art. 6.1), E25-15 (arts. 8 y 10),
   // E25-17 (art. 10), E25-18 (art. 11), E25-19 (art. 12), E25-21 (art. 13.4; pasa a E25-20) y E25-23 (art. 16.3).
@@ -64,7 +64,7 @@ export default [
         "Que en la ejecución de la obra intervengan una empresa y varios trabajadores autónomos.",
         "Que se trate de obras de túneles, galerías, conducciones subterráneas y presas.",
         "Que en la obra se realicen trabajos con riesgos especiales de los incluidos en el anexo II."],
-    c: 2, exp: "Real Decreto 1627/1997, art. 4.1.d): el estudio de seguridad y salud es obligatorio en «Las obras de túneles, galerías, conducciones subterráneas y presas», sin necesidad de ningún otro requisito (los demás supuestos son un presupuesto de ejecución por contrata igual o superior a 75 millones de pesetas, más de 30 días laborables con más de 20 trabajadores simultáneos y un volumen de mano de obra superior a 500). La a) es el supuesto en que el promotor designa coordinador durante la elaboración del proyecto (art. 3.1) y la b), el de coordinador durante la ejecución (art. 3.2): obligan a designar coordinador, no a elaborar el estudio completo. La d) tampoco es un supuesto del art. 4.1: los trabajos del anexo II obligan a que el estudio, o el estudio básico, recoja medidas específicas para ellos (arts. 5.5 y 6.2)." },
+    c: 2, exp: "Real Decreto 1627/1997, art. 4.1.d): el estudio de seguridad y salud es obligatorio en «Las obras de túneles, galerías, conducciones subterráneas y presas», sin necesidad de ningún otro requisito (los demás supuestos son un presupuesto de ejecución por contrata igual o superior a 75 millones de pesetas (450.759,08 euros), más de 30 días laborables con más de 20 trabajadores simultáneos y un volumen de mano de obra superior a 500). La a) es el supuesto en que el promotor designa coordinador durante la elaboración del proyecto (art. 3.1) y la b), el de coordinador durante la ejecución (art. 3.2): obligan a designar coordinador, no a elaborar el estudio completo. La d) tampoco es un supuesto del art. 4.1: los trabajos del anexo II obligan a que el estudio, o el estudio básico, recoja medidas específicas para ellos (arts. 5.5 y 6.2)." },
   { id: "E25-10", tema: "E25", estado: "retirada",
   q: "En un proyecto no comprendido en los supuestos del artículo 4.1, el promotor debe disponer de un estudio básico. ¿Quién debe elaborarlo cuando se ha designado coordinador durante la elaboración del proyecto?",
   o: ["El contratista que vaya a elaborar el plan de seguridad y salud", "El coordinador, que lo elabora o hace que se elabore bajo su responsabilidad", "La dirección facultativa, que lo aprueba antes del inicio de la obra", "El técnico municipal que otorgue la licencia urbanística"],
@@ -157,10 +157,10 @@ export default [
         "Cualquier empresa que intervenga."],
     c: 2, exp: "Real Decreto 1627/1997, art. 19.1 (redacción del Real Decreto 337/2010): la comunicación de apertura del centro de trabajo «deberá ser previa al comienzo de los trabajos y se presentará únicamente por los empresarios que tengan la consideración de contratistas de acuerdo con lo dispuesto en este real decreto», e incluirá el plan de seguridad y salud del art. 7. No la presentan el promotor ni la dirección facultativa (el promotor solo lo haría si tuviera la consideración de contratista, art. 2.3), ni cualquier empresa interviniente: los subcontratistas quedan fuera por el «únicamente». El aviso previo del antiguo art. 18 está derogado (Real Decreto 337/2010)." },
   { id: "E25-26", tema: "E25", subtema: "Estudio de seguridad y salud: supuestos (art. 4)", tipo: "DATO",
-    q: "Conforme a lo establecido en el artículo 4.1 del Real Decreto 1627/1997, de 24 de octubre, por el que se establecen disposiciones mínimas de seguridad y de salud en las obras de construcción, el promotor estará obligado a que en la fase de redacción del proyecto se elabore un estudio de seguridad y salud cuando el presupuesto de ejecución por contrata incluido en el proyecto sea igual o superior a:",
-    o: ["25 millones de pesetas.",
-        "50 millones de pesetas.",
-        "60 millones de pesetas.",
-        "75 millones de pesetas."],
-    c: 3, exp: "Real Decreto 1627/1997, art. 4.1.a): el estudio de seguridad y salud es obligatorio cuando «el presupuesto de ejecución por contrata incluido en el proyecto sea igual o superior a 75 millones de pesetas». 25, 50 y 60 millones quedan por debajo del umbral: un proyecto de, por ejemplo, 70 millones no está obligado por este supuesto y, si no concurre ningún otro del art. 4.1, basta el estudio básico (art. 4.2). El texto oficial no se ha actualizado y sigue expresando la cifra en pesetas." },
+    q: "Conforme a lo establecido en el artículo 4.1 del Real Decreto 1627/1997, de 24 de octubre, por el que se establecen disposiciones mínimas de seguridad y de salud en las obras de construcción, el promotor estará obligado a que en la fase de redacción del proyecto se elabore un estudio de seguridad y salud cuando el presupuesto de ejecución por contrata incluido en el proyecto sea igual o superior a (importe en euros):",
+    o: ["150.253,03 euros.",
+        "300.506,05 euros.",
+        "360.607,26 euros.",
+        "450.759,08 euros."],
+    c: 3, exp: "Real Decreto 1627/1997, art. 4.1.a): el estudio de seguridad y salud es obligatorio cuando «el presupuesto de ejecución por contrata incluido en el proyecto sea igual o superior a 75 millones de pesetas», que son 450.759,08 euros (1 euro = 166,386 pesetas). Las otras cifras son 25, 50 y 60 millones de pesetas pasados a euros y quedan por debajo del umbral: un proyecto de, por ejemplo, 400.000 euros no está obligado por este supuesto y, si no concurre ningún otro del art. 4.1, basta el estudio básico (art. 4.2). El texto oficial no se ha actualizado y sigue expresando la cifra en pesetas, así que en el examen puede salir de las dos formas: 75 millones de pesetas o 450.759,08 euros." },
 ];
