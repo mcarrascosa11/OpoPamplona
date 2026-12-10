@@ -50,4 +50,5 @@ export const RETIRADAS_REALES = {
   "R-NAV26-062": "fuera del alcance del tema E25: la relación de trabajos con riesgos especiales está en el anexo II del RD 1627/1997, y el tema solo incluye los capítulos I a IV",
   "R-CYL26-012": "fuera del alcance del tema G5: la delegación de competencias (Ley 40/2015, arts. 8 y 9) es de la sección 2.ª del capítulo II del Título Preliminar, y el tema solo incluye la sección 1.ª",
   "R-UA25-046": "fuera del alcance del tema G5: la delegación de competencias (Ley 40/2015, art. 9.2) es de la sección 2.ª del capítulo II del Título Preliminar, y el tema solo incluye la sección 1.ª",
+  "R-MEL26-045": "fuera del alcance del tema E28: pregunta por el número de artículo de la acción pública, y el art. 62 del TRLSRU es del Título VIII, del que el tema solo incluye el capítulo IV (Registro de la Propiedad)",
 };
