@@ -2314,11 +2314,11 @@ next.sesiones = [
             if (shown) { if (isC) { bg = C.okSoft; border = C.ok; } else if (sel === shownIdx) { bg = C.redSoft; border = C.red; } }
             else if (sel === shownIdx) border = C.ink;
             return (
-              <button key={shownIdx} onClick={() => !shown && setSel(shownIdx)} disabled={shown} className="opt"
+              <button key={shownIdx} onClick={() => !shown && setSel(shownIdx)} disabled={shown} className="opt fila-opcion"
                 style={{ textAlign: "left", padding: "12px 14px", background: bg, border: `1.5px solid ${border}`, borderRadius: 4, cursor: shown ? "default" : "pointer", fontFamily: SANS, fontSize: 14.5, color: C.ink, display: "flex", gap: 10, lineHeight: 1.45 }}>
                 <span style={{ fontFamily: MONO, fontWeight: 700, color: shown && isC ? C.ok : C.ink2 }}>{String.fromCharCode(97 + shownIdx)})</span>
                 <span style={{ flex: 1 }}>{cur.o[origIdx]}</span>
-                {shown && barajada && <span style={{ fontFamily: MONO, fontSize: 10, color: C.ink2, alignSelf: "center", whiteSpace: "nowrap" }}>orig. {String.fromCharCode(97 + origIdx)})</span>}
+                {shown && barajada && <span className="etq-opcion" style={{ fontFamily: MONO, fontSize: 10, color: C.ink2, alignSelf: "center", whiteSpace: "nowrap" }}>orig. {String.fromCharCode(97 + origIdx)})</span>}
               </button>
             );
           })}
@@ -3115,11 +3115,11 @@ function RevisionTanda({ items, state, persist }) {
                 let bg = C.card, border = C.hair;
                 if (esCorrecta) { bg = C.okSoft; border = C.ok; } else if (esTuya) { bg = C.redSoft; border = C.red; }
                 return (
-                  <div key={k} style={{ padding: "9px 12px", background: bg, border: `1.5px solid ${border}`, borderRadius: 4, fontFamily: SANS, fontSize: 14, color: C.ink, display: "flex", gap: 10, lineHeight: 1.45 }}>
+                  <div key={k} className="fila-opcion" style={{ padding: "9px 12px", background: bg, border: `1.5px solid ${border}`, borderRadius: 4, fontFamily: SANS, fontSize: 14, color: C.ink, display: "flex", gap: 10, lineHeight: 1.45 }}>
                     <span style={{ fontFamily: MONO, fontWeight: 700, color: esCorrecta ? C.ok : C.ink2 }}>{String.fromCharCode(97 + k)})</span>
                     <span style={{ flex: 1 }}>{texto}</span>
                     {(esCorrecta || esTuya) && (
-                      <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: 0.5, alignSelf: "center", whiteSpace: "nowrap", color: esCorrecta ? C.ok : C.red }}>
+                      <span className="etq-opcion" style={{ fontFamily: MONO, fontSize: 10, letterSpacing: 0.5, alignSelf: "center", whiteSpace: "nowrap", color: esCorrecta ? C.ok : C.red }}>
                         {esCorrecta && esTuya ? "correcta · tu respuesta" : esCorrecta ? "correcta" : "tu respuesta"}
                       </span>
                     )}
@@ -3204,5 +3204,5 @@ const baseCSS = `
   --c-paper: #18181B; --c-card: #232326; --c-ink: #E8E6E1; --c-ink2: #A8A399; --c-hair: #3F3F46; --c-hair-a: rgba(63,63,70,0.4);
   --c-red: #E5484D; --c-redsoft: #3B1E20; --c-ok: #4ADE80; --c-oksoft: #1C3324; --c-slate: #93C5FD; --c-amber: #FBBF24;
 }
-* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .cabecera { position: sticky; top: 0; z-index: 5; } @media (max-width: 720px) { .cabecera { position: static; } .pantalla-test { min-height: 100vh; } }`;
+* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .cabecera { position: sticky; top: 0; z-index: 5; } @media (max-width: 720px) { .cabecera { position: static; } .pantalla-test { min-height: 100vh; } .fila-opcion { flex-wrap: wrap; row-gap: 2px !important; } .etq-opcion { order: -1; flex-basis: 100%; align-self: flex-start !important; } }`;
 
