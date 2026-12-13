@@ -71,4 +71,18 @@ export default [
     "c": 0,
     "exp": "Decreto Foral 45/2011, de 16 de mayo (POT 3 Área Central), Normativa, art. 20.2: el «Suelo No Urbanizable de Protección. Suelo de valor ambiental» comprende la Vegetación de especial interés, la Conectividad territorial, los Lugares de especial interés geológico (SNUPrtA: LEIG), los Humedales y la Zona Fluvial (a). El Suelo de valor paisajístico agrupa los Paisajes singulares y los Paisajes naturales (b), y el Suelo de valor cultural, los Caminos Históricos (c). El Suelo de valor para su explotación natural, agropecuario o forestal, no es una subcategoría del suelo no urbanizable de protección, sino del de preservación (art. 24.2) (d)."
   },
+  {
+    "id": "E51-F06",
+    "tema": "E51",
+    "variante_de": "E51-02",
+    "q": "Señale la respuesta INCORRECTA. Conforme a lo establecido en el artículo 7 de la Normativa del Decreto Foral 45/2011, de 16 de mayo, por el que se aprueba el Plan de Ordenación Territorial del Área Central, en relación con la revisión y la modificación del POT 3:",
+    "o": [
+      "Su revisión y modificación podrán ser propuestas por al menos la mitad de las entidades locales de su ámbito.",
+      "El POT 3 podrá modificarse o revisarse de acuerdo con lo dispuesto en el artículo 37 de la LFOTU.",
+      "Los supuestos en que procederá su revisión se enumeran sin carácter taxativo y son tres.",
+      "Su modificación se ajustará al procedimiento de elaboración y aprobación, sin necesidad de la fase de Avance."
+    ],
+    "c": 0,
+    "exp": "Decreto Foral 45/2011, de 16 de mayo (POT 3 Área Central), Normativa, art. 7.5: «La iniciativa para la revisión y modificación del POT corresponde al Departamento competente en materia de ordenación del territorio y podrá ser propuesta por al menos un tercio de las entidades locales incluidas en su ámbito». La INCORRECTA es la a), que eleva esa proporción mínima a la mitad. Las demás son ciertas: el POT podrá modificarse o revisarse de acuerdo con el artículo 37 de la LFOTU (art. 7.1; las remisiones a la LFOTU se entienden hoy hechas al Texto Refundido del Decreto Foral Legislativo 1/2017) (b); «En concreto y sin carácter taxativo, procederá la revisión en los siguientes supuestos», que son tres: cuando se apruebe una nueva ETN que establezca para la Comunidad Foral un MDT sustancialmente diferente del vigente en el momento de aprobación del POT; con la entrada en vigor de una nueva legislación en materia de ordenación del territorio que introduzca variaciones sustanciales que afecten al contenido, objeto y finalidad del POT; y cuando se considere necesaria la revisión por haber quedado superado el MDT que establece (art. 7.2) (c); y la revisión y la modificación se ajustarán al mismo procedimiento legalmente establecido para su elaboración y aprobación, aunque para la modificación no será necesaria la fase de Avance (art. 7.4) (d)."
+  },
 ];

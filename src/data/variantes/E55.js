@@ -29,4 +29,18 @@ export default [
     "c": 2,
     "exp": "PEPRI del Casco Antiguo, art. 90.2 (redacción del BON nº 68/2006): para las viviendas de nueva creación, «El frente mínimo de cada vivienda hacia esos espacios será de seis metros, o la anchura total de la parcela si ésta es menor. Si dicha anchura fuera superior a 5 metros, la vivienda contará cuando menos con dos huecos a fachada». Con 7 m, la parcela no es más estrecha de seis metros, así que el frente mínimo es de 6 m y no toda la anchura (fallan la a y la b); y como supera los 5 m, la vivienda debe tener al menos dos huecos a fachada (fallan la b y la d). La correcta es la c). La regla de la anchura total solo juega en parcelas de menos de seis metros. La salvedad que permite un frente inferior a seis metros es solo para actuaciones de renovación o de rehabilitación integral con agrupación de parcelas o edificios, si el edificio resultante se ajusta a las alineaciones y alturas y el número de viviendas resultante es inferior al inicial; aquí no hay agrupación."
   },
+  {
+    "id": "E55-F03",
+    "tema": "E55",
+    "variante_de": "E55-22",
+    "q": "Según el artículo 89.4 del Plan Especial de Protección y Reforma Interior del Casco Antiguo de Pamplona, en la redacción aprobada definitivamente por el Pleno el 3 de noviembre de 2016 (BON nº 9, de 13 de enero de 2017), un bar (grupo 1.2, uso prohibido) que disponía de licencia de apertura a la entrada en vigor de esa modificación, con un aforo de 80 personas en ese momento, quiere reformar el local. ¿Cuál de las siguientes reformas permite el artículo?",
+    "o": [
+      "Aumentar el aforo hasta 96 personas y ampliar en 10 m² la zona con acceso del público.",
+      "Aumentar el aforo hasta 120 personas, sin ampliar la superficie con acceso del público.",
+      "Aumentar el aforo hasta 108 personas y ampliar en 6 m² los servicios sanitarios.",
+      "Aumentar el aforo hasta 100 personas y ampliar en 10 m² los servicios sanitarios."
+    ],
+    "c": 3,
+    "exp": "PEPRI del Casco Antiguo, art. 89.4 (redacción del BON nº 9/2017): los bares del grupo 1.2 son usos prohibidos, y los establecimientos destinados a usos prohibidos que dispongan de licencia de actividad, obra o apertura a la entrada en vigor de la modificación «podrán realizar reformas de cualquier tipo siempre que no den lugar a un incremento del aforo superior al 25% sobre el contemplado en dicho momento ni de la superficie con acceso del público, sin considerar como tal a estos efectos los servicios sanitarios». Con 80 personas, el 25 % son 20: el aforo puede llegar a 100, porque ese aumento no es superior al 25 %, y ampliar los aseos no cuenta como superficie con acceso del público. La correcta es la d). La a) respeta el aforo (un 20 % más), pero amplía la superficie con acceso del público, que debe mantenerse. La b) (un 50 % más) y la c) (un 35 % más) superan el 25 %, aunque la c) solo amplíe los servicios sanitarios. El aforo o la superficie con acceso del público solo pueden crecer por encima de ese límite cuando se extinguen los usos prohibidos o se transforman en actividades de un grupo inferior."
+  },
 ];

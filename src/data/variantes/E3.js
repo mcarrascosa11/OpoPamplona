@@ -29,4 +29,32 @@ export default [
     "c": 0,
     "exp": "DB-SI, SI 3, apartado 5, tabla 5.1, escaleras para evacuación descendente, uso Residencial Vivienda: no protegida si h ≤ 14 m, protegida si h ≤ 28 m y especialmente protegida, que se admite en todo caso, por encima de 28 m. Con 12 m basta una escalera no protegida, y con 26 m, que supera 14 m sin pasar de 28 m, la escalera debe ser al menos protegida (a). La b) exige escalera protegida en el primer edificio, cuando 12 m no supera el límite de 14 m de la no protegida. La c) exige escalera especialmente protegida en el segundo, que solo es obligatoria por encima de 28 m. La d) comete los dos errores."
   },
+  {
+    "id": "E3-F03",
+    "tema": "E3",
+    "variante_de": "R-ATNAV20-067",
+    "q": "Según la tabla 1.1 de la Sección SI 4 del Documento Básico SI «Seguridad en caso de incendio» del Código Técnico de la Edificación, aprobado por el Real Decreto 314/2006, de 17 de marzo, ¿para qué uso fija la tabla en 1.000 m² de superficie construida el umbral a partir del cual se exige sistema de detección de incendio?",
+    "o": [
+      "Administrativo.",
+      "Comercial.",
+      "Residencial Público.",
+      "Pública concurrencia."
+    ],
+    "c": 3,
+    "exp": "DB-SI, SI 4, tabla 1.1: en el uso Pública concurrencia se exige sistema de detección de incendio «Si la superficie construida excede de 1000 m²» (d). En Administrativo (a) el umbral de 1.000 m² es el del sistema de alarma; la detección se exige si la superficie construida excede de 2.000 m², con detectores en las zonas de riesgo alto, y en todo el edificio si excede de 5.000 m². En Comercial (b) también es de 1.000 m² el umbral del sistema de alarma, pero la detección se exige si la superficie construida excede de 2.000 m². En Residencial Público (c) el sistema de detección y de alarma de incendio se exige si la superficie construida excede de 500 m²."
+  },
+  {
+    "id": "E3-F04",
+    "tema": "E3",
+    "variante_de": "R-ATNAV20-067",
+    "q": "Conforme a la tabla 1.1 de la Sección SI 4 del Documento Básico SI «Seguridad en caso de incendio» del Código Técnico de la Edificación, aprobado por el Real Decreto 314/2006, de 17 de marzo, un establecimiento de uso Pública concurrencia tiene 800 m² de superficie construida y una ocupación de 600 personas. En cuanto al sistema de detección de incendio y al sistema de alarma, debe disponer de:",
+    "o": [
+      "Sistema de detección y sistema de alarma.",
+      "Sistema de detección, pero no sistema de alarma.",
+      "Sistema de alarma, pero no sistema de detección.",
+      "Ni sistema de detección ni sistema de alarma."
+    ],
+    "c": 2,
+    "exp": "DB-SI, SI 4, tabla 1.1, uso Pública concurrencia: el sistema de alarma se exige «Si la ocupación excede de 500 personas» (y debe ser apto para emitir mensajes por megafonía), y el sistema de detección de incendio, «Si la superficie construida excede de 1000 m²». Con 600 personas hace falta sistema de alarma y con 800 m² no hace falta sistema de detección (c). La a) y la b) exigen la detección como si el umbral fuera de 500 m², que en este uso es el de las bocas de incendio equipadas. La b) y la d) prescinden de la alarma, que en Pública concurrencia depende de la ocupación y no de la superficie."
+  },
 ];

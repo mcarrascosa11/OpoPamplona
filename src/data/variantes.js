@@ -9,6 +9,7 @@
    Un archivo por tema en src/data/variantes/<TEMA>.js.
    ================================================================== */
 import G2 from "./variantes/G2.js";
+import G4 from "./variantes/G4.js";
 import G6 from "./variantes/G6.js";
 import G7 from "./variantes/G7.js";
 import G10 from "./variantes/G10.js";
@@ -32,6 +33,7 @@ import E30 from "./variantes/E30.js";
 import E31 from "./variantes/E31.js";
 import E32 from "./variantes/E32.js";
 import E33 from "./variantes/E33.js";
+import E35 from "./variantes/E35.js";
 import E37 from "./variantes/E37.js";
 import E38 from "./variantes/E38.js";
 import E40 from "./variantes/E40.js";
@@ -51,6 +53,7 @@ import E57 from "./variantes/E57.js";
 
 export const VARIANTES = [
   ...G2,
+  ...G4,
   ...G6,
   ...G7,
   ...G10,
@@ -74,6 +77,7 @@ export const VARIANTES = [
   ...E31,
   ...E32,
   ...E33,
+  ...E35,
   ...E37,
   ...E38,
   ...E40,

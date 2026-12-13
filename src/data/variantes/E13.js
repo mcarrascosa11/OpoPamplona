@@ -29,4 +29,46 @@ export default [
     "c": 0,
     "exp": "Ley Foral 10/2010, art. 50.1: el Departamento competente en materia de vivienda puede ejercitar el derecho de tanteo legal sobre la vivienda protegida «durante el plazo de sesenta días a partir del día siguiente a aquel en que se haya realizado la correspondiente comunicación, salvo que la misma sea incompleta o defectuosa»; es la a). Los otros plazos son distintos: los efectos de la comunicación caducan a los seis meses (art. 45.3); el transmitente debe entregar la copia del documento de transmisión en el plazo máximo de dos meses desde su formalización (art. 45.4), y el retracto se ejercita en el plazo de dos meses desde la entrega de esa copia o desde que se tuviera conocimiento de la transmisión (art. 51.2)."
   },
+  {
+    "id": "E13-F03",
+    "tema": "E13",
+    "variante_de": "E13-07",
+    "q": "Conforme a lo establecido en el artículo 7 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, en una promoción el precio final de las viviendas por metro cuadrado útil equivaldría a 1,40 veces el módulo ponderado vigente para la vivienda propiamente dicha y garaje anejo. Atendiendo solo a ese precio, las viviendas podrían calificarse:",
+    "o": [
+      "Como viviendas de protección oficial, pero no como viviendas de precio tasado.",
+      "Como viviendas de precio tasado, pero no como viviendas de protección oficial.",
+      "Tanto como viviendas de protección oficial como viviendas de precio tasado.",
+      "Ni como viviendas de protección oficial ni como viviendas de precio tasado."
+    ],
+    "c": 1,
+    "exp": "Ley Foral 10/2010, art. 7.4: el precio final de las viviendas de protección oficial por metro cuadrado útil «en ningún caso superará el equivalente a 1,30 veces el módulo ponderado vigente para la vivienda propiamente dicha y garaje anejo»; art. 7.5: el de las viviendas de precio tasado «en ningún caso superará el equivalente a 1,50 veces» ese mismo módulo. Un precio de 1,40 veces el módulo supera el tope de la protección oficial (1,30) y queda dentro del de precio tasado (1,50): por eso es la b). La a) invierte los dos límites, como si la protección oficial admitiera el precio más alto. La c) solo sería cierta si el precio no pasara de 1,30 veces el módulo, y la d) si pasara de 1,50. En los dos tipos, además, el precio máximo del metro cuadrado útil de otros anejos no supera el 40 % del precio máximo del metro cuadrado útil de vivienda."
+  },
+  {
+    "id": "E13-F04",
+    "tema": "E13",
+    "variante_de": "R-ATNAV25-052",
+    "q": "Conforme a lo establecido en el artículo 9 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, una vivienda de 135 metros cuadrados útiles, sin contar sus anejos, podrá calificarse como vivienda de precio tasado:",
+    "o": [
+      "Solo si es una vivienda rural promovida para uso propio.",
+      "En cualquier caso, pues no excede del máximo general.",
+      "Solo en caso de que se destine a familias numerosas.",
+      "En ningún caso, aunque se destine a familias numerosas."
+    ],
+    "c": 2,
+    "exp": "Ley Foral 10/2010, art. 9.2: «Las viviendas de precio tasado deberán tener una superficie útil igual o inferior a 120 metros cuadrados, o a 140 metros cuadrados en caso de que se destinen a familias numerosas». Con 135 m² útiles se supera el máximo general de 120 m², pero no el de 140 m² para familias numerosas: es la c). La b) falla porque 135 m² excede del máximo general de 120 m². La d) aplicaría un límite inferior a 135 m² para las familias numerosas, como los 120 m² que el art. 9.1 fija para las de protección oficial destinadas a ellas. La a) confunde el régimen de la vivienda rural (la unifamiliar promovida para uso propio por quien justifica dedicarse a una actividad agraria): el art. 9.3 le permite contar, además, con hasta 100 m² de anejos vinculados, ampliables a 120 m² en las de precio tasado, pero no amplía la superficie útil de la vivienda."
+  },
+  {
+    "id": "E13-F05",
+    "tema": "E13",
+    "variante_de": "R-NAV26-067",
+    "q": "Según la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, una promotora privada pide la calificación de viviendas protegidas de nueva construcción, y la normativa urbanística permite en cada caso la combinación de viviendas que se indica; la reserva que se menciona es la que hace el planeamiento para la promoción de viviendas de protección oficial. Conforme a su artículo 7, ¿en cuál de los siguientes edificios NO se aplica el requisito de la repercusión máxima del coste del suelo y la urbanización sobre el precio máximo de venta?",
+    "o": [
+      "Un edificio que combina viviendas de protección oficial y de precio tasado.",
+      "Un edificio que combina viviendas de precio tasado y viviendas libres.",
+      "Un edificio de viviendas de protección oficial en alquiler sobre parcela no reservada.",
+      "Un edificio de viviendas de protección oficial en propiedad sobre parcela reservada."
+    ],
+    "c": 1,
+    "exp": "Ley Foral 10/2010, art. 7.9: en un mismo edificio pueden coexistir viviendas libres y protegidas, si así lo permite la normativa urbanística, y «En tal caso, no será de aplicación el requisito de la repercusión máxima del coste del suelo y la urbanización»; por eso es la b). La a) es el otro supuesto de coexistencia del mismo apartado: si conviven distintos tipos de vivienda protegida, el requisito sí se aplica, y es «el aplicable a las viviendas de precio tasado» (el 20 % del art. 7.5). La c) tiene el tope del 30 % que el art. 7.4 fija para la promoción de viviendas de protección oficial en alquiler sobre parcelas no reservadas por el planeamiento a la protección oficial, y la d) el tope general del 17,5 % de la protección oficial (art. 7.4). Además del caso de la b), el requisito tampoco se aplica a las viviendas protegidas creadas por cambio de uso de un edificio preexistente, establecimiento o local (art. 7.9), ni a las actuaciones residenciales promovidas por administraciones públicas o sociedades públicas dependientes (art. 7.4)."
+  },
 ];
