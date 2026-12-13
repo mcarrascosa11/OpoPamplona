@@ -121,6 +121,28 @@ const ordenOpciones = (q) => (q && Array.isArray(q.o) ? q.o.map((_, i) => i) : [
 // No modifica el historial: solamente decide qué preguntas merecen volver a
 // aparecer hoy. La prioridad combina el fallo aún pendiente, el rendimiento
 // histórico y el tiempo transcurrido desde la última vez que se vio.
+// Plan de cada día de lunes a viernes: 1) repaso del resumen de un tema (15 min), 2) test (sesión de hoy)
+// y 3) repetir los fallos del test. Lo hecho se guarda en state.diario[fecha] = { resumen, repetidos }.
+// El tema del repaso es, de los dos temas del bloque que más puntos quitan (peso × % de fallo), el que
+// hace más tiempo que no se repasa; una vez abierto, se queda fijo para ese día.
+const recortarDiario = (diario) => Object.fromEntries(Object.entries(diario).sort(([x], [y]) => (x < y ? -1 : 1)).slice(-40));
+const temaResumenDelDia = (bloque, state, hoyIso) => {
+  if (!bloque) return null;
+  const fijado = state.diario?.[hoyIso]?.resumen;
+  if (fijado) return fijado;
+  const candidatos = bloque.temas
+    .filter((t) => (REPARTO_PAMPLONA[t] || 0) > 0 && RESUMENES[t])
+    .map((t) => {
+      const st = state.temas?.[t] || {}; const vistas = st.vistas || 0;
+      const acierto = vistas >= 10 ? (st.aciertos || 0) / vistas : 0.5;
+      return { t, acierto, vistas, peso: REPARTO_PAMPLONA[t], pierdes: REPARTO_PAMPLONA[t] * (1 - acierto) };
+    })
+    .sort((x, y) => y.pierdes - x.pierdes)
+    .slice(0, 2);
+  if (!candidatos.length) return null;
+  const ultimaVez = (t) => Object.entries(state.diario || {}).filter(([, d]) => d.resumen === t).map(([iso]) => iso).sort().pop() || "";
+  return [...candidatos].sort((x, y) => ultimaVez(x.t).localeCompare(ultimaVez(y.t)) || y.pierdes - x.pierdes)[0].t;
+};
 // Refuerzo: los temas que más preguntas te cuestan en el examen estimado de Pamplona, es decir,
 // lo que pesa cada tema en el reparto por lo que fallas en él (con menos de 10 contestadas se toma un 50 %).
 const temasRefuerzo = (temas = {}, n = 5) => Object.entries(REPARTO_PAMPLONA)
@@ -199,6 +221,10 @@ export default function App() {
   // Sesión elegida en el calendario de Inicio (un día atrasado o el de hoy) para abrirla en Test.
   const [preset, setPreset] = useState(null);
   const abrirSesion = (pr) => { setPreset(pr); setTab("test"); };
+  // Resumen elegido desde «Hoy toca» (paso 1 del día) para abrirlo directamente en Resúmenes.
+  const [resumenPreset, setResumenPreset] = useState(null);
+  const abrirResumen = (t) => { setResumenPreset(t); setTab("resumenes"); };
+  const irATab = (k) => { setResumenPreset(null); setTab(k); };
   const [darkMode, setDarkMode] = useState(() => {
     try { return localStorage.getItem("opo-dark-mode") === "1"; } catch { return false; }
   });
@@ -228,11 +254,11 @@ export default function App() {
   return (
     <div style={wrap} data-theme={darkMode ? "dark" : "light"}>
       <style>{baseCSS}</style>
-      <Header tab={tab} setTab={setTab} saving={saving} darkMode={darkMode} toggleDark={toggleDark} />
+      <Header tab={tab} setTab={irATab} saving={saving} darkMode={darkMode} toggleDark={toggleDark} />
       <main style={{ maxWidth: 920, margin: "0 auto", padding: "0 18px 64px" }}>
-        {tab === "inicio" && <Inicio state={state} persist={persist} setTab={setTab} abrirSesion={abrirSesion} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
+        {tab === "inicio" && <Inicio state={state} persist={persist} setTab={setTab} abrirSesion={abrirSesion} abrirResumen={abrirResumen} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
         {tab === "temas" && <VistaLectura state={state} persist={persist} />}
-        {tab === "resumenes" && <Resumenes state={state} persist={persist} />}
+        {tab === "resumenes" && <Resumenes state={state} persist={persist} inicial={resumenPreset} />}
         {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} />}
         {tab === "supuestos" && <Supuestos state={state} persist={persist} />}
         {tab === "progreso" && <Progreso state={state} persist={persist} />}
@@ -279,7 +305,7 @@ function Header({ tab, setTab, saving, darkMode, toggleDark }) {
 // Lo que toca hoy según la semana tipo del plan de estudio, con la semana en un calendario:
 // cada día hecho, pendiente u hoy. Tocar un día pendiente abre su sesión en Test.
 // Un día atrasado se puede «saltar»: cuenta como hecho sin tanda (state.planSaltados).
-function HoyToca({ state, persist, abrirSesion }) {
+function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
   const hoy = new Date();
   const dia = hoy.getDay();
   const bloque = bloqueDelDia(hoy);
@@ -297,6 +323,15 @@ function HoyToca({ state, persist, abrirSesion }) {
     persist({ ...state, planSaltados: [...new Set([...saltados, d.iso])] });
   };
   const deHoy = semana.find((d) => d.iso === isoLocal(hoy));
+  const hoyIso = isoLocal(hoy);
+  const diaHoy = (state.diario || {})[hoyIso] || {};
+  const temaRes = temaResumenDelDia(bloque, state, hoyIso);
+  const leerResumen = (t) => {
+    if (!diaHoy.resumen) persist({ ...state, diario: recortarDiario({ ...(state.diario || {}), [hoyIso]: { ...diaHoy, resumen: t } }) });
+    abrirResumen(t);
+  };
+  // Última sesión de hoy guardada (para repetir sus fallos desde aquí si se salió del resultado).
+  const sesionHoy = [...(state.sesiones || [])].reverse().find((s) => s.plan === hoyIso && String(s.titulo || "").startsWith("Sesión de hoy") && s.detalle);
   const titulo = bloque ? `${bloque.nombre} · ${bloque.titulo}` : dia === 6 ? "Sábado · Simulacro Pamplona" : "Domingo · Día libre";
   // Lo que se marca como «seguro» tiene que acertarse siempre: el objetivo es 100 para asegurar 90.
   const seguro = (state.confianza || {}).seguro;
@@ -336,11 +371,43 @@ function HoyToca({ state, persist, abrirSesion }) {
           </div>
         </div>
       )}
-      {bloque && deHoy?.estado !== "hecha" && (
-        <p style={p}>Sesión de hoy: los <b>{vencidas}</b> fallos que vuelven hoy (como mucho, el 60 % de la sesión), mezclados con preguntas de {bloque.detalle}, unas {pesoBloque(bloque)} de 100 en el examen. Corrige cada fallo leyendo el artículo y apunta la regla en una línea.</p>
-      )}
+      {bloque && deHoy && (deHoy.estado === "hoy" || deHoy.estado === "hecha") && (() => {
+        const hecho1 = !!diaHoy.resumen, hecho2 = deHoy.estado === "hecha", hecho3 = hecho2 && !!diaHoy.repetidos;
+        const st = state.temas?.[temaRes] || {}; const vistasRes = st.vistas || 0;
+        const paso = (n, hecho, tituloPaso, contenido) => (
+          <div style={{ display: "flex", gap: 10, padding: "10px 0", borderTop: n > 1 ? `1px solid ${C.hair}` : "none" }}>
+            <div style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 13, border: `1.5px solid ${hecho ? C.ok : C.ink}`, background: hecho ? C.okSoft : "transparent", color: hecho ? C.ok : C.ink, fontFamily: MONO, fontWeight: 700, fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center" }}>{hecho ? "✓" : n}</div>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 14.5, color: hecho ? C.ok : C.ink, marginBottom: 4 }}>{tituloPaso}</div>
+              {contenido}
+            </div>
+          </div>
+        );
+        return (
+          <div style={{ border: `1.5px solid ${C.ink}`, borderRadius: 6, padding: "6px 12px", marginBottom: 12 }}>
+            {temaRes && paso(1, hecho1, `Repaso · resumen de ${temaRes} (15 min)`, (
+              <>
+                <p style={{ ...pSmall, margin: "0 0 8px" }}>{temaTitulo(temaRes)}. Es, de este bloque, el tema que más puntos te quita: pesa {REPARTO_PAMPLONA[temaRes]} de 100{vistasRes >= 10 ? ` y aciertas el ${Math.round(((st.aciertos || 0) / vistasRes) * 100)} %` : ""}. Lee las tablas y las reglas antes del test.</p>
+                <button className="cta" style={hecho1 ? ctaGhost : ctaPrimary} onClick={() => leerResumen(temaRes)}>{hecho1 ? "Volver al resumen" : "Leer el resumen →"}</button>
+              </>
+            ))}
+            {paso(2, hecho2, "Test · sesión de hoy", (
+              <>
+                <p style={{ ...pSmall, margin: hecho2 ? 0 : "0 0 8px" }}>{hecho2 ? "Hecha." : <>30 preguntas: los <b>{vencidas}</b> fallos que vuelven hoy (como mucho, el 60 %), mezclados con preguntas de {bloque.detalle}, unas {pesoBloque(bloque)} de 100 en el examen.</>}</p>
+                {!hecho2 && <button className="cta" style={hecho1 || !temaRes ? ctaPrimary : ctaGhost} onClick={() => abrir(deHoy)}>Empezar la sesión →</button>}
+              </>
+            ))}
+            {paso(3, hecho3, "Repetir los fallos", (
+              <>
+                <p style={{ ...pSmall, margin: hecho2 && !hecho3 && sesionHoy ? "0 0 8px" : 0 }}>{hecho3 ? "Hecho." : "Al acabar el test, repite los fallos hasta acertar cada uno. Lee la explicación entera y, en los que ibas seguro, apunta la regla en una línea."}</p>
+                {hecho2 && !hecho3 && sesionHoy && <button className="cta" style={ctaPrimary} onClick={() => abrirSesion({ repetirSesion: sesionHoy.fecha })}>Repetir los fallos de hoy →</button>}
+              </>
+            ))}
+          </div>
+        );
+      })()}
       {dia === 6 && deHoy?.estado !== "hecha" && <p style={p}>Simulacro de 100 con el reparto de Pamplona, a 100 minutos y marcando la seguridad. Después, 20 minutos para mirar los fallos.</p>}
-      {deHoy?.estado === "hecha" && <p style={p}>La sesión de hoy ya está hecha.{pendientes.length ? " Si te apetece, puedes recuperar una atrasada." : ""}</p>}
+      {deHoy?.estado === "hecha" && !bloque && <p style={p}>La sesión de hoy ya está hecha.{pendientes.length ? " Si te apetece, puedes recuperar una atrasada." : ""}</p>}
       {dia === 0 && <p style={p}>Día libre.{pendientes.length ? " Si te apetece, puedes recuperar una sesión atrasada." : ""} Mañana vuelven {vencidas} fallos{vencidas ? " como mínimo" : ""}.</p>}
       {pendientes.length > 0 && (
         <div style={{ marginBottom: 12 }}>
@@ -367,7 +434,7 @@ function HoyToca({ state, persist, abrirSesion }) {
           Cuando marcas «seguro» aciertas el {Math.round((seguro.aciertos / nSeguro) * 100)} % · objetivo: 100 %
         </p>
       )}
-      {deHoy && deHoy.estado === "hoy" && <button className="cta" style={ctaPrimary} onClick={() => abrir(deHoy)}>{dia === 6 ? "Empezar el simulacro →" : "Empezar la sesión de hoy →"}</button>}
+      {deHoy && deHoy.estado === "hoy" && !bloque && <button className="cta" style={ctaPrimary} onClick={() => abrir(deHoy)}>{dia === 6 ? "Empezar el simulacro →" : "Empezar la sesión de hoy →"}</button>}
       <div style={{ borderTop: `1px solid ${C.hair}`, marginTop: 16, paddingTop: 12 }}>
         <Label>¿Tienes más tiempo? · Refuerzo</Label>
         <p style={{ ...pSmall, margin: "0 0 10px" }}>{NUM_REFUERZO} preguntas de los temas que más puntos te quitan en el examen (lo que pesan por lo que fallas): {refuerzo.map((r) => `${r.tema}${r.vistas >= 10 ? ` (${Math.round(r.acierto * 100)} %)` : ""}`).join(", ")}. Con corrección al momento; es una tanda extra y no cuenta para el calendario.</p>
@@ -377,7 +444,7 @@ function HoyToca({ state, persist, abrirSesion }) {
   );
 }
 
-function Inicio({ state, persist, setTab, abrirSesion, reload }) {
+function Inicio({ state, persist, setTab, abrirSesion, abrirResumen, reload }) {
   const [codigo, setCod] = useState(getCodigo());
   const [backupMsg, setBackupMsg] = useState(null); // { ok, texto }
   const [syncMsg, setSyncMsg] = useState(null);
@@ -449,7 +516,7 @@ function Inicio({ state, persist, setTab, abrirSesion, reload }) {
 
   return (
     <div>
-      <HoyToca state={state} persist={persist} abrirSesion={abrirSesion} />
+      <HoyToca state={state} persist={persist} abrirSesion={abrirSesion} abrirResumen={abrirResumen} />
       <Ficha codigo="PLAN DE ATAQUE" titulo="Cómo se gana esta plaza">
         <p style={p}>Dos pruebas eliminatorias que se suman. La <b>1ª</b> (test, 100 preguntas, 30 pts, penaliza 1/3, mínimo 15) y la <b>2ª</b> (supuestos, 70 pts, mínimo 35). <b>Primero el test, apuntando a 100 de 100 para asegurar 90; los supuestos, después.</b></p>
         <p style={p}>Sin consulta de textos en ninguna prueba: hay que llevar artículos, plazos y umbrales memorizados. Por eso el test cita el artículo en cada explicación.</p>
@@ -1154,12 +1221,12 @@ function VistaLectura({ state, persist }) {
 }
 
 /* ---------- RESÚMENES ---------- */
-function Resumenes({ state, persist }) {
+function Resumenes({ state, persist, inicial = null }) {
   const disponibles = [...Object.keys(RESUMENES)].sort((a, b) => {
     if (esGeneral(a) !== esGeneral(b)) return esGeneral(a) ? -1 : 1;
     return temaNum(a) - temaNum(b);
   });
-  const [sel, setSel] = useState(disponibles[0] || null);
+  const [sel, setSel] = useState(inicial && RESUMENES[inicial] ? inicial : disponibles[0] || null);
   // Índices de bloque abiertos. Se parte de todo plegado: así el tema entra de
   // una pantalla y se despliega solo lo que se va a repasar.
   const [abiertos, setAbiertos] = useState(() => new Set());
@@ -1568,10 +1635,14 @@ function Test({ state, persist, preset, clearPreset }) {
   };
   const [planFecha, setPlanFecha] = useState(() => preset?.fecha || (esSabado ? planPara("simulacro") : planPara("bloque", preset?.bloque || (bloqueDelDia() || BLOQUES_SEMANA[0]).dia)));
   const [pendiente, setPendiente] = useState(() => leerTanda());
-  useEffect(() => { if (preset?.continuar && pendiente) continuarTanda(); if (preset) clearPreset(); }, []);
+  useEffect(() => {
+    if (preset?.continuar && pendiente) continuarTanda();
+    if (preset?.repetirSesion) repetirDeSesion(preset.repetirSesion);
+    if (preset) clearPreset();
+  }, []);
   const nombrePlan = (iso) => fechaDeIso(iso).toLocaleDateString("es-ES", { weekday: "long", day: "numeric" });
   const elegirBloque = (dia) => { setBloqueSel(dia); setPlanFecha(planPara("bloque", dia)); };
-  const [numHoy, setNumHoy] = useState(45);
+  const [numHoy, setNumHoy] = useState(30);
   // Seguridad de cada respuesta (seguro / dudo / a ciegas), en paralelo a answers.
   const [conSeguridad, setConSeguridad] = useState(esSabado || preset?.modo === "refuerzo");
   const [conf, setConf] = useState([]);
@@ -1744,6 +1815,18 @@ const iniciar = () => {
     setFase("run");
   };
 
+  // Paso 3 desde Inicio: repetir los fallos (y blancos) de una sesión ya guardada, por su fecha.
+  const repetirDeSesion = (fecha) => {
+    const s = (state.sesiones || []).find((x) => x.fecha === fecha);
+    if (!s || !s.detalle) return;
+    const falladas = s.detalle
+      .map((d) => ({ d, q: PREGUNTA_POR_ID.get(d.id) }))
+      .filter(({ d, q }) => q && d.r !== q.c)
+      .map(({ q }) => ({ ...q, _order: ordenOpciones(q) }));
+    if (!falladas.length) return;
+    setModo("hoy"); setPlanFecha(s.plan || null); setPool([]);
+    setCola(shuffle(falladas)); setSelRep(null); setShownRep(false); setRondaRep({ total: falladas.length, intentos: 0 }); setFase("repite");
+  };
   // Retomar la tanda guardada, tal como estaba (respuestas, seguridad, pregunta y tiempo que quedaba).
   const continuarTanda = () => {
     const x = pendiente; if (!x) return;
@@ -1804,6 +1887,13 @@ const iniciar = () => {
   // En el móvil la cabecera no se queda fija: al empezar y al cambiar de pregunta, la pantalla
   // sube al principio de la pregunta (o del cronómetro en el simulacro) y la cabecera queda fuera.
   const runRef = useRef(null);
+  // Paso 3 del día: al acabar de repetir los fallos de la sesión de hoy, queda marcado en state.diario.
+  useEffect(() => {
+    if (fase !== "repite" || cola.length || !rondaRep.total || modo !== "hoy" || !planFecha) return;
+    const d = (state.diario || {})[planFecha] || {};
+    if (d.repetidos) return;
+    persist({ ...state, diario: recortarDiario({ ...(state.diario || {}), [planFecha]: { ...d, repetidos: true } }) });
+  }, [fase, cola.length]);
   useEffect(() => {
     if (fase !== "run" || !runRef.current || window.innerWidth > 720) return;
     const arriba = runRef.current.getBoundingClientRect().top + window.scrollY - 8;
@@ -1857,6 +1947,8 @@ const iniciar = () => {
     });
     next.confianza = confianza;
     const a = rs.filter((r) => r.ok).length, f = rs.filter((r) => !r.ok && !r.blank).length, b = rs.filter((r) => r.blank).length;
+    // Sesión de hoy sin fallos ni blancos: el paso 3 (repetir los fallos) queda hecho.
+    if (modo === "hoy" && planFecha && !(f + b)) next.diario = recortarDiario({ ...(state.diario || {}), [planFecha]: { ...((state.diario || {})[planFecha] || {}), repetidos: true } });
     // Temas reales que han salido en esta tanda (por si el pool mezcla varios)
     const temasSeleccionados = [...new Set(pool.map((q) => q.tema))];
     const numeros = temasSeleccionados.map((t) => parseInt(t.replace(/\D/g, ""), 10));
@@ -2263,7 +2355,7 @@ next.sesiones = [
           <p style={p}>{rondaRep.intentos === rondaRep.total ? "Todos a la primera." : `Te ha costado ${rondaRep.intentos} intentos.`} Volverán mañana en la sesión de hoy y después, espaciados, hasta que queden superados.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button className="cta" style={ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>
-            <button className="cta" style={ctaGhost} onClick={() => setFase("fin")}>Volver al resultado</button>
+            {pool.length > 0 && <button className="cta" style={ctaGhost} onClick={() => setFase("fin")}>Volver al resultado</button>}
           </div>
         </Ficha>
       );
@@ -2299,7 +2391,7 @@ next.sesiones = [
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {!shownRep && <button className="cta" style={ctaPrimary} disabled={selRep === null} onClick={() => { setShownRep(true); setRondaRep((r) => ({ ...r, intentos: r.intentos + 1 })); }}>Comprobar</button>}
           {shownRep && <button className="cta" style={ctaPrimary} onClick={siguienteRep}>{acierto && cola.length === 1 ? "Terminar" : "Siguiente →"}</button>}
-          <button className="cta" style={ctaGhost} onClick={() => setFase("fin")}>Dejar la ronda</button>
+          <button className="cta" style={ctaGhost} onClick={() => setFase(pool.length ? "fin" : "config")}>Dejar la ronda</button>
         </div>
       </Ficha>
     );
@@ -2372,14 +2464,15 @@ next.sesiones = [
           const partes = [fallosCola ? txtFallos : "", suertes ? txtSuerte : ""].filter(Boolean).join(" ");
           const unoSolo = fallosCola + suertes === 1;
           const notaFuera = fuera ? ` ${fuera === 1 ? "Un fallo es" : `${fuera} fallos son`} de temas que no tienen preguntas en el reparto estimado: no ${fuera === 1 ? "entra" : "entran"} en el repaso, pero te ${fuera === 1 ? "saldrá" : "saldrán"} en las sesiones de su bloque.` : "";
-          return <p style={{ ...pSmall, marginBottom: 14 }}>{partes ? `${partes} ${unoSolo ? "vuelve" : "vuelven"} mañana en la sesión de hoy. Cada vez que ${unoSolo ? "la aciertes cuando le toque" : "los aciertes cuando les toque"}, también marcando dudo, se espacian más: 3, 7, 14 y 30 días. No hace falta repetirlos ahora: lo que los fija es recordarlos esos días, cuando ya se te empiezan a olvidar.` : ""}{notaFuera}</p>;
+          return <p style={{ ...pSmall, marginBottom: 14 }}>{partes ? `${partes} ${unoSolo ? "vuelve" : "vuelven"} mañana en la sesión de hoy. Cada vez que ${unoSolo ? "la aciertes cuando le toque" : "los aciertes cuando les toque"}, también marcando dudo, se espacian más: 3, 7, 14 y 30 días. ${modo === "hoy" ? "Ahora toca el paso 3: repetirlos hasta acertarlos, leyendo la explicación. Después, lo que los fija es recordarlos esos días, cuando ya se te empiezan a olvidar." : "No hace falta repetirlos ahora: lo que los fija es recordarlos esos días, cuando ya se te empiezan a olvidar."}` : ""}{notaFuera}</p>;
         })()}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button className="cta" style={ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>
-          {f + b > 0 && <button className="cta" style={ctaGhost} onClick={() => {
+          {modo !== "hoy" && <button className="cta" style={ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>}
+          {f + b > 0 && <button className="cta" style={modo === "hoy" ? ctaPrimary : ctaGhost} onClick={() => {
             const falladas = pool.filter((q, i) => !rs[i].ok).map((q) => ({ ...q, _order: ordenOpciones(q) }));
             setCola(shuffle(falladas)); setSelRep(null); setShownRep(false); setRondaRep({ total: falladas.length, intentos: 0 }); setFase("repite");
-          }}>Repetir los {f + b} fallos ahora (opcional)</button>}
+          }}>{modo === "hoy" ? `Paso 3 · Repetir los ${f + b} fallos →` : `Repetir los ${f + b} fallos ahora (opcional)`}</button>}
+          {modo === "hoy" && <button className="cta" style={ctaGhost} onClick={() => setFase("config")}>Otra tanda</button>}
         </div>
       </Ficha>
 
