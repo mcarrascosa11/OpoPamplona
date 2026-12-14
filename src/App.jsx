@@ -3,6 +3,7 @@ import { TEMAS_GENERAL, TEMAS_ESP, temaTitulo, esGeneral, temaNum, totalGeneral,
 import { PREGUNTAS } from "./data/preguntas.js";
 import { REALES, EXAMENES_REALES } from "./data/reales.js";
 import { RESUMENES } from "./data/resumenes.js";
+import { REPASOS } from "./data/repasos.js";
 import { SUPUESTOS } from "./data/supuestos.js";
 import { loadState, saveState, syncDisponible, getCodigo, setCodigo, codigoSeguro, generarCodigoSeguro } from "./lib/storage.js";
 import { supabase } from "./lib/supabase.js";
@@ -121,17 +122,19 @@ const ordenOpciones = (q) => (q && Array.isArray(q.o) ? q.o.map((_, i) => i) : [
 // No modifica el historial: solamente decide qué preguntas merecen volver a
 // aparecer hoy. La prioridad combina el fallo aún pendiente, el rendimiento
 // histórico y el tiempo transcurrido desde la última vez que se vio.
-// Plan de cada día de lunes a viernes: 1) repaso del resumen de un tema (15 min), 2) test (sesión de hoy)
+// Plan de cada día de lunes a viernes: 1) repaso de 15 minutos de un tema, 2) test (sesión de hoy)
 // y 3) repetir los fallos del test. Lo hecho se guarda en state.diario[fecha] = { resumen, repetidos }.
 // El tema del repaso es, de los dos temas del bloque que más puntos quitan (peso × % de fallo), el que
-// hace más tiempo que no se repasa; una vez abierto, se queda fijo para ese día.
+// hace más tiempo que no se repasa; una vez abierto, se queda fijo para ese día. Si el bloque tiene temas
+// con «Repaso de 15 minutos» (src/data/repasos.js), se elige entre ellos; si no, entre los que tienen resumen.
 const recortarDiario = (diario) => Object.fromEntries(Object.entries(diario).sort(([x], [y]) => (x < y ? -1 : 1)).slice(-40));
 const temaResumenDelDia = (bloque, state, hoyIso) => {
   if (!bloque) return null;
   const fijado = state.diario?.[hoyIso]?.resumen;
   if (fijado) return fijado;
-  const candidatos = bloque.temas
-    .filter((t) => (REPARTO_PAMPLONA[t] || 0) > 0 && RESUMENES[t])
+  const conPeso = bloque.temas.filter((t) => (REPARTO_PAMPLONA[t] || 0) > 0);
+  const conRepaso = conPeso.filter((t) => REPASOS[t]);
+  const candidatos = (conRepaso.length ? conRepaso : conPeso.filter((t) => RESUMENES[t]))
     .map((t) => {
       const st = state.temas?.[t] || {}; const vistas = st.vistas || 0;
       const acierto = vistas >= 10 ? (st.aciertos || 0) / vistas : 0.5;
@@ -385,10 +388,10 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
         );
         return (
           <div style={{ border: `1.5px solid ${C.ink}`, borderRadius: 6, padding: "6px 12px", marginBottom: 12 }}>
-            {temaRes && paso(1, hecho1, `Repaso · resumen de ${temaRes} (15 min)`, (
+            {temaRes && paso(1, hecho1, REPASOS[temaRes] ? `Repaso de 15 minutos · ${temaRes}` : `Repaso · resumen de ${temaRes} (15 min)`, (
               <>
-                <p style={{ ...pSmall, margin: "0 0 8px" }}>{temaTitulo(temaRes)}. Es, de este bloque, el tema que más puntos te quita: pesa {REPARTO_PAMPLONA[temaRes]} de 100{vistasRes >= 10 ? ` y aciertas el ${Math.round(((st.aciertos || 0) / vistasRes) * 100)} %` : ""}. Lee las tablas y las reglas antes del test.</p>
-                <button className="cta" style={hecho1 ? ctaGhost : ctaPrimary} onClick={() => leerResumen(temaRes)}>{hecho1 ? "Volver al resumen" : "Leer el resumen →"}</button>
+                <p style={{ ...pSmall, margin: "0 0 8px" }}>{temaTitulo(temaRes)}. Es, de este bloque, el tema que más puntos te quita: pesa {REPARTO_PAMPLONA[temaRes]} de 100{vistasRes >= 10 ? ` y aciertas el ${Math.round(((st.aciertos || 0) / vistasRes) * 100)} %` : ""}. {REPASOS[temaRes] ? `Lee las ${REPASOS[temaRes].reglas.length} reglas con su trampa y las tablas antes del test.` : "Lee las tablas y las reglas antes del test."}</p>
+                <button className="cta" style={hecho1 ? ctaGhost : ctaPrimary} onClick={() => leerResumen(temaRes)}>{REPASOS[temaRes] ? (hecho1 ? "Volver al repaso" : "Leer el repaso →") : (hecho1 ? "Volver al resumen" : "Leer el resumen →")}</button>
               </>
             ))}
             {paso(2, hecho2, "Test · sesión de hoy", (
@@ -1221,6 +1224,54 @@ function VistaLectura({ state, persist }) {
 }
 
 /* ---------- RESÚMENES ---------- */
+// Repaso de 15 minutos (src/data/repasos.js): las reglas que más fallas y más caen, cada una con su
+// trampa, y las tablas que más rinden. Va encima del resumen completo y lo abre el paso 1 de «Hoy toca».
+function RepasoRapido({ codigo }) {
+  const rep = REPASOS[codigo];
+  if (!rep) return null;
+  return (
+    <Ficha codigo={`${codigo} · REPASO DE 15 MINUTOS`} titulo="Lo que más fallas y más cae">
+      <p style={pSmall}>{rep.reglas.length} reglas, cada una con la trampa que ponen los exámenes, y {rep.tablas.length === 1 ? "una tabla" : `${rep.tablas.length} tablas`}. El resumen completo sigue debajo.</p>
+      <ol style={{ listStyle: "none", padding: 0, margin: "12px 0 0" }}>
+        {rep.reglas.map((x, i) => (
+          <li key={i} style={{ padding: "11px 0", borderTop: `1px solid ${C.hair}` }}>
+            <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, letterSpacing: 0.5, color: C.red, marginBottom: 4 }}>{i + 1} · {x.art}</div>
+            <div style={{ fontFamily: SANS, fontSize: 14.5, lineHeight: 1.55, color: C.ink }}>{x.regla}</div>
+            {x.trampa && (
+              <div style={{ fontFamily: SANS, fontSize: 13, lineHeight: 1.5, color: C.ink2, marginTop: 6, paddingLeft: 10, borderLeft: `2px solid ${C.amber}` }}>
+                <b style={{ color: C.amber }}>Trampa.</b> {x.trampa}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      {rep.tablas.map((tabla, i) => (
+        <div key={i} style={{ marginTop: 20, overflowX: "auto" }}>
+          <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, color: C.slate, marginBottom: 7 }}>{tabla.titulo.toUpperCase()}</div>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: SANS, fontSize: 12.5 }}>
+            <thead>
+              <tr>
+                {tabla.columnas.map((col, j) => (
+                  <th key={j} style={{ textAlign: "left", padding: "6px 8px", borderBottom: `2px solid ${C.ink}`, color: C.ink, fontFamily: MONO, fontSize: 10, letterSpacing: 0.4, verticalAlign: "bottom" }}>{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {tabla.filas.map((fila, j) => (
+                <tr key={j}>
+                  {fila.map((celda, k) => (
+                    <td key={k} style={{ padding: "6px 8px", borderBottom: `1px solid ${C.hair}`, verticalAlign: "top", lineHeight: 1.4, color: C.ink, fontWeight: k === 0 ? 600 : 400 }}>{celda}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </Ficha>
+  );
+}
+
 function Resumenes({ state, persist, inicial = null }) {
   const disponibles = [...Object.keys(RESUMENES)].sort((a, b) => {
     if (esGeneral(a) !== esGeneral(b)) return esGeneral(a) ? -1 : 1;
@@ -1292,6 +1343,8 @@ function Resumenes({ state, persist, inicial = null }) {
           </optgroup>
         </select>
       </Ficha>
+
+      {sel && <RepasoRapido codigo={sel} />}
 
       {r && (
         <Ficha codigo={`${sel} · ${esGeneral(sel) ? "GENERAL (solo test)" : "ESPECÍFICO"}`} titulo={temaTitulo(sel)}>
