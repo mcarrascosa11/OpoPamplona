@@ -1,0 +1,51 @@
+// Repaso de 15 minutos del tema E53: las reglas que Marcos más falla y las que más caen en exámenes reales.
+// Ver la explicación en src/data/repasos.js.
+export default {
+  tema: "E53",
+  actualizado: "2026-12-14",
+  reglas: [
+    { "art": "Art. 13", "regla": "El Área de Reparto sirve para obtener el APROVECHAMIENTO TIPO y es también el ámbito al que se refiere el USO CARACTERÍSTICO (arts. 46 y 58). Su delimitación es estructurante (plano general n.º 7).", "trampa": "Te ofrecerán Zona, Unidad Básica, parcela o edificación: son los ámbitos de los usos global, pormenorizado y detallado (art. 27), no del característico." },
+    { "art": "Arts. 15, 47 y 59", "regla": "En las Áreas de Reparto el ámbito de cómputo del aprovechamiento es la PARCELA, y la superficie de los Sistemas Generales SÍ computa, en su caso, para el aprovechamiento tipo.", "trampa": "Te dirán que el ámbito de cómputo es la Unidad de Ejecución o que los Sistemas Generales no computan: las dos son falsas." },
+    { "art": "Arts. 45 y 57", "regla": "Urbano no consolidado: 19 Áreas de Reparto, ARZ1 a ARZ19 (la ARZ12, eliminada), cada una delimitada también como unidad de ejecución. Urbanizable: 7, ARS1 a ARS7.", "trampa": "Te cambiarán las siglas: las ARZ agrupan zonas (urbano) y las ARS, sectores (urbanizable). «ARZ1 a ARZ7» en urbanizable es falso." },
+    { "art": "Arts. 22 y 42", "regla": "Urbano CONSOLIDADO por la urbanización: «Z.», «Z.O.» y «Z.O.R.». Urbano NO CONSOLIDADO: «Z.N.» y «Z.N.O.».", "trampa": "La «Z.O.R.» espera una reforma interior y sigue siendo CONSOLIDADO (entretanto se regula como «Z.»); la «Z.N.O.», aunque ya esté ordenada, es NO consolidado." },
+    { "art": "Art. 27.a", "regla": "Uso GLOBAL: Zona, Sector o Área (estructurante). PORMENORIZADO: Unidad Básica o parcela. DETALLADO: edificaciones. Pormenorizados y detallados no pueden superar el porcentaje de los tolerados.", "trampa": "La asignación de usos pormenorizados es pormenorizada, pero su límite respecto de los globales es ESTRUCTURANTE." },
+    { "art": "Arts. 27.b y 28", "regla": "Claves: 1 permitido, 2 necesario, 3 tolerado, 4 prohibido. Los tolerados no superan el 25 % de la superficie construida. Las tablas del art. 28 no se aplican al suelo no urbanizable.", "trampa": "La tabla n.º 1 (pormenorizados respecto de globales) es ESTRUCTURANTE; las tablas n.º 2 y n.º 3 son pormenorizadas." },
+    { "art": "Art. 28, reglas 3 y 21", "regla": "Actividades consolidadas: existencia anterior al 23-11-1984. Apuestas, juego con dinero, bingos y casinos: 400 m de centros educativos, culturales, deportivos y recreativos, y entre sí, por la línea quebrada mínima por espacio público.", "trampa": "Los centros sanitarios no están en la lista. El 7 y 16-11-1984 son las Resoluciones del PGOU-84 (art. 3), no la fecha de las consolidadas." },
+    { "art": "Art. 31.C", "regla": "En las DOTACIONES, públicas o privadas, el garaje solo cabe en sótano bajo la edificación y NO se exige número de plazas, salvo que la Normativa Urbanística Particular lo prevea.", "trampa": "Te dirán que la dotación privada sí tiene exigencia o que rige la regla residencial: pública y privada van igual; solo la NUP puede exigir plazas." },
+    { "art": "Art. 31.D y E", "regla": "Imposibilidad técnica: hacen falta más de DOS plantas de sótano para dar hasta 2 plazas por vivienda y hasta 2 por cada 100 m² de uso no residencial; entonces se ocupa el subsuelo indispensable del espacio público.", "trampa": "La exención de garajes es otra cosa: la da la licencia por «especialísima dificultad técnica», solo en suelo urbano (zonas o zonas ordenadas)." },
+    { "art": "Arts. 4 y 5", "regla": "Prevalecen las Normas Urbanísticas Generales y Particulares y los Planos de Propuesta. En aprovechamientos y cesiones: lo más EXTENSIVO para cesiones y cargas y lo más RESTRICTIVO para aprovechamientos privativos.", "trampa": "Los Planos de INFORMACIÓN no tienen carácter normativo alguno; la Memoria, el Catálogo y el Estudio Económico Financiero no prevalecen." },
+    { "art": "Art. 6", "regla": "Informe técnico y acuerdo plenario sobre la revisión si: 200.000 habitantes «de derecho»; licencia al 75 % de las nuevas viviendas del URBANIZABLE; o 75 % ocupado de su suelo comercial y de actividad económica.", "trampa": "Te cambiarán urbanizable por urbano o el 75 % por otra cifra, o darán la revisión por automática: hay informe técnico y después acuerdo plenario." },
+    { "art": "Arts. 19 y 20.a", "regla": "VPO: al menos el 15 % de la nueva capacidad residencial de los 8 años siguientes, sin la de precio tasado (estructurante). Fuera de ordenación: sin obras de consolidación; demolición o expropiación en 15 años.", "trampa": "No mezcles los dos «15»: 15 % de VPO en 8 años y 15 años para la demolición o expropiación desde la aprobación definitiva." },
+    { "art": "Arts. 35 bis, 39 y 39 bis", "regla": "Art. 39: 110 m² CONSTRUIDOS = 4 piezas habitables. Art. 39 bis: 110 m² de APROVECHAMIENTO DE PROYECTO (residencial = 1,13 × superficie útil) = 5 piezas. En ambos, máximo 40 % de viviendas de dos piezas.", "trampa": "Te cruzarán 4 y 5 piezas. La útil del 35 bis excluye conductos de más de 100 cm² y la altura libre menor de 1,50 m." },
+    { "art": "Arts. 43, 51, 55 y 56", "regla": "Suelo urbano: sistema de COOPERACIÓN y plazos de 1 año. Plan Parcial: 2 años. Sistemas Generales con cargo a unidades de ejecución: 3 años en urbano y 4 en urbanizable; los demás, 15 años.", "trampa": "Te invertirán el 3 y el 4: urbano 3 años (art. 51), urbanizable 4 (art. 56)." },
+    { "art": "Arts. 62 y 74", "regla": "SNU: supuestos 1 a 3, PROTECCIÓN; 4 y 5, PRESERVACIÓN. Construcciones: 5 % de la parcela y máximo 200 m², 8 m a cumbrera, 6 m al eje del camino y 3 m al lindero.", "trampa": "Almacenes agrícolas: explotación de más de 10.000 m², 3 % y 400 m², 6 m a cumbrera, sin sótanos y a 45 m del río." },
+  ],
+  tablas: [
+    { "titulo": "Categorías y siglas del suelo (arts. 22-24, 42, 54 y 62)", "columnas": ["Categoría", "Siglas", "Qué es"], "filas": [
+      ["Urbano consolidado", "Z.", "Se regula directamente por la NUP"],
+      ["Urbano consolidado", "Z.O.", "Planeamiento del PGOU-84 que el Plan incorpora"],
+      ["Urbano consolidado", "Z.O.R.", "Reforma interior pendiente; entretanto, como «Z.»"],
+      ["Urbano no consolidado", "Z.N.", "Nuevo desarrollo por planeamiento pormenorizado"],
+      ["Urbano no consolidado", "Z.N.O.", "Nuevo desarrollo ya ordenado"],
+      ["Urbanizable sectorizado", "S y S.O.", "Sector a desarrollar por Plan Parcial; S.O. asume el Plan Parcial existente"],
+      ["Urbanizable no sectorizado", "S.N.", "Sin condiciones para su desarrollo"],
+      ["No urbanizable", "A", "Protección (supuestos 1-3) o preservación (4-5)"],
+    ] },
+    { "titulo": "Ámbitos del Plan y para qué sirven (arts. 9-15 y 27)", "columnas": ["Ámbito", "Para qué sirve", "Carácter"], "filas": [
+      ["Unidad Integrada", "Estructura general y orgánica (plano general n.º 5)", "Estructurante"],
+      ["Zona, Sector, Área", "Ordenación; uso GLOBAL", "Estructurante"],
+      ["Unidad Básica", "Uso PORMENORIZADO; ámbito mínimo de los Estudios de Detalle (plano n.º 6)", "Pormenorizado"],
+      ["Parcela", "Uso PORMENORIZADO; cómputo del aprovechamiento", "Pormenorizado"],
+      ["Edificación", "Uso DETALLADO", "Pormenorizado"],
+      ["Área de Reparto", "Aprovechamiento tipo y uso CARACTERÍSTICO (plano n.º 7)", "Estructurante"],
+      ["Unidad de Ejecución", "Gestión; densidad residencial en suelo urbano", "Pormenorizado"],
+      ["Sistemas Generales", "Computan, en su caso, en el aprovechamiento tipo", "Estructurante"],
+    ] },
+    { "titulo": "Plazas de garaje (art. 31)", "columnas": ["Parcela", "A) Planeamiento incorporado", "B) Resto de actuaciones"], "filas": [
+      ["Residencial", "1 por vivienda + 1 por 100 m² de otros usos", "1,3 por vivienda + 1 por 100 m² de otros usos"],
+      ["Comercial u oficinas", "1 por 100 m²", "1 por 75 m²"],
+      ["Industrial", "Las que necesite la actividad", "1 por 200 m²"],
+      ["Dotaciones (C)", "Sin exigencia salvo que la NUP la prevea", "Sin exigencia salvo que la NUP la prevea"],
+    ] },
+  ],
+};
