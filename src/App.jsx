@@ -146,6 +146,18 @@ const temaResumenDelDia = (bloque, state, hoyIso) => {
   const ultimaVez = (t) => Object.entries(state.diario || {}).filter(([, d]) => d.resumen === t).map(([iso]) => iso).sort().pop() || "";
   return [...candidatos].sort((x, y) => ultimaVez(x.t).localeCompare(ultimaVez(y.t)) || y.pierdes - x.pierdes)[0].t;
 };
+// Tema del repaso (paso 1) de cualquier día del plan, también de un día atrasado; null si ese día no es de bloque.
+const temaRepasoDePlan = (iso, state) => {
+  if (!iso) return null;
+  const item = planDelDia(fechaDeIso(iso));
+  return item.tipo === "bloque" ? temaResumenDelDia(item.bloque, state, iso) : null;
+};
+// Abre el repaso de ese día y lo deja marcado como leído en state.diario[iso].
+const leerRepasoDePlan = (iso, tema, state, persist, abrirResumen) => {
+  const d = (state.diario || {})[iso] || {};
+  if (!d.resumen) persist({ ...state, diario: recortarDiario({ ...(state.diario || {}), [iso]: { ...d, resumen: tema } }) });
+  abrirResumen(tema);
+};
 // Refuerzo: los temas que más preguntas te cuestan en el examen estimado de Pamplona, es decir,
 // lo que pesa cada tema en el reparto por lo que fallas en él (con menos de 10 contestadas se toma un 50 %).
 const temasRefuerzo = (temas = {}, n = 5) => Object.entries(REPARTO_PAMPLONA)
@@ -262,7 +274,7 @@ export default function App() {
         {tab === "inicio" && <Inicio state={state} persist={persist} setTab={setTab} abrirSesion={abrirSesion} abrirResumen={abrirResumen} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
         {tab === "temas" && <VistaLectura state={state} persist={persist} />}
         {tab === "resumenes" && <Resumenes state={state} persist={persist} inicial={resumenPreset} />}
-        {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} />}
+        {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} abrirResumen={abrirResumen} />}
         {tab === "supuestos" && <Supuestos state={state} persist={persist} />}
         {tab === "progreso" && <Progreso state={state} persist={persist} />}
       </main>
@@ -416,15 +428,23 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
         <div style={{ marginBottom: 12 }}>
           <Label>Atrasadas · toca una para hacerla</Label>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
-            {pendientes.map((d) => (
-              <span key={d.iso} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <Chip onClick={() => abrir(d)}>{d.corto} · {d.nombre}</Chip>
+            {pendientes.map((d) => {
+              const temaAtr = temaRepasoDePlan(d.iso, state);
+              const leidoAtr = !!(state.diario || {})[d.iso]?.resumen;
+              return (
+              <span key={d.iso} style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", width: "100%" }}>
+                <span className="chip-atrasada"><Chip onClick={() => abrir(d)}>{d.corto} · {d.nombre}</Chip></span>
+                {temaAtr && (
+                  <button className="opt" onClick={() => leerRepasoDePlan(d.iso, temaAtr, state, persist, abrirResumen)} title="Paso 1 de ese día: el repaso de 15 minutos"
+                    style={{ fontFamily: MONO, fontSize: 11.5, padding: "6px 10px", borderRadius: 20, cursor: "pointer", border: `1.5px solid ${leidoAtr ? C.ok : C.ink}`, background: "transparent", color: leidoAtr ? C.ok : C.ink }}>{leidoAtr ? "✓ " : ""}Repaso {temaAtr}</button>
+                )}
                 <button className="opt" onClick={() => saltar(d)} title="Marcarla como hecha sin hacerla"
                   style={{ fontFamily: MONO, fontSize: 11.5, padding: "6px 10px", borderRadius: 20, cursor: "pointer", border: `1.5px dashed ${C.hair}`, background: "transparent", color: C.ink2 }}>Saltar</button>
               </span>
-            ))}
+              );
+            })}
           </div>
-          <p style={{ ...pSmall, margin: 0 }}>No hace falta recuperarlas todas. Tus fallos no se pierden: se acumulan y salen primero en la siguiente sesión. Si solo puedes hacer una, mejor la de hoy; si un día puedes más, recupera la atrasada que más pesa. Si no la vas a hacer, «Saltar» la marca como hecha y la quita de aquí.</p>
+          <p style={{ ...pSmall, margin: 0 }}>Cada una sigue los tres pasos: «Repaso» abre el de ese día; al terminar el test, repite los fallos. No hace falta recuperarlas todas. Tus fallos no se pierden: se acumulan y salen primero en la siguiente sesión. Si solo puedes hacer una, mejor la de hoy; si un día puedes más, recupera la atrasada que más pesa. Si no la vas a hacer, «Saltar» la marca como hecha y la quita de aquí.</p>
         </div>
       )}
       {simulacros.length > 0 && (
@@ -1662,7 +1682,7 @@ const leerTanda = () => {
 const borrarTanda = () => { try { localStorage.removeItem(CLAVE_TANDA); } catch {} };
 const contestadasTanda = (x) => (x.examen ? (x.answers || []).filter((a) => a !== null && a !== undefined).length : (x.hechas || []).filter(Boolean).length);
 
-function Test({ state, persist, preset, clearPreset }) {
+function Test({ state, persist, preset, clearPreset, abrirResumen }) {
   const [fase, setFase] = useState("config");
   const [pool, setPool] = useState([]); const [idx, setIdx] = useState(0);
   const [sel, setSel] = useState(null); const [shown, setShown] = useState(false);
@@ -2139,6 +2159,18 @@ next.sesiones = [
                 <Chip key={b.dia} on={bloqueSel === b.dia} onClick={() => elegirBloque(b.dia)}>{b.nombre} · {b.titulo}</Chip>
               ))}
             </div>
+            {(() => {
+              // Paso 1 del día que cubre esta sesión (hoy o el atrasado): su repaso de 15 minutos.
+              const temaPaso1 = temaRepasoDePlan(planFecha, state);
+              if (!temaPaso1) return null;
+              const leido = !!(state.diario || {})[planFecha]?.resumen;
+              return (
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 10px", padding: "8px 0", borderTop: `1px solid ${C.hair}`, borderBottom: `1px solid ${C.hair}` }}>
+                  <span style={{ fontFamily: SANS, fontSize: 13, color: leido ? C.ok : C.ink, flex: "1 1 180px" }}>{leido ? "✓ " : ""}Paso 1 · {REPASOS[temaPaso1] ? "Repaso de 15 minutos" : "Resumen"} de {temaPaso1}{planFecha !== hoyIso ? ` (${nombrePlan(planFecha)})` : ""}</span>
+                  <button className="cta" style={{ ...(leido ? ctaGhost : ctaPrimary), padding: "7px 12px", fontSize: 12 }} onClick={() => leerRepasoDePlan(planFecha, temaPaso1, state, persist, abrirResumen)}>{leido ? "Volver al repaso" : "Leer el repaso →"}</button>
+                </div>
+              );
+            })()}
             <p style={{ ...pSmall, margin: 0 }}>
               {new Date().getDay() === 6 ? "Hoy es sábado: según el plan toca el simulacro Pamplona. " : new Date().getDay() === 0 ? "Hoy es domingo, día libre en el plan. " : ""}
               {planFecha && planFecha !== hoyIso ? `Recuperas la sesión del ${nombrePlan(planFecha)}. ` : ""}
@@ -3257,5 +3289,5 @@ const baseCSS = `
   --c-paper: #18181B; --c-card: #232326; --c-ink: #E8E6E1; --c-ink2: #A8A399; --c-hair: #3F3F46; --c-hair-a: rgba(63,63,70,0.4);
   --c-red: #E5484D; --c-redsoft: #3B1E20; --c-ok: #4ADE80; --c-oksoft: #1C3324; --c-slate: #93C5FD; --c-amber: #FBBF24;
 }
-* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .cabecera { position: sticky; top: 0; z-index: 5; } @media (max-width: 720px) { .cabecera { position: static; } .pantalla-test { min-height: 100vh; } .fila-opcion { flex-wrap: wrap; row-gap: 2px !important; } .etq-opcion { order: -1; flex-basis: 100%; align-self: flex-start !important; } }`;
+* { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: var(--c-paper); } .navbtn:hover { color: ${C.ink} !important; } .opt:hover:not(:disabled) { border-color: ${C.ink} !important; } .cta:hover:not(:disabled) { opacity: 0.9; } .cta:disabled { opacity: 0.4; cursor: not-allowed; } button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid ${C.slate}; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .cabecera { position: sticky; top: 0; z-index: 5; } @media (max-width: 720px) { .cabecera { position: static; } .pantalla-test { min-height: 100vh; } .fila-opcion { flex-wrap: wrap; row-gap: 2px !important; } .etq-opcion { order: -1; flex-basis: 100%; align-self: flex-start !important; } .chip-atrasada { flex-basis: 100%; } }`;
 
