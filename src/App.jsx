@@ -1755,14 +1755,16 @@ const preguntasAprendido = BANCO.filter(
   const [segRestantes, setSegRestantes] = useState(0);
   const temasDisp = [...new Set(BANCO.map((q) => q.tema))];
 
+  // Cronómetro del modo examen. Con tiempoExamen = 0 («Sin tiempo») no hay reloj ni fin automático:
+  // es para hacerlo a ratos (de viaje, por ejemplo); la tanda se guarda a cada respuesta.
   useEffect(() => {
-    if (fase !== "run" || !examen) return;
+    if (fase !== "run" || !examen || !tiempoExamen) return;
     const id = setInterval(() => setSegRestantes((s) => Math.max(0, s - 1)), 1000);
     return () => clearInterval(id);
-  }, [fase, examen]);
+  }, [fase, examen, tiempoExamen]);
 
   useEffect(() => {
-    if (examen && fase === "run" && segRestantes === 0) finalizar();
+    if (examen && tiempoExamen && fase === "run" && segRestantes === 0) finalizar();
   }, [segRestantes]);
 
   const enRango = (q) => {
@@ -1910,14 +1912,14 @@ const iniciar = () => {
     const hech = Array.from({ length: n }, (_, i) => !!(x.hechas && x.hechas[i]));
     const cf = Array.from({ length: n }, (_, i) => (x.conf && x.conf[i]) || null);
     setModo(x.modo || "hoy"); if (x.bloqueSel) setBloqueSel(x.bloqueSel);
-    setExamen(!!x.examen); setTiempoExamen(x.tiempoExamen || 90);
+    setExamen(!!x.examen); setTiempoExamen(x.tiempoExamen ?? 90);
     setPlanFecha(x.planFecha ?? null); setConSeguridad(!!x.conSeguridad);
     if (x.examenReal) setExamenReal(x.examenReal);
     setPool(qs); setAnswers(ans); setHechas(hech); setConf(cf);
     const i = Math.max(0, Math.min(x.idx || 0, n - 1));
     setIdx(i); setSel(!x.examen && hech[i] ? ans[i] : null); setShown(!x.examen && hech[i]);
     setConfirmFin(false); setFiltroRev("todas");
-    if (x.examen) setSegRestantes(Math.max(60, x.segRestantes || 0));
+    if (x.examen && x.tiempoExamen !== 0) setSegRestantes(Math.max(60, x.segRestantes || 0));
     setPendiente(null);
     setFase("run");
   };
@@ -1955,7 +1957,7 @@ const iniciar = () => {
         idx, answers, hechas, conf, modo, bloqueSel, examen, tiempoExamen, segRestantes, planFecha, conSeguridad, examenReal,
       }));
     } catch {}
-  }, [fase, pool, idx, answers, hechas, conf, segRestantes]);
+  }, [fase, pool, idx, answers, hechas, conf, segRestantes, tiempoExamen]);
   useEffect(() => { if (fase === "fin") borrarTanda(); }, [fase]);
   // En el móvil la cabecera no se queda fija: al empezar y al cambiar de pregunta, la pantalla
   // sube al principio de la pregunta (o del cronómetro en el simulacro) y la cabecera queda fuera.
@@ -2305,8 +2307,9 @@ next.sesiones = [
             <Label>Tiempo del simulacro</Label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {[30, 60, 90, 100, 120].map((m) => <Chip key={m} on={tiempoExamen === m} onClick={() => setTiempoExamen(m)}>{m} min</Chip>)}
+              <Chip on={tiempoExamen === 0} onClick={() => setTiempoExamen(0)}>Sin tiempo</Chip>
             </div>
-            <p style={{ ...pSmall, marginTop: 10, marginBottom: 0 }}>Como en el examen real: puedes moverte libremente entre preguntas y cambiar lo marcado hasta que finalices. No se corrige nada sobre la marcha; las respuestas válidas y las explicaciones aparecen todas juntas al terminar. El reloj corre desde el primer segundo y no se puede pausar; al agotarse, lo que quede sin contestar cuenta como en blanco.</p>
+            <p style={{ ...pSmall, marginTop: 10, marginBottom: 0 }}>Como en el examen real: puedes moverte libremente entre preguntas y cambiar lo marcado hasta que finalices. No se corrige nada sobre la marcha; las respuestas válidas y las explicaciones aparecen todas juntas al terminar. {tiempoExamen ? "El reloj corre desde el primer segundo y no se puede pausar; al agotarse, lo que quede sin contestar cuenta como en blanco." : "Sin tiempo: no hay reloj, para hacerlo a ratos. Cada respuesta se guarda; puedes cerrar la app y seguir donde lo dejaste. Termina cuando tú le des a finalizar."}</p>
           </div>
         )}
 
@@ -2326,15 +2329,23 @@ next.sesiones = [
     const contestadas = pool.length - sinContestar;
     const marcada = answers[idx];
     const ultima = idx + 1 === pool.length;
-    const bajoTiempo = segRestantes <= 300;
+    const bajoTiempo = !!tiempoExamen && segRestantes <= 300;
     return (
       <div ref={runRef} className="pantalla-test">
-        <div style={{ textAlign: "center", padding: "18px 16px 14px", background: bajoTiempo ? C.redSoft : C.hairA, borderRadius: 8, marginBottom: 14, border: `1.5px solid ${bajoTiempo ? C.red : C.hair}` }}>
-          <div style={{ fontFamily: MONO, fontSize: 48, fontWeight: 700, letterSpacing: 3, color: bajoTiempo ? C.red : C.ink, lineHeight: 1 }}>{fmtTime(segRestantes)}</div>
-          <div style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: 0.5, color: bajoTiempo ? C.red : C.ink2, marginTop: 6 }}>
-            {bajoTiempo ? "⚠ ÚLTIMOS 5 MINUTOS" : `tiempo restante · simulacro de ${tiempoExamen} min`}
+        {tiempoExamen ? (
+          <div style={{ textAlign: "center", padding: "18px 16px 14px", background: bajoTiempo ? C.redSoft : C.hairA, borderRadius: 8, marginBottom: 14, border: `1.5px solid ${bajoTiempo ? C.red : C.hair}` }}>
+            <div style={{ fontFamily: MONO, fontSize: 48, fontWeight: 700, letterSpacing: 3, color: bajoTiempo ? C.red : C.ink, lineHeight: 1 }}>{fmtTime(segRestantes)}</div>
+            <div style={{ fontFamily: MONO, fontSize: 10.5, letterSpacing: 0.5, color: bajoTiempo ? C.red : C.ink2, marginTop: 6 }}>
+              {bajoTiempo ? "⚠ ÚLTIMOS 5 MINUTOS" : `tiempo restante · simulacro de ${tiempoExamen} min`}
+            </div>
+            <button className="cta" style={{ ...ctaGhost, marginTop: 10, padding: "6px 12px", fontSize: 11.5 }} onClick={() => setTiempoExamen(0)}>Seguir sin tiempo</button>
           </div>
-        </div>
+        ) : (
+          <div style={{ textAlign: "center", padding: "12px 16px", background: C.hairA, borderRadius: 8, marginBottom: 14, border: `1.5px solid ${C.hair}` }}>
+            <div style={{ fontFamily: MONO, fontSize: 13, fontWeight: 700, letterSpacing: 1, color: C.ink }}>SIN TIEMPO</div>
+            <div style={{ fontFamily: SANS, fontSize: 12, color: C.ink2, marginTop: 4 }}>Cada respuesta se guarda. Puedes cerrar la app y seguir donde lo dejaste.</div>
+          </div>
+        )}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(90px,1fr))", gap: 8, marginBottom: 16 }}>
           <Stat n={`${contestadas}/${pool.length}`} label="contestadas" />
           <Stat n={sinContestar} label="sin contestar" accent={sinContestar ? C.amber : C.ok} />
@@ -2494,7 +2505,7 @@ next.sesiones = [
     const nombreSeguridad = (i) => (NIVELES_SEGURIDAD.find((n) => n.id === conf[i]) || {}).nombre;
     return (
       <>
-      <Ficha codigo={examen ? "RESULTADO · SIMULACRO DE EXAMEN" : "RESULTADO"} titulo={examen ? `Simulacro corregido (criterio real, ${tiempoExamen} min)` : "Tanda corregida (criterio real)"}>
+      <Ficha codigo={examen ? "RESULTADO · SIMULACRO DE EXAMEN" : "RESULTADO"} titulo={examen ? `Simulacro corregido (criterio real, ${tiempoExamen ? `${tiempoExamen} min` : "sin tiempo"})` : "Tanda corregida (criterio real)"}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(110px,1fr))", gap: 12, marginBottom: 18 }}>
           <Stat n={a} label="aciertos" accent={C.ok} /><Stat n={f} label="fallos (−1/3)" accent={C.red} />
           <Stat n={b} label="en blanco" /><Stat n={neto.toFixed(2)} label="nota neta" />
