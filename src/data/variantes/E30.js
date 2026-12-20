@@ -57,4 +57,32 @@ export default [
     "c": 0,
     "exp": "Decreto Foral Legislativo 1/2017, art. 126.1: el Jurado «entenderá y decidirá sobre los expedientes de justiprecio que se produzcan en las expropiaciones de cualquier clase que lleven a cabo las Administraciones Públicas de Navarra», y «En los expedientes de justiprecio que se susciten en las expropiaciones que lleve a cabo la Administración del Estado en el territorio de Navarra, el Jurado de Expropiación de Navarra conocerá cuando así se acuerde con aquella Administración» (a). La b) ignora ese segundo inciso; la c) le da competencia por la sola situación de los bienes, sin el acuerdo; la d) hace depender su intervención de la petición del expropiado, que el artículo no prevé. Su resolución agota la vía administrativa y contra ella solo cabe recurso contencioso-administrativo (art. 126.7)."
   },
+  {
+    "id": "E30-F05",
+    "tema": "E30",
+    "variante_de": "R-CAM19-055",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, una unidad de ejecución de suelo urbano no consolidado, no incluida en ningún área de reparto, comprende solo terrenos sin edificar de un único propietario, y el aprovechamiento correspondiente a la unidad es de 6.000 m² construibles. Conforme a su artículo 95.3, ¿qué aprovechamiento podrá materializar ese propietario?",
+    "o": [
+      "5.100 m² construibles.",
+      "5.400 m² construibles.",
+      "5.700 m² construibles.",
+      "6.000 m² construibles."
+    ],
+    "c": 1,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 95.3: los propietarios podrán materializar el aprovechamiento urbanístico que les corresponda respecto del permitido por el planeamiento, que será «b) En suelo urbano no consolidado: el 90 por 100 del aprovechamiento correspondiente a la unidad de ejecución o, en su caso, al área de reparto». La unidad no está en un área de reparto y es de un solo propietario, así que este materializa el 90 por 100 de 6.000 m², es decir, 5.400 m² construibles (b). El 10 por 100 restante corresponde al suelo que debe cederse obligatoria y gratuitamente a la Administración actuante (art. 96.3.c), sin que opere la salvedad de la mera sustitución de la edificación existente, porque los terrenos están sin edificar. La d) aplica el 100 por 100, que es la regla del suelo urbano consolidado sobre el aprovechamiento de la parcela o solar (art. 95.3.a): depender del aprovechamiento del ámbito no significa recibirlo entero. La a) y la c) trasladan a este suelo la modulación excepcional del art. 96.2.a), que permite reducir el porcentaje de entrega hasta un mínimo del 5 por ciento o elevarlo hasta un máximo del 15 por ciento, pero solo para la entrega del 10 por 100 del incremento de aprovechamiento en las actuaciones de dotación del suelo urbano consolidado; en suelo urbano no consolidado el art. 95.3.b) fija el 90 por 100."
+  },
+  {
+    "id": "E30-F06",
+    "tema": "E30",
+    "variante_de": "R-CAM19-055",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, el Plan General Municipal delimita en suelo urbano no consolidado un área de reparto con un aprovechamiento tipo de 0,80 m²c/m², y dentro de ella se delimita una unidad de ejecución cuyo aprovechamiento tipo es de 1,00 m²c/m². Conforme a sus artículos 95.3 y 99, en relación con los propietarios de esa unidad, señale la respuesta CORRECTA:",
+    "o": [
+      "Su aprovechamiento se determina con arreglo al de la unidad, y pueden materializar también el exceso sobre el tipo del área.",
+      "Su aprovechamiento se determina con arreglo al de la unidad, sin obligación de incluir en ella sistemas generales del área.",
+      "Su aprovechamiento se determina con arreglo al tipo del área, y la unidad debe incluir la parte proporcional de sistemas generales del área.",
+      "Su aprovechamiento se determina con arreglo al tipo del área, y el exceso se compensa aumentando en esa cuantía la carga de urbanización de la unidad."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral Legislativo 1/2017, arts. 95.3.b) y 99.3. En suelo urbano no consolidado, el aprovechamiento de los propietarios se refiere al «correspondiente a la unidad de ejecución o, en su caso, al área de reparto» (art. 95.3.b): delimitada el área, la referencia es su aprovechamiento tipo, no el que resulta dentro de la unidad. Por eso «Las unidades de ejecución que se delimiten dentro de cada área de reparto cuyo aprovechamiento tipo sea superior al de ésta, deberán incluir la parte proporcional que les corresponda de los terrenos destinados a sistemas generales incluidos o, en su caso, adscritos a la misma, para así alcanzar el aprovechamiento tipo establecido en dicha área de reparto» (art. 99.3) (c). La a) y la b) toman como referencia el aprovechamiento de la propia unidad, y fallan también en su segunda mitad: la a) deja a sus propietarios el exceso sobre el tipo del área, y la b) niega la obligación de incluir en la unidad la parte proporcional de sistemas generales que impone el art. 99.3. La d) invierte el remedio del art. 99.4, que solo juega con la carga de urbanización en la situación contraria: en las unidades cuyo aprovechamiento tipo es inferior al del área se puede disminuir la carga de urbanización en cuantía igual al valor del aprovechamiento no materializable, hacer efectiva la diferencia en otras unidades de ejecución en situación inversa de la misma área, o ambas cosas a la vez; para el exceso, la ley no prevé aumentar la carga, sino incluir sistemas generales (art. 99.3)."
+  },
 ];

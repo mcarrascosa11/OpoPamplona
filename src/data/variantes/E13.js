@@ -71,4 +71,32 @@ export default [
     "c": 1,
     "exp": "Ley Foral 10/2010, art. 7.9: en un mismo edificio pueden coexistir viviendas libres y protegidas, si así lo permite la normativa urbanística, y «En tal caso, no será de aplicación el requisito de la repercusión máxima del coste del suelo y la urbanización»; por eso es la b). La a) es el otro supuesto de coexistencia del mismo apartado: si conviven distintos tipos de vivienda protegida, el requisito sí se aplica, y es «el aplicable a las viviendas de precio tasado» (el 20 % del art. 7.5). La c) tiene el tope del 30 % que el art. 7.4 fija para la promoción de viviendas de protección oficial en alquiler sobre parcelas no reservadas por el planeamiento a la protección oficial, y la d) el tope general del 17,5 % de la protección oficial (art. 7.4). Además del caso de la b), el requisito tampoco se aplica a las viviendas protegidas creadas por cambio de uso de un edificio preexistente, establecimiento o local (art. 7.9), ni a las actuaciones residenciales promovidas por administraciones públicas o sociedades públicas dependientes (art. 7.4)."
   },
+  {
+    "id": "E13-F06",
+    "tema": "E13",
+    "variante_de": "R-NAV20-078",
+    "q": "Conforme a lo establecido en el artículo 7.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, señale la respuesta INCORRECTA sobre los regímenes en que pueden calificarse las viviendas protegidas:",
+    "o": [
+      "Las viviendas de protección oficial podrán calificarse en régimen de cesión de uso.",
+      "Las viviendas de precio tasado podrán calificarse en régimen de arrendamiento.",
+      "Las viviendas de precio tasado podrán calificarse en régimen de propiedad plena.",
+      "Las viviendas de protección oficial podrán calificarse en régimen de arrendamiento asequible."
+    ],
+    "c": 1,
+    "exp": "Ley Foral 10/2010, art. 7.3: las viviendas de protección oficial se calificarán «En régimen de propiedad, cuya titularidad podrá ser plena o en derecho de superficie», «En régimen de arrendamiento», «En régimen de arrendamiento asequible» y «En régimen de cesión de uso», mientras que «Las viviendas de precio tasado únicamente podrán calificarse en régimen de propiedad plena o en derecho de superficie». Por eso la b) es la INCORRECTA: el arrendamiento es uno de los regímenes de las viviendas de protección oficial, no de las de precio tasado. La a) y la d) son ciertas, porque la cesión de uso y el arrendamiento asequible figuran entre los regímenes de las viviendas de protección oficial, y la c) también, porque la propiedad plena es uno de los dos únicos regímenes de las de precio tasado. Que el propietario de una vivienda protegida calificada en régimen de propiedad pueda arrendarla (art. 10.2.a) no cambia el régimen en que se calificó. Tampoco lo cambia el art. 10.2.d), que para el precio máximo de renta de las promociones de viviendas de precio tasado calificadas para arrendamiento solo remite a «la normativa anteriormente aplicable»: se refiere a las promociones calificadas con esa normativa anterior y no altera que hoy las viviendas de precio tasado «únicamente» puedan calificarse en régimen de propiedad plena o en derecho de superficie (art. 7.3)."
+  },
+  {
+    "id": "E13-F07",
+    "tema": "E13",
+    "variante_de": "E13-16",
+    "q": "Conforme a lo establecido en el artículo 7.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, ¿puede calificarse una promoción de viviendas de precio tasado en régimen de propiedad con titularidad en derecho de superficie? ¿Y en régimen de cesión de uso?",
+    "o": [
+      "En derecho de superficie, sí; en cesión de uso, no.",
+      "En derecho de superficie, sí; en cesión de uso, también.",
+      "En derecho de superficie, no; en cesión de uso, sí.",
+      "En derecho de superficie, no; en cesión de uso, tampoco."
+    ],
+    "c": 0,
+    "exp": "Ley Foral 10/2010, art. 7.3: «Las viviendas de precio tasado únicamente podrán calificarse en régimen de propiedad plena o en derecho de superficie». La cesión de uso figura solo en la lista de regímenes de las viviendas de protección oficial, que se calificarán «En régimen de propiedad, cuya titularidad podrá ser plena o en derecho de superficie», en régimen de arrendamiento, en régimen de arrendamiento asequible y «En régimen de cesión de uso». Una promoción de viviendas de precio tasado puede calificarse, por tanto, en régimen de propiedad con titularidad en derecho de superficie, pero no en cesión de uso: es la a). La b) acierta con el derecho de superficie, pero extiende a las viviendas de precio tasado la cesión de uso, que es un régimen de las de protección oficial. La c) invierte las dos respuestas: niega el derecho de superficie, que el art. 7.3 prevé expresamente para las de precio tasado, y les atribuye la cesión de uso. La d) acierta con la cesión de uso, pero niega el derecho de superficie: las viviendas de precio tasado no se limitan a la propiedad plena."
+  },
 ];

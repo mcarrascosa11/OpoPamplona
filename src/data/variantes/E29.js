@@ -309,4 +309,88 @@ export default [
     "c": 3,
     "exp": "Decreto Foral Legislativo 1/2017, art. 49. La definición de los sistemas generales de espacios libres públicos al servicio de toda la población es determinación estructurante (art. 49.2.c). En cambio, «La delimitación de áreas de reparto y la adscripción de sistemas generales a las mismas, en su caso, su aprovechamiento tipo y coeficientes de homogeneización de planeamiento» figura entre las determinaciones pormenorizadas (art. 49.3.k): que al área de reparto se adscriba un sistema general no cambia su carácter. Por eso d). La a) trata como estructurante la delimitación del área de reparto; la b) trata como pormenorizada la definición del sistema general; la c) invierte los dos caracteres."
   },
+  {
+    "id": "E29-F23",
+    "tema": "E29",
+    "variante_de": "R-NAV20-032",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, ¿cuál de las siguientes actuaciones corresponde a la Comisión de Ordenación del Territorio en la tramitación de un Plan General Municipal, conforme a su artículo 71?",
+    "o": [
+      "Aprobar la Estrategia y Modelo de Ordenación del Territorio que el ayuntamiento ha aprobado previamente.",
+      "Dirigir técnicamente la redacción de la Estrategia y Modelo de Ordenación del Territorio por el ayuntamiento.",
+      "Elaborar el informe global que refunde las consideraciones sectoriales de los departamentos del Gobierno de Navarra.",
+      "Otorgar la aprobación definitiva del Plan General Municipal, examinada su adecuación a los instrumentos de ordenación territorial."
+    ],
+    "c": 0,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 71.5 y 71.6: el ayuntamiento aprueba la Estrategia y Modelo de Ordenación del Territorio, previo Concierto con el Departamento competente en materia de ordenación del territorio y urbanismo, y, «Transcurrido un plazo máximo de dos meses desde su entrada en el registro del departamento, este elevará a la Comisión de Ordenación del Territorio para su aprobación, si procede, la Estrategia y Modelo de Ordenación del Territorio». Aprobarla corresponde, pues, a la Comisión (a). Aunque el art. 14.1 la define como «el órgano consultivo y de coordinación» en materia de ordenación del territorio, ejerce además «cuantas competencias se le otorguen legalmente» (art. 14.3.f), y esta es una de ellas. Las demás actuaciones son de otros órganos: b) los ayuntamientos redactan la Estrategia «bajo la dirección técnica de la Comisión de Seguimiento» (art. 71.3), constituida entre el Ayuntamiento y el Departamento (art. 66.4); c) es el Departamento el que «elaborará un informe global en el que se refundirán las consideraciones sectoriales de los distintos departamentos del Gobierno de Navarra» sobre el plan aprobado inicialmente (art. 71.10); d) aprobado provisionalmente el plan, el expediente se remite al Departamento «para su aprobación definitiva» (art. 71.12); el Departamento examina su adecuación al marco legal vigente, al Concierto y a las determinaciones de los instrumentos de ordenación territorial (art. 71.15), y el titular del Departamento otorga o deniega la aprobación definitiva (art. 71.16)."
+  },
+  {
+    "id": "E29-F24",
+    "tema": "E29",
+    "variante_de": "R-NAV20-032",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, un ayuntamiento, tras considerar las conclusiones del Plan de Participación y los informes emitidos, aprueba la Estrategia y Modelo de Ordenación del Territorio de su Plan General Municipal, previo Concierto con el Departamento competente en materia de ordenación del territorio y urbanismo, y la remite a dicho Departamento. Conforme a su artículo 71.6, ¿qué trámite corresponde a continuación?",
+    "o": [
+      "El Departamento la aprobará en el plazo máximo de dos meses desde su entrada en su registro.",
+      "El Departamento la aprobará, previo informe de la Comisión de Ordenación del Territorio.",
+      "El Departamento la elevará a la Comisión de Ordenación del Territorio para su aprobación.",
+      "El Departamento la elevará a la Comisión de Seguimiento del Plan para su aprobación."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 71.6: «Transcurrido un plazo máximo de dos meses desde su entrada en el registro del departamento, este elevará a la Comisión de Ordenación del Territorio para su aprobación, si procede, la Estrategia y Modelo de Ordenación del Territorio». Por eso c). a) El plazo de dos meses es el que tiene el Departamento para elevarla a la Comisión, no para aprobarla él: el Departamento concierta la Estrategia con el ayuntamiento (art. 71.5) y aprueba definitivamente el Plan General Municipal (art. 71.12 y 71.16), pero no la Estrategia. b) Invierte los papeles: no es la Comisión de Ordenación del Territorio la que informa y el Departamento el que aprueba, sino que el Departamento la eleva a la Comisión para que esta la apruebe. La Comisión es «el órgano consultivo y de coordinación» en materia de ordenación del territorio (art. 14.1), pero ejerce además «cuantas competencias se le otorguen legalmente» (art. 14.3.f), como esta. d) La Comisión de Seguimiento del Plan dirige técnicamente la redacción de la Estrategia (art. 71.3) y sus funciones son establecer y controlar la agenda del proceso y dirigir y supervisar la redacción del Plan (art. 66.4.c); no la aprueba."
+  },
+  {
+    "id": "E29-F25",
+    "tema": "E29",
+    "variante_de": "R-NAV23-020",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, ¿cuál de las siguientes reglas tiene como umbral una población del municipio igual o inferior a tres mil habitantes?",
+    "o": [
+      "La posibilidad de que el Plan General Municipal establezca la ordenación pormenorizada de todo el suelo urbano y urbanizable.",
+      "La exigencia de un estándar mínimo de vivienda protegida del 20 % de la nueva capacidad residencial.",
+      "La posibilidad de exceptuar a los núcleos de población de la reserva de sistema general de espacios libres públicos.",
+      "La reducción de la Estrategia y Modelo de Ordenación del Territorio a una memoria de contenido simplificado."
+    ],
+    "c": 3,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 59, titulado «Plan General Municipal de Municipios de población igual o inferior a tres mil habitantes»: en ellos, «La Estrategia y Modelo de Ordenación del Territorio consistirá en una memoria, en la que se recogerán de forma simplificada los aspectos contenidos en el apartado segundo del artículo anterior» (59.2), y la memoria del Plan Urbanístico Municipal expone de forma simplificada los contenidos del art. 58.5 (59.3.a). Por eso d). Las otras tres reglas dependen de otros umbrales: a) «En municipios menores de 500 habitantes el Plan podrá establecer la ordenación pormenorizada del conjunto de suelo urbano o urbanizable del municipio si así se ha establecido en la Estrategia y Modelo de Ordenación del Territorio» (art. 57.3); b) el estándar del 20 % de la nueva capacidad residencial rige en los municipios que, teniendo en cuenta las previsiones del planeamiento, cuenten con una población inferior a 2.000 habitantes (art. 54.1.c); c) de la reserva de sistema general de espacios libres públicos «Podrán quedar exceptuados de esta obligación los núcleos de población inferiores a 500 habitantes, a criterio del Departamento competente en materia de ordenación del territorio y urbanismo» (art. 55.3.a)."
+  },
+  {
+    "id": "E29-F26",
+    "tema": "E29",
+    "variante_de": "R-NAV23-020",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, tres municipios navarros, de 1.500, 2.700 y 4.500 habitantes, redactan su Plan General Municipal. Conforme a sus artículos 58 y 59, ¿cuáles de ellos pueden exponer de forma simplificada los contenidos de la memoria de su Plan Urbanístico Municipal?",
+    "o": [
+      "Ninguno de los tres municipios.",
+      "Solo el de 1.500 habitantes.",
+      "Los de 1.500 y 2.700 habitantes.",
+      "Los tres municipios citados."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 59: en los municipios de población igual o inferior a tres mil habitantes, el Plan Urbanístico Municipal debe contener una «Memoria que contenga los contenidos descritos en el apartado cinco del artículo anterior, expuestos de forma simplificada» (59.3.a), y la Estrategia y Modelo de Ordenación del Territorio consiste en una memoria que recoge de forma simplificada sus aspectos (59.2). El de 1.500 y el de 2.700 habitantes no pasan de tres mil, así que pueden hacerlo; el de 4.500 los supera y su Memoria debe incluir, como mínimo, todo el contenido del art. 58.5.a). Por eso c). a) Supondría un umbral inferior a 1.500 habitantes, como los 500 habitantes del art. 57.3, que se refieren a otra regla: la posibilidad de que el Plan establezca la ordenación pormenorizada del conjunto de suelo urbano o urbanizable. b) Equivale a tomar el umbral de 2.000 habitantes, que la ley usa para el estándar de vivienda protegida (art. 54.1.c), no para la documentación del Plan General. d) Exigiría un umbral superior a 4.500 habitantes, que el art. 59 no fija."
+  },
+  {
+    "id": "E29-F27",
+    "tema": "E29",
+    "variante_de": "R-NAV26-014",
+    "q": "Según el Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, aprobada la Estrategia y Modelo de Ordenación del Territorio de un Plan General Municipal, el ayuntamiento aprueba inicialmente el Plan Urbanístico Municipal y lo somete a información pública. A la vista de las alegaciones, quiere reajustar uno de los elementos del modelo territorial. ¿Puede ajustarse la Estrategia en esta fase, conforme a su artículo 71.6?",
+    "o": [
+      "No, porque los ajustes de la Estrategia solo caben antes de que se inicie la redacción del Plan Urbanístico Municipal.",
+      "Sí, siempre que el ajuste no afecte a los elementos del modelo territorial que fueron objeto del Concierto.",
+      "No, porque la Estrategia aprobada vincula al Plan Urbanístico Municipal hasta su aprobación definitiva.",
+      "Sí, porque la Estrategia aprobada admite ajustes a lo largo de la tramitación del Plan General Municipal."
+    ],
+    "c": 3,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 71.6: una vez aprobada, la Estrategia y Modelo de Ordenación del Territorio «podrá ir ajustándose a lo largo de la tramitación del Plan General Municipal, en función de los procesos de información pública e informes sectoriales que se produzcan». Las alegaciones de la información pública del Plan aprobado inicialmente son uno de esos procesos, así que cabe el ajuste (d). a) Es cierto que, «Aprobada la Estrategia y Modelo Ordenación del Territorio, se iniciará la redacción del Plan Urbanístico Municipal» (art. 71.7), pero eso no cierra los ajustes: la ley los admite a lo largo de toda la tramitación. b) El Concierto con el Departamento versa precisamente sobre «los elementos constitutivos del modelo territorial definido y a desarrollar en la fase del Plan Urbanístico Municipal» (art. 71.5), y el art. 71.6 no excluye ningún elemento de los ajustes; el art. 71.11 prevé incluso modificaciones que signifiquen «un cambio sustancial en la Estrategia y Modelo de Ordenación del Territorio del Plan inicialmente aprobado». c) La Estrategia no queda fija hasta la aprobación definitiva: puede ajustarse durante la tramitación. Si las modificaciones introducidas al aprobar provisionalmente el Plan suponen ese cambio sustancial, se abre un nuevo período de información pública de un mes antes de la aprobación provisional (art. 71.11)."
+  },
+  {
+    "id": "E29-F28",
+    "tema": "E29",
+    "variante_de": "R-NAV26-014",
+    "q": "Conforme a lo establecido en los artículos 58 y 71 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, en relación con la Estrategia y Modelo de Ordenación del Territorio del Plan General Municipal, señale la respuesta INCORRECTA:",
+    "o": [
+      "Como el Plan Urbanístico Municipal, se tramitará con el proceso de participación que fije el Plan de Participación.",
+      "Sus ajustes durante la tramitación del Plan Urbanístico Municipal requerirán un nuevo Concierto con el Departamento.",
+      "Tendrá carácter previo al Plan Urbanístico Municipal, cuya redacción se iniciará una vez aprobada la Estrategia.",
+      "Todos los acuerdos municipales sobre ella incluirán un informe de adecuación a los instrumentos de ordenación territorial."
+    ],
+    "c": 1,
+    "exp": "Decreto Foral Legislativo 1/2017, art. 71.5, 71.6 y 71.11. El Concierto con el Departamento competente en materia de ordenación del territorio y urbanismo es previo a que el ayuntamiento apruebe la Estrategia y Modelo de Ordenación del Territorio (art. 71.5). Una vez aprobada, la Estrategia «podrá ir ajustándose a lo largo de la tramitación del Plan General Municipal, en función de los procesos de información pública e informes sectoriales que se produzcan» (art. 71.6), sin que la ley exija para esos ajustes un nuevo Concierto. Y cuando las modificaciones que se introducen antes de la aprobación provisional signifiquen un cambio sustancial en la Estrategia del plan inicialmente aprobado, lo que exige es abrir un nuevo período de información pública de un mes (art. 71.11), no un nuevo Concierto. Por eso la b) es la INCORRECTA. Las demás son ciertas: a) el proceso de participación «deberá desarrollarse tanto en la tramitación de la Estrategia y Modelo de Ordenación del Territorio como en la tramitación del Plan Urbanístico Municipal, de acuerdo con lo que establezca el Plan de Participación adoptado al efecto por el ayuntamiento» (art. 71.1); c) la Estrategia «tendrá carácter previo a la formulación del Plan Urbanístico Municipal» (art. 58.2) y, una vez aprobada, «se iniciará la redacción del Plan Urbanístico Municipal» (art. 71.7); d) «Todos los acuerdos municipales previstos en este artículo deberán contener un informe sobre su adecuación a los instrumentos de ordenación territorial y al resto del ordenamiento urbanístico», emitido por técnico de la administración local actuante o de alguno de los órganos de los artículos 16 y 18.2 (art. 71.13)."
+  },
 ];
