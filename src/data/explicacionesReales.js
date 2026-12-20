@@ -51,4 +51,5 @@ export const RETIRADAS_REALES = {
   "R-CYL26-012": "fuera del alcance del tema G5: la delegación de competencias (Ley 40/2015, arts. 8 y 9) es de la sección 2.ª del capítulo II del Título Preliminar, y el tema solo incluye la sección 1.ª",
   "R-UA25-046": "fuera del alcance del tema G5: la delegación de competencias (Ley 40/2015, art. 9.2) es de la sección 2.ª del capítulo II del Título Preliminar, y el tema solo incluye la sección 1.ª",
   "R-MEL26-045": "fuera del alcance del tema E28: pregunta por el número de artículo de la acción pública, y el art. 62 del TRLSRU es del Título VIII, del que el tema solo incluye el capítulo IV (Registro de la Propiedad)",
+  "R-NOA22B-001": "pregunta defectuosa: en el cuestionario oficial dos opciones tienen exactamente el mismo texto y la plantilla da por buena solo una, así que acertarla sabiendo la respuesta depende del azar",
 };
