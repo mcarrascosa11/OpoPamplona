@@ -5,7 +5,8 @@ import { REALES, EXAMENES_REALES } from "./data/reales.js";
 import { RESUMENES } from "./data/resumenes.js";
 import { REPASOS } from "./data/repasos.js";
 import { SUPUESTOS } from "./data/supuestos.js";
-import { loadState, saveState, syncDisponible, getCodigo, setCodigo, codigoSeguro, generarCodigoSeguro } from "./lib/storage.js";
+import { loadState, saveState, reconectar, hayPendiente, alCambiarFuera, syncDisponible, getCodigo, setCodigo, codigoSeguro, generarCodigoSeguro } from "./lib/storage.js";
+import { prepararSinConexion } from "./lib/offline.js";
 import { supabase } from "./lib/supabase.js";
 import { TEXTOS_TEMAS } from "./data/textosTemas.js";
 import { REPARTO_PAMPLONA, BLOQUES_SEMANA, bloqueDelDia, pesoBloque } from "./data/reparto.js";
@@ -246,11 +247,38 @@ export default function App() {
     try { return localStorage.getItem("opo-dark-mode") === "1"; } catch { return false; }
   });
 
-  useEffect(() => { loadState().then((s) => setState(normalizarEstado(s))); }, []);
+  // Uso sin conexión: null (no se sabe o no se puede), "preparando", "lista" o "fallo".
+  const [sinConexion, setSinConexion] = useState(null);
+
+  useEffect(() => {
+    const quitarAviso = alCambiarFuera((s) => setState(normalizarEstado(s)));
+    loadState().then((s) => { setState(normalizarEstado(s)); setSaving(hayPendiente() ? "pendiente" : "idle"); });
+
+    let lista = false;
+    const preparar = async () => {
+      if (lista) return;
+      const r = await prepararSinConexion();
+      lista = r !== false; // null: este navegador no lo admite, no hay que insistir
+      setSinConexion(r === null ? null : r ? "lista" : "fallo");
+    };
+    if ("serviceWorker" in navigator && import.meta.env.PROD) setSinConexion("preparando");
+    preparar();
+
+    // Al volver la conexión (y cada minuto, por si el aviso del navegador no llega) se sube lo pendiente.
+    const intentar = async () => {
+      if (navigator.onLine === false) return;
+      preparar();
+      const ok = await reconectar();
+      setSaving((v) => (v === "saving" ? v : ok ? "idle" : "pendiente"));
+    };
+    window.addEventListener("online", intentar);
+    const id = setInterval(intentar, 60_000);
+    return () => { quitarAviso(); window.removeEventListener("online", intentar); clearInterval(id); };
+  }, []);
 
   const persist = useCallback(async (next) => {
     setState(next); setSaving("saving");
-    const ok = await saveState(next); setSaving(ok ? "idle" : "error");
+    const ok = await saveState(next); setSaving(ok ? "idle" : hayPendiente() ? "pendiente" : "error");
   }, []);
 
   const toggleDark = () => {
@@ -271,20 +299,20 @@ export default function App() {
   return (
     <div style={wrap} data-theme={darkMode ? "dark" : "light"}>
       <style>{baseCSS}</style>
-      <Header tab={tab} setTab={irATab} saving={saving} darkMode={darkMode} toggleDark={toggleDark} />
+      <Header tab={tab} setTab={irATab} saving={saving} sinConexion={sinConexion} darkMode={darkMode} toggleDark={toggleDark} />
       <main style={{ maxWidth: 920, margin: "0 auto", padding: "0 18px 64px" }}>
         {tab === "inicio" && <Inicio state={state} persist={persist} setTab={setTab} abrirSesion={abrirSesion} abrirResumen={abrirResumen} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
         {tab === "temas" && <VistaLectura state={state} persist={persist} />}
         {tab === "resumenes" && <Resumenes state={state} persist={persist} inicial={resumenPreset} />}
         {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} abrirResumen={abrirResumen} />}
         {tab === "supuestos" && <Supuestos state={state} persist={persist} />}
-        {tab === "progreso" && <Progreso state={state} persist={persist} />}
+        {tab === "progreso" && <Progreso state={state} persist={persist} abrirSesion={abrirSesion} />}
       </main>
     </div>
   );
 }
 
-function Header({ tab, setTab, saving, darkMode, toggleDark }) {
+function Header({ tab, setTab, saving, sinConexion, darkMode, toggleDark }) {
   const tabs = [["inicio", "Inicio"], ["temas", "Leer temas"], ["resumenes", "Resúmenes"], ["test", "Test · 1ª"], ["supuestos", "Supuestos · 2ª"], ["progreso", "Progreso"]];
   return (
     <header className="cabecera" style={{ borderBottom: `2px solid ${C.ink}`, marginBottom: 24, background: C.paper }}>
@@ -299,8 +327,13 @@ function Header({ tab, setTab, saving, darkMode, toggleDark }) {
               fontFamily: MONO, fontSize: 11, padding: "5px 10px", border: `1.5px solid ${C.hair}`,
               background: "transparent", color: C.ink2, borderRadius: 4, cursor: "pointer",
             }}>{darkMode ? "☀ Claro" : "☾ Oscuro"}</button>
-            <div style={{ fontFamily: MONO, fontSize: 10.5, color: saving === "error" ? C.red : C.ink2 }}>
-              {saving === "saving" ? "guardando…" : saving === "error" ? "⚠ sin guardar" : "● guardado"}
+            <div style={{ fontFamily: MONO, fontSize: 10.5, lineHeight: 1.6, color: saving === "error" ? C.red : saving === "pendiente" ? C.amber : C.ink2 }}>
+              {saving === "saving" ? "guardando…" : saving === "error" ? "⚠ sin guardar" : saving === "pendiente" ? "● guardado aquí, se subirá con conexión" : "● guardado"}
+              {sinConexion && (
+                <div style={{ color: sinConexion === "lista" ? C.ok : sinConexion === "fallo" ? C.red : C.ink2 }}>
+                  {sinConexion === "lista" ? "✈ lista sin conexión" : sinConexion === "fallo" ? "✈ aún no lista sin conexión" : "✈ preparando uso sin conexión…"}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1898,7 +1931,7 @@ const iniciar = () => {
     if (!s || !s.detalle) return;
     const falladas = s.detalle
       .map((d) => ({ d, q: PREGUNTA_POR_ID.get(d.id) }))
-      .filter(({ d, q }) => q && d.r !== q.c)
+      .filter(({ d, q }) => q && esPreguntaActiva(q) && d.r !== q.c)
       .map(({ q }) => ({ ...q, _order: ordenOpciones(q) }));
     if (!falladas.length) return;
     setModo("hoy"); setPlanFecha(s.plan || null); setPool([]);
@@ -3012,7 +3045,7 @@ function Evolucion({ state }) {
   );
 }
 
-function Progreso({ state, persist }) {
+function Progreso({ state, persist, abrirSesion }) {
   const entradas = Object.entries(state.temas).map(([k, t]) => ({ k, ...t, pct: t.vistas ? Math.round((t.aciertos / t.vistas) * 100) : 0 })).sort((a, b) => a.pct - b.pct);
   const flojos = entradas.filter((e) => e.vistas >= 3 && e.pct < 60);
   const reset = async () => { if (window.confirm("¿Borrar todo el progreso (test y supuestos)? No se puede deshacer.")) await persist(defaultState()); };
@@ -3073,11 +3106,18 @@ function Progreso({ state, persist }) {
   const sesionVista = verFecha ? (state.sesiones || []).find((x) => x.fecha === verFecha) : null;
   if (sesionVista) {
     const items = (sesionVista.detalle || []).map((d) => ({ q: PREGUNTA_POR_ID.get(d.id), elegida: d.r, conf: d.s })).filter((x) => x.q);
+    const porRepetir = items.filter((x) => esPreguntaActiva(x.q) && x.elegida !== x.q.c).length;
     return (
       <div>
         <button className="cta" style={{ ...ctaGhost, marginBottom: 14 }} onClick={() => setVerFecha(null)}>← Volver al progreso</button>
         <Ficha codigo={`TANDA ANTIGUA · ${fechaLarga(sesionVista.fecha)}`} titulo={sesionVista.titulo || `Tanda · ${sesionVista.n} preguntas`}>
           <p style={{ ...pSmall, fontFamily: MONO }}>{sesionVista.aciertos}✓ · {sesionVista.fallos}✗ · {sesionVista.blancos}∅ / {sesionVista.n} · {fmtNum(netasDe(sesionVista), 2)} netas</p>
+          {porRepetir > 0 && (
+            <div style={{ marginBottom: 16 }}>
+              <button className="cta" style={ctaPrimary} onClick={() => abrirSesion({ repetirSesion: sesionVista.fecha })}>Repetir {porRepetir === 1 ? "el fallo" : `los ${porRepetir} fallos y blancos`} →</button>
+              <p style={{ ...pSmall, margin: "8px 0 0" }}>Hasta acertar cada uno, con su explicación. No cambia las estadísticas. La ronda no se guarda si cierras la app.</p>
+            </div>
+          )}
           <RevisionTanda items={items} state={state} persist={persist} />
         </Ficha>
       </div>

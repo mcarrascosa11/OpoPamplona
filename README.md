@@ -67,6 +67,18 @@ Las tablas de progreso, subrayados e intentos quedan limitadas por RLS al códig
 correcto. `temas` es solo lectura pública. La `service_role`/secret key nunca
 debe llegar al navegador.
 
+## Uso sin conexión
+
+`public/sw.js` guarda en el dispositivo la última versión de la app (la página y
+su archivo de `/assets`, con todas las preguntas, resúmenes y repasos). La
+cabecera dice «✈ lista sin conexión» cuando ya está entera. Funciona todo menos
+«Leer temas», que baja los textos de Supabase. Con conexión se pide siempre
+antes la versión nueva, así que cada despliegue se ve al momento.
+
+Lo que se hace sin conexión queda en el dispositivo como pendiente y se sube al
+recuperar la red. Si otro dispositivo guardó algo entretanto, los dos progresos
+se fusionan (`src/lib/storage.js` y `src/lib/fusion.js`).
+
 ### Endpoint privado de generación de preguntas
 
 `/api/generar-preguntas` está desactivado salvo que Vercel tenga estas dos
