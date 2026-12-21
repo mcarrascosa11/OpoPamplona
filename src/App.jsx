@@ -124,9 +124,10 @@ const ordenOpciones = (q) => (q && Array.isArray(q.o) ? q.o.map((_, i) => i) : [
 // histórico y el tiempo transcurrido desde la última vez que se vio.
 // Plan de cada día de lunes a viernes: 1) repaso de 15 minutos de un tema, 2) test (sesión de hoy)
 // y 3) repetir los fallos del test. Lo hecho se guarda en state.diario[fecha] = { resumen, repetidos }.
-// El tema del repaso es, de los dos temas del bloque que más puntos quitan (peso × % de fallo), el que
-// hace más tiempo que no se repasa; una vez abierto, se queda fijo para ese día. Si el bloque tiene temas
-// con «Repaso de 15 minutos» (src/data/repasos.js), se elige entre ellos; si no, entre los que tienen resumen.
+// El tema del repaso sale de los temas del bloque con «Repaso de 15 minutos» (src/data/repasos.js) o, si no
+// hay ninguno, de los dos que más puntos quitan entre los que tienen resumen. Se elige el de mayor
+// puntos que quita (peso × % de fallo) × días desde que se leyó por última vez (sin leer nunca, primero):
+// así cada tema vuelve con una frecuencia proporcional a lo que cuesta. Una vez abierto, queda fijo ese día.
 const recortarDiario = (diario) => Object.fromEntries(Object.entries(diario).sort(([x], [y]) => (x < y ? -1 : 1)).slice(-40));
 const temaResumenDelDia = (bloque, state, hoyIso) => {
   if (!bloque) return null;
@@ -141,10 +142,11 @@ const temaResumenDelDia = (bloque, state, hoyIso) => {
       return { t, acierto, vistas, peso: REPARTO_PAMPLONA[t], pierdes: REPARTO_PAMPLONA[t] * (1 - acierto) };
     })
     .sort((x, y) => y.pierdes - x.pierdes)
-    .slice(0, 2);
+    .slice(0, conRepaso.length ? undefined : 2);
   if (!candidatos.length) return null;
   const ultimaVez = (t) => Object.entries(state.diario || {}).filter(([, d]) => d.resumen === t).map(([iso]) => iso).sort().pop() || "";
-  return [...candidatos].sort((x, y) => ultimaVez(x.t).localeCompare(ultimaVez(y.t)) || y.pierdes - x.pierdes)[0].t;
+  const dias = (t) => { const u = ultimaVez(t); return u ? Math.max(1, (fechaDeIso(hoyIso) - fechaDeIso(u)) / 86_400_000) : 1000; };
+  return [...candidatos].sort((x, y) => y.pierdes * dias(y.t) - x.pierdes * dias(x.t) || y.pierdes - x.pierdes)[0].t;
 };
 // Tema del repaso (paso 1) de cualquier día del plan, también de un día atrasado; null si ese día no es de bloque.
 const temaRepasoDePlan = (iso, state) => {

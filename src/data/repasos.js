@@ -21,8 +21,9 @@ import E3 from "./repasos/E3.js";
 import E13 from "./repasos/E13.js";
 import E19 from "./repasos/E19.js";
 import E29 from "./repasos/E29.js";
+import E30 from "./repasos/E30.js";
 import E31 from "./repasos/E31.js";
 import E51 from "./repasos/E51.js";
 import E53 from "./repasos/E53.js";
 
-export const REPASOS = { G6, G7, E1, E3, E13, E19, E29, E31, E51, E53 };
+export const REPASOS = { G6, G7, E1, E3, E13, E19, E29, E30, E31, E51, E53 };
