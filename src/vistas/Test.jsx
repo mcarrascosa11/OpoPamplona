@@ -845,7 +845,7 @@ next.sesiones = [
                 {g.masTarde ? <><b>{g.masTarde}</b> {g.masTarde === 1 ? "vuelve" : "vuelven"} más adelante, con otra pregunta. </> : null}
                 {g.superados.length ? <><b>{g.superados.length}</b> {g.superados.length === 1 ? "superado" : "superados"}: {g.superados.map((u) => u.titulo).slice(0, 6).join("; ")}{g.superados.length > 6 ? "…" : "."}</> : null}
               </p>
-              {f + b > 0 && <p style={{ ...pSmall, margin: "6px 0 0" }}>Lee abajo la explicación de cada fallo y después di el dato con su tarjeta, sin opciones delante. Lo que lo fija es recordarlo otra vez al día siguiente.</p>}
+              {f + b > 0 && <p style={{ ...pSmall, margin: "6px 0 0" }}>Lee abajo la explicación de cada fallo y después completa su tarjeta. Lo que lo fija es recordarlo otra vez al día siguiente.</p>}
             </div>
           );
         })()}
