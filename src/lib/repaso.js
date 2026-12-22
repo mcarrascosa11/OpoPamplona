@@ -2,13 +2,17 @@
    REPASO ESPACIADO (cajas tipo Leitner)
    Cada pregunta fallada o dejada en blanco entra en la caja 1 y vuelve
    al día siguiente. Cada acierto cuando le toca la pasa a la caja
-   siguiente: vuelve a los 3, 7, 14 y 30 días. Tras acertarla en la
-   caja 5 queda superada (caja 6). Un fallo la devuelve a la caja 1.
+   siguiente: vuelve a los 3 y 7 días. Con el tercer acierto queda
+   superada (caja 6; las cajas 4 y 5 de antes también cuentan como
+   superadas). Un fallo la devuelve a la caja 1.
+   El repaso de cada día va por artículos (src/lib/nucleo.js); estas
+   cajas sirven para lo que no es del núcleo, que completa la sesión.
    Los campos caja y proxima se añaden al registro de cada pregunta
    (state.preguntas[id]); los estados antiguos, sin ellos, siguen
    funcionando: sus fallos pendientes cuentan como vencidos.
    ------------------------------------------------------------------ */
-export const INTERVALOS_DIAS = [1, 3, 7, 14, 30];
+export const INTERVALOS_DIAS = [1, 3, 7];
+const ULTIMA_CAJA = INTERVALOS_DIAS.length;
 const DIA = 86_400_000;
 const MARGEN = 12 * 3_600_000; // un acierto unas horas antes de su fecha también cuenta
 
@@ -20,10 +24,10 @@ export function siguienteRepaso(registro, resultado, ahora = Date.now()) {
   const caja = Number(registro?.caja) || 0;
   const proxima = Number(registro?.proxima) || 0;
   if (resultado !== "ok") return { caja: 1, proxima: ahora + INTERVALOS_DIAS[0] * DIA };
-  if (caja >= 1 && caja <= 5) {
+  if (caja >= 1 && caja <= ULTIMA_CAJA) {
     if (proxima && ahora < proxima - MARGEN) return { caja, proxima };
     const nueva = caja + 1;
-    return nueva <= 5 ? { caja: nueva, proxima: ahora + INTERVALOS_DIAS[nueva - 1] * DIA } : { caja: 6, proxima: null };
+    return nueva <= ULTIMA_CAJA ? { caja: nueva, proxima: ahora + INTERVALOS_DIAS[nueva - 1] * DIA } : { caja: 6, proxima: null };
   }
   return { caja, proxima: proxima || null };
 }
@@ -39,7 +43,7 @@ export function preguntasVencidas(preguntas, historial = {}, falladas = [], ahor
   for (const q of preguntas) {
     const h = historial[q.id];
     const caja = Number(h?.caja) || 0;
-    if (caja >= 1 && caja <= 5) {
+    if (caja >= 1 && caja <= ULTIMA_CAJA) {
       const p = Number(h.proxima) || 0;
       if (p <= limite) out.push({ q, p });
     } else if (!caja && pendientes.has(q.id)) {
@@ -57,8 +61,8 @@ export function resumenCajas(historial = {}, falladas = [], idsActivos = null) {
   for (const [id, h] of Object.entries(historial)) {
     if (idsActivos && !idsActivos.has(id)) continue;
     const caja = Number(h?.caja) || 0;
-    if (caja >= 1 && caja <= 5) r.enRepaso++;
-    else if (caja === 6) r.superadas++;
+    if (caja >= 1 && caja <= ULTIMA_CAJA) r.enRepaso++;
+    else if (caja) r.superadas++;
     if (caja) vistos.add(id);
   }
   for (const id of falladas || []) if (!vistos.has(id) && (!idsActivos || idsActivos.has(id))) r.enRepaso++;

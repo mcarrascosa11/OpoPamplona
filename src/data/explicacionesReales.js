@@ -4,7 +4,8 @@
    da el examen, la letra de la plantilla y la referencia. La explicación
    completa (norma y artículo, por qué la correcta lo es y qué falla en
    cada opción) vive aparte, en src/data/explicacionesReales/<CODIGO>.js
-   ({ id: texto }), y reales.js la añade detrás de esa referencia. Las
+   ({ id: texto }), y reales.js la pone en exp y pasa esa referencia a
+   origen (la app la muestra debajo, en pequeño). Las
    letras citadas son las del orden original de las opciones (la app las
    muestra como «orig. x)» cuando baraja). Se escribieron contrastando
    cada pregunta con el texto vigente de su tema (diciembre de 2026).

@@ -91,7 +91,8 @@ const EXAMENES = [
 const ajustar = (q) => {
   if (RETIRADAS_REALES[q.id]) return { ...q, estado: "retirada", motivo: RETIRADAS_REALES[q.id] };
   const extra = EXPLICACIONES_REALES[q.id];
-  return extra ? { ...q, exp: `${q.exp} ${extra}` } : q;
+  // exp empieza por la regla; el examen, la letra de la plantilla y la referencia van aparte, en origen.
+  return extra ? { ...q, exp: extra, origen: q.exp } : q;
 };
 export const EXAMENES_REALES = EXAMENES.map((e) => ({ ...e, preguntas: e.preguntas.map(ajustar) }));
 
