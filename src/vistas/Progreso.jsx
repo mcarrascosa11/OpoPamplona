@@ -2,7 +2,7 @@ import React, { useState, useMemo } from "react";
 import { temaTitulo } from "../data/temas.js";
 import { REPARTO_PAMPLONA } from "../data/reparto.js";
 import { resumenCajas, NIVELES_SEGURIDAD } from "../lib/repaso.js";
-import { NUCLEO, superada, empezada, PARA_SUPERAR, resumenNucleo } from "../lib/nucleo.js";
+import { NUCLEO, superada, empezada, PARA_SUPERAR, resumenNucleo, UNIDAD, unidadDe } from "../lib/nucleo.js";
 import { isoLocal } from "../lib/plan.js";
 import { esPreguntaActiva, TODAS_ACTIVAS, FUERA_NUCLEO, PREGUNTA_POR_ID, rendimiento, C, MONO, SANS, defaultState, netasDe, fmtNum, TITULO_SIMULACRO_PAMPLONA, Ficha, Stat, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
 import { BarraNucleo } from "./Inicio.jsx";
@@ -167,6 +167,15 @@ export function Progreso({ state, persist, abrirSesion }) {
       .forEach((x) => lineas.push(`${x.k} · ${x.vistas || 0} · ${x.total}% · ${x.reciente ? `${x.pct}%` : "-"} · ${x.n}`));
     lineas.push("", "ARTÍCULOS DEL NÚCLEO QUE MÁS CUESTAN · clave · fallos/veces · aciertos seguidos · título");
     cuestan.slice(0, 40).forEach(({ u, reg }) => lineas.push(`${u.clave} · ${reg.f}/${reg.v} · ${reg.a} · ${u.titulo}`));
+    // Artículos sin superar que ya no tienen ninguna pregunta por ver: son los que necesitan preguntas nuevas.
+    const agotados = NUCLEO.filter((u) => {
+      const reg = (state.nucleo || {})[u.clave];
+      return empezada(reg) && !superada(reg) && TODAS_ACTIVAS.every((q) => unidadDe(q) !== u.clave || (state.preguntas?.[q.id]?.vistas || 0) > 0);
+    }).sort((x, y) => y.valor - x.valor);
+    lineas.push("", "ARTÍCULOS SIN PREGUNTAS POR VER · clave · título");
+    agotados.slice(0, 30).forEach((u) => lineas.push(`${u.clave} · ${u.titulo}`));
+    const malTarjeta = Object.entries(state.tarjetas || {}).filter(([k, t]) => t.f > 0 && UNIDAD.has(k)).sort((x, y) => y[1].f - x[1].f);
+    if (malTarjeta.length) lineas.push("", "TARJETAS QUE NO SABE · clave · no sabidas/veces", ...malTarjeta.slice(0, 20).map(([k, t]) => `${k} · ${t.f}/${t.v}`));
     lineas.push("", "PREGUNTAS MÁS FALLADAS · id · tema · fallos/vistas · caja · enunciado");
     Object.entries(state.preguntas || {})
       .filter(([id, h]) => (h.fallos || 0) > 0 && mapa.has(id))

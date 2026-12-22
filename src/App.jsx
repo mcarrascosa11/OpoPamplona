@@ -8,6 +8,7 @@ import { Resumenes } from "./vistas/Resumenes.jsx";
 import { Test } from "./vistas/Test.jsx";
 import { Supuestos } from "./vistas/Supuestos.jsx";
 import { Progreso } from "./vistas/Progreso.jsx";
+import { Tarjetas } from "./vistas/Tarjetas.jsx";
 
 export default function App() {
   const [state, setState] = useState(null);
@@ -16,6 +17,9 @@ export default function App() {
   // Sesión elegida en el calendario de Inicio (un día atrasado o el de hoy) para abrirla en Test.
   const [preset, setPreset] = useState(null);
   const abrirSesion = (pr) => { setPreset(pr); setTab("test"); };
+  // Ronda de tarjetas abierta desde Inicio o desde el resultado de un test.
+  const [tarjetasPreset, setTarjetasPreset] = useState(null);
+  const abrirTarjetas = (pr) => { setTarjetasPreset(pr); setTab("tarjetas"); window.scrollTo({ top: 0 }); };
   // Resumen elegido desde «Hoy toca» (paso 1 del día) para abrirlo directamente en Resúmenes.
   const [resumenPreset, setResumenPreset] = useState(null);
   const abrirResumen = (t) => { setResumenPreset(t); setTab("resumenes"); };
@@ -78,10 +82,11 @@ export default function App() {
       <style>{baseCSS}</style>
       <Header tab={tab} setTab={irATab} saving={saving} sinConexion={sinConexion} darkMode={darkMode} toggleDark={toggleDark} />
       <main style={{ maxWidth: 920, margin: "0 auto", padding: "0 18px 64px" }}>
-        {tab === "inicio" && <Inicio state={state} persist={persist} abrirSesion={abrirSesion} abrirResumen={abrirResumen} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
+        {tab === "inicio" && <Inicio state={state} persist={persist} abrirSesion={abrirSesion} abrirResumen={abrirResumen} abrirTarjetas={abrirTarjetas} reload={() => loadState().then((s) => setState(normalizarEstado(s)))} />}
         {tab === "temas" && <VistaLectura state={state} persist={persist} />}
         {tab === "resumenes" && <Resumenes state={state} persist={persist} inicial={resumenPreset} />}
-        {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} abrirResumen={abrirResumen} />}
+        {tab === "test" && <Test state={state} persist={persist} preset={preset} clearPreset={() => setPreset(null)} abrirResumen={abrirResumen} abrirTarjetas={abrirTarjetas} />}
+        {tab === "tarjetas" && <Tarjetas state={state} persist={persist} preset={tarjetasPreset} clearPreset={() => setTarjetasPreset(null)} />}
         {tab === "supuestos" && <Supuestos state={state} persist={persist} />}
         {tab === "progreso" && <Progreso state={state} persist={persist} abrirSesion={abrirSesion} />}
       </main>
@@ -90,7 +95,7 @@ export default function App() {
 }
 
 function Header({ tab, setTab, saving, sinConexion, darkMode, toggleDark }) {
-  const tabs = [["inicio", "Inicio"], ["temas", "Leer temas"], ["resumenes", "Resúmenes"], ["test", "Test · 1ª"], ["supuestos", "Supuestos · 2ª"], ["progreso", "Progreso"]];
+  const tabs = [["inicio", "Inicio"], ["test", "Test"], ["tarjetas", "Tarjetas"], ["resumenes", "Resúmenes"], ["progreso", "Progreso"], ["supuestos", "Supuestos"], ["temas", "Leer temas"]];
   return (
     <header className="cabecera" style={{ borderBottom: `2px solid ${C.ink}`, marginBottom: 24, background: C.paper }}>
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "14px 18px 0" }}>
