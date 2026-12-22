@@ -104,7 +104,7 @@ Un acierto seguro vuelve a los 3 y 7 días y con el tercero queda superado; con 
 a la primera; un fallo, un blanco o un acierto a ciegas vuelve al día siguiente.
 
 Después del test salen las tarjetas de lo fallado o dudado (`src/data/tarjetas.js`): el dato de cada
-artículo con huecos, para decirlo de memoria. Las fases hasta el examen están en `src/lib/fases.js`; en
+artículo con huecos, para elegir entre tres o decirlo de memoria. Las fases hasta el examen están en `src/lib/fases.js`; en
 la última no entra nada nuevo y se vuelve a pasar todo el núcleo.
 
 ## Cómo crece el contenido

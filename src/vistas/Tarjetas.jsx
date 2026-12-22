@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { temaTitulo } from "../data/temas.js";
 import { UNIDAD, empezada } from "../lib/nucleo.js";
 import { TARJETAS, partir, elegirTarjetas, tarjetasDeTema, temasConTarjetas, flojosDeSesion, anotarTarjetas } from "../lib/tarjetas.js";
@@ -19,15 +19,83 @@ export const flojosDelDia = (state, iso) => flojosDe([...(state.sesiones || [])]
 
 const RAPIDAS = 10;
 
+// Cómo se rellenan los huecos: eligiendo entre tres o de memoria. Se recuerda en este navegador.
+const CLAVE_MODO = "opo-tarjetas-de-memoria";
+const leerModo = () => { try { return localStorage.getItem(CLAVE_MODO) === "1"; } catch { return false; } };
+
+// Una tarjeta. Con opciones se va hueco a hueco y se corrige sola; de memoria, se destapa y dices si la sabías.
+function Carta({ clave, quedan, total, contestar, dejar }) {
+  const u = UNIDAD.get(clave);
+  const [deMemoria, setDeMemoria] = useState(leerModo);
+  const [abierta, setAbierta] = useState(false);
+  const [elegidas, setElegidas] = useState([]); // lo elegido en cada hueco, en orden
+  const { frases, huecos } = useMemo(() => {
+    const huecos = [];
+    const frases = (TARJETAS[clave] || []).map((t) => partir(t).map((x) => (x.hueco ? { ...x, n: huecos.push({ bien: x.t, opciones: shuffle(x.opciones) }) - 1 } : x)));
+    return { frases, huecos };
+  }, [clave]);
+  const cambiarModo = () => {
+    try { localStorage.setItem(CLAVE_MODO, deMemoria ? "0" : "1"); } catch {}
+    setDeMemoria(!deMemoria); setAbierta(false); setElegidas([]);
+  };
+  const actual = elegidas.length, bien = elegidas.filter((x, i) => x === huecos[i].bien).length;
+  const terminada = !deMemoria && actual === huecos.length;
+  const caja = { borderRadius: 4, padding: "1px 6px", margin: "0 1px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" };
+  // Los huecos sin contestar son todos igual de anchos, para que el tamaño no dé pistas.
+  const hueco = (x) => {
+    if (x.n > actual) return <span aria-label="hueco" style={{ ...caja, background: C.hair, color: "transparent", userSelect: "none" }}>xxxxx</span>;
+    if (x.n === actual) return <span aria-label="hueco que toca" style={{ ...caja, border: `2px solid ${C.red}`, color: C.red, fontFamily: MONO, fontWeight: 700, padding: "0 12px" }}>?</span>;
+    const ok = elegidas[x.n] === x.t;
+    return <>{!ok && <s style={{ color: C.red, marginRight: 3 }}>{elegidas[x.n]}</s>}<span style={{ ...caja, background: C.okSoft, color: ok ? C.ok : C.ink, fontWeight: 700 }}>{x.t}</span></>;
+  };
+  return (
+    <Ficha codigo={`TARJETAS · quedan ${quedan} de ${total}`} titulo={u.titulo}>
+      <p style={{ ...pSmall, fontFamily: MONO, fontSize: 11 }}>{u.tema} · {u.norma}</p>
+      <div style={{ margin: "14px 0" }}>
+        {frases.map((f, i) => (
+          <p key={i} style={{ fontFamily: SANS, fontSize: 16.5, lineHeight: 1.85, color: C.ink, margin: "0 0 14px" }}>
+            {deMemoria ? <Tapado trozos={f} abierto={abierta} /> : f.map((x, j) => <React.Fragment key={j}>{x.hueco ? hueco(x) : x.t}</React.Fragment>)}
+          </p>
+        ))}
+      </div>
+      {deMemoria && !abierta && <button className="cta" style={{ ...ctaPrimary, width: "100%" }} onClick={() => setAbierta(true)}>Destapar</button>}
+      {deMemoria && abierta && (
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button className="cta" style={{ ...ctaPrimary, flex: "1 1 130px" }} onClick={() => contestar(false)}>No la sabía</button>
+          <button className="cta" style={{ ...ctaGhost, flex: "1 1 130px", borderColor: C.ok, color: C.ok }} onClick={() => contestar(true)}>La sabía entera</button>
+        </div>
+      )}
+      {!deMemoria && !terminada && (
+        <div role="group" aria-label={`Opciones del hueco ${actual + 1} de ${huecos.length}`} style={{ display: "grid", gap: 8, gridTemplateColumns: huecos[actual].opciones.every((o) => o.length <= 10) ? `repeat(${huecos[actual].opciones.length}, minmax(0, 1fr))` : "repeat(auto-fit, minmax(230px, 1fr))" }}>
+          {huecos[actual].opciones.map((o) => (
+            <button key={`${actual}-${o}`} className="opt opcion-hueco" onClick={() => setElegidas([...elegidas, o])}
+              style={{ minHeight: 48, padding: "10px 12px", borderRadius: 4, border: `1.5px solid ${C.hair}`, background: C.card, color: C.ink, cursor: "pointer", fontFamily: SANS, fontSize: 15, fontWeight: 600, lineHeight: 1.35 }}>{o}</button>
+          ))}
+        </div>
+      )}
+      {terminada && <button className="cta" style={{ ...ctaPrimary, width: "100%" }} onClick={() => contestar(bien === huecos.length)}>{quedan === 1 && bien === huecos.length ? "Terminar" : "Siguiente →"}</button>}
+      <p style={{ ...pSmall, margin: "12px 0 0" }}>
+        {deMemoria ? (abierta ? "Si te ha faltado un solo dato, cuenta como que no: vuelve al final de la ronda." : "Di en voz alta o apunta lo que falta antes de destapar.")
+          : terminada ? (bien === huecos.length ? "Entera." : `${bien} de ${huecos.length}. Vuelve al final de la ronda.`)
+          : `Hueco ${actual + 1} de ${huecos.length}. Piensa el dato antes de mirar las opciones.`}
+      </p>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
+        <button className="cta" style={{ ...ctaGhost, padding: "7px 12px", fontSize: 12 }} onClick={dejar}>Dejarlo aquí</button>
+        <button className="cta" style={{ ...ctaGhost, padding: "7px 12px", fontSize: 12, borderColor: C.hair, color: C.ink2 }} onClick={cambiarModo}>{deMemoria ? "Con opciones" : "De memoria, sin opciones"}</button>
+      </div>
+    </Ficha>
+  );
+}
+
 /* preset: { claves, titulo, planFecha } abre directamente una ronda (desde Inicio o desde un resultado).
    Con planFecha, al terminar queda hecho el paso 3 de ese día. */
 export function Tarjetas({ state, persist, preset, clearPreset }) {
   const hoyIso = isoLocal(new Date());
-  const nueva = (claves, titulo, planFecha = null) => ({ cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, abierta: false });
+  const nueva = (claves, titulo, planFecha = null) => ({ cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, vuelta: 0 });
   const [ronda, setRonda] = useState(() => (preset?.claves?.length ? nueva(preset.claves, preset.titulo, preset.planFecha) : null));
   const [resumen, setResumen] = useState(null);
   const [tema, setTema] = useState(null);
-  React.useEffect(() => { if (preset) clearPreset(); }, []);
+  useEffect(() => { if (preset) clearPreset(); }, []);
   const hechaHoy = (state.sesiones || []).some((s) => s.plan === hoyIso);
   const deHoy = (state.diario || {})[hoyIso]?.tarjetas ? [] : flojosDelDia(state, hoyIso);
   const rapidas = elegirTarjetas({ nucleo: state.nucleo, tarjetas: state.tarjetas, n: RAPIDAS, evitarHoy: !hechaHoy });
@@ -45,32 +113,12 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
   // La que no se sabe vuelve al final de la ronda hasta decirla bien; solo cuenta la primera respuesta.
   const contestar = (sabia) => {
     const [k, ...resto] = ronda.cola;
-    const r = { ...ronda, cola: sabia ? resto : [...resto, k], abierta: false, respuestas: k in ronda.respuestas ? ronda.respuestas : { ...ronda.respuestas, [k]: sabia } };
+    const r = { ...ronda, cola: sabia ? resto : [...resto, k], vuelta: ronda.vuelta + 1, respuestas: k in ronda.respuestas ? ronda.respuestas : { ...ronda.respuestas, [k]: sabia } };
     if (r.cola.length) setRonda(r); else cerrar(r);
   };
 
   if (ronda) {
-    const u = UNIDAD.get(ronda.cola[0]);
-    return (
-      <Ficha codigo={`TARJETAS · quedan ${ronda.cola.length} de ${ronda.total}`} titulo={u.titulo}>
-        <p style={{ ...pSmall, fontFamily: MONO, fontSize: 11 }}>{u.tema} · {u.norma}</p>
-        <div onClick={() => setRonda({ ...ronda, abierta: true })} style={{ cursor: ronda.abierta ? "default" : "pointer", margin: "14px 0" }}>
-          {(TARJETAS[u.clave] || []).map((t, i) => (
-            <p key={i} style={{ fontFamily: SANS, fontSize: 16.5, lineHeight: 1.75, color: C.ink, margin: "0 0 14px" }}><Tapado trozos={partir(t)} abierto={ronda.abierta} /></p>
-          ))}
-        </div>
-        {ronda.abierta ? (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button className="cta" style={{ ...ctaPrimary, flex: "1 1 130px" }} onClick={() => contestar(false)}>No la sabía</button>
-            <button className="cta" style={{ ...ctaGhost, flex: "1 1 130px", borderColor: C.ok, color: C.ok }} onClick={() => contestar(true)}>La sabía entera</button>
-          </div>
-        ) : (
-          <button className="cta" style={{ ...ctaPrimary, width: "100%" }} onClick={() => setRonda({ ...ronda, abierta: true })}>Destapar</button>
-        )}
-        <p style={{ ...pSmall, margin: "12px 0 0" }}>{ronda.abierta ? "Si te ha faltado un solo dato, cuenta como que no: vuelve al final de la ronda." : "Di en voz alta o apunta lo que falta antes de destapar."}</p>
-        <button className="cta" style={{ ...ctaGhost, marginTop: 14, padding: "7px 12px", fontSize: 12 }} onClick={() => cerrar(ronda)}>Dejarlo aquí</button>
-      </Ficha>
-    );
+    return <Carta key={`${ronda.cola[0]}-${ronda.vuelta}`} clave={ronda.cola[0]} quedan={ronda.cola.length} total={ronda.total} contestar={contestar} dejar={() => cerrar(ronda)} />;
   }
 
   const temas = temasConTarjetas();
@@ -86,8 +134,8 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
           ) : <p style={{ ...pSmall, margin: 0 }}>Todas a la primera.</p>}
         </Ficha>
       )}
-      <Ficha codigo="TARJETAS" titulo="Decir el dato sin opciones">
-        <p style={p}>Cada tarjeta es un artículo del núcleo con los datos tapados: los mismos que el tribunal cambia para hacer las opciones falsas.</p>
+      <Ficha codigo="TARJETAS" titulo="El dato que falta">
+        <p style={p}>Cada tarjeta es un artículo del núcleo sin sus datos clave: los mismos que el tribunal cambia para hacer las opciones falsas. En cada hueco eliges entre tres; cuando te salgan solas, prueba a decirlas de memoria (se cambia en la propia tarjeta).</p>
         <div style={{ display: "grid", gap: 8 }}>
           {deHoy.length > 0 && <button className="cta" style={ctaPrimary} onClick={() => setRonda(nueva(shuffle(deHoy), "Lo flojo de hoy", hoyIso))}>Lo flojo de la sesión de hoy ({deHoy.length}) →</button>}
           <button className="cta" style={deHoy.length ? ctaGhost : ctaPrimary} disabled={!rapidas.length} onClick={() => setRonda(nueva(shuffle(rapidas), "Rápidas"))}>{rapidas.length ? `Rápidas: ${rapidas.length} de las que más te cuestan →` : "Rápidas: aún no hay"}</button>

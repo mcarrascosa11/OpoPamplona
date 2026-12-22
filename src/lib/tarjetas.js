@@ -1,11 +1,11 @@
 /* ------------------------------------------------------------------
    TARJETAS
-   Una tarjeta por artículo del núcleo (src/data/tarjetas.js): se dice
-   de memoria lo que falta y se destapa. Recordar sin opciones delante
-   fija más que reconocer la respuesta entre cuatro.
+   Una tarjeta por artículo del núcleo (src/data/tarjetas.js), con los
+   datos que faltan en huecos. En cada hueco se elige entre tres, o se
+   dice de memoria y se destapa (se cambia en la propia tarjeta).
    Registro en state.tarjetas[clave] = { v, f, ultima }.
-   Decir «la sabía» no da el artículo por aprendido (eso solo lo hace
-   una pregunta acertada); decir «no» lo trae a la sesión siguiente.
+   Acertarla entera no da el artículo por aprendido (eso solo lo hace
+   una pregunta del test); fallarla lo trae a la sesión siguiente.
    ------------------------------------------------------------------ */
 import { NUCLEO, UNIDAD, unidadDe, empezada, superada } from "./nucleo.js";
 import { TARJETAS } from "../data/tarjetas.js";
@@ -13,9 +13,13 @@ import { TARJETAS } from "../data/tarjetas.js";
 const DIA = 86_400_000;
 export { TARJETAS };
 
-// Parte un texto en trozos: los que van entre {{ }} son huecos.
+// Parte un texto en trozos: los que van entre {{ }} son huecos, con la correcta (t) y las opciones (la correcta, primero).
 export const partir = (texto) => texto.split(/(\{\{.*?\}\})/).filter(Boolean)
-  .map((t) => (t.startsWith("{{") ? { t: t.slice(2, -2), hueco: true } : { t, hueco: false }));
+  .map((t) => {
+    if (!t.startsWith("{{")) return { t, hueco: false };
+    const opciones = t.slice(2, -2).split("|");
+    return { t: opciones[0], hueco: true, opciones };
+  });
 
 // Las reglas de los repasos llevan en mayúsculas y con cifras lo que hay que recordar: eso es lo que se tapa.
 const SIGLAS = new Set("VPO BON PGM CTE DB SI SUA HS HE HR SE POT AEP LF DF LOE NUG BIC IPC IEE UE PSIS SNU PEAU PEM COT ABC DE BIE RITE RDL ETN PN".split(" "));
