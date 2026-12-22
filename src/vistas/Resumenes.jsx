@@ -2,29 +2,38 @@ import React, { useState, useEffect } from "react";
 import { temaTitulo, esGeneral, temaNum } from "../data/temas.js";
 import { RESUMENES } from "../data/resumenes.js";
 import { REPASOS } from "../data/repasos.js";
-import { C, MONO, SANS, Ficha, Label, p, pSmall, ctaGhost } from "../base.jsx";
+import { taparRegla } from "../lib/tarjetas.js";
+import { C, MONO, SANS, Ficha, Chip, Label, p, pSmall, ctaGhost } from "../base.jsx";
+import { Tapado } from "./Tarjetas.jsx";
 
 /* ---------- RESÚMENES ---------- */
 // Repaso de 15 minutos (src/data/repasos.js): las reglas que más fallas y más caen, cada una con su
 // trampa, y las tablas que más rinden. Va encima del resumen completo y lo abre el paso 1 de «Hoy toca».
 function RepasoRapido({ codigo }) {
   const rep = REPASOS[codigo];
+  const [vistas, setVistas] = useState(() => new Set()); // reglas destapadas
+  const [todo, setTodo] = useState(false);
+  useEffect(() => { setVistas(new Set()); setTodo(false); }, [codigo]);
   if (!rep) return null;
   return (
     <Ficha codigo={`${codigo} · REPASO DE 15 MINUTOS`} titulo="Lo que más fallas y más cae">
-      <p style={pSmall}>{rep.reglas.length} reglas, cada una con la trampa que ponen los exámenes, y {rep.tablas.length === 1 ? "una tabla" : `${rep.tablas.length} tablas`}. El resumen completo sigue debajo.</p>
+      <p style={pSmall}>{rep.reglas.length} reglas, cada una con la trampa que ponen los exámenes, y {rep.tablas.length === 1 ? "una tabla" : `${rep.tablas.length} tablas`}. Los datos van tapados: di cada uno de memoria y toca la regla para comprobarlo. El resumen completo sigue debajo.</p>
+      <Chip on={todo} onClick={() => { setTodo((v) => !v); setVistas(new Set()); }}>{todo ? "Volver a tapar" : "Destapar todo"}</Chip>
       <ol style={{ listStyle: "none", padding: 0, margin: "12px 0 0" }}>
-        {rep.reglas.map((x, i) => (
-          <li key={i} style={{ padding: "11px 0", borderTop: `1px solid ${C.hair}` }}>
-            <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, letterSpacing: 0.5, color: C.red, marginBottom: 4 }}>{i + 1} · {x.art}</div>
-            <div style={{ fontFamily: SANS, fontSize: 14.5, lineHeight: 1.55, color: C.ink }}>{x.regla}</div>
-            {x.trampa && (
-              <div style={{ fontFamily: SANS, fontSize: 13, lineHeight: 1.5, color: C.ink2, marginTop: 6, paddingLeft: 10, borderLeft: `2px solid ${C.amber}` }}>
-                <b style={{ color: C.amber }}>Trampa.</b> {x.trampa}
-              </div>
-            )}
-          </li>
-        ))}
+        {rep.reglas.map((x, i) => {
+          const abierta = todo || vistas.has(i);
+          return (
+            <li key={i} onClick={() => !abierta && setVistas((v) => new Set(v).add(i))} style={{ padding: "11px 0", borderTop: `1px solid ${C.hair}`, cursor: abierta ? "default" : "pointer" }}>
+              <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, letterSpacing: 0.5, color: C.red, marginBottom: 4 }}>{i + 1} · {x.art}</div>
+              <div style={{ fontFamily: SANS, fontSize: 14.5, lineHeight: 1.7, color: C.ink }}><Tapado trozos={taparRegla(x.regla)} abierto={abierta} /></div>
+              {abierta && x.trampa && (
+                <div style={{ fontFamily: SANS, fontSize: 13, lineHeight: 1.5, color: C.ink2, marginTop: 6, paddingLeft: 10, borderLeft: `2px solid ${C.amber}` }}>
+                  <b style={{ color: C.amber }}>Trampa.</b> {x.trampa}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
       {rep.tablas.map((tabla, i) => (
         <div key={i} style={{ marginTop: 20, overflowX: "auto" }}>

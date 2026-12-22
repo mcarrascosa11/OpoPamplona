@@ -3,14 +3,16 @@ import { temaTitulo } from "../data/temas.js";
 import { REPASOS } from "../data/repasos.js";
 import { SUPUESTOS } from "../data/supuestos.js";
 import { saveState, syncDisponible, getCodigo, setCodigo, codigoSeguro, generarCodigoSeguro } from "../lib/storage.js";
-import { REPARTO_PAMPLONA, bloqueDelDia } from "../data/reparto.js";
+import { REPARTO_PAMPLONA } from "../data/reparto.js";
+import { FASES, faseDe, inicioFinal } from "../lib/fases.js";
 import { NUCLEO, PARA_SUPERAR, planNucleo, resumenNucleo } from "../lib/nucleo.js";
-import { semanaPlan, sesionesPendientes, isoLocal } from "../lib/plan.js";
+import { semanaPlan, sesionesPendientes, isoLocal, planDelDia } from "../lib/plan.js";
 import { REALES_ACTIVAS, PREGUNTAS_ACTIVAS, rendimiento, pctTema, C, MONO, SANS, netasDe, fmtNum, TITULO_SIMULACRO_PAMPLONA, recortarDiario, temaResumenDelDia, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
+import { flojosDelDia } from "./Tarjetas.jsx";
 
 /* ---------- INICIO + sincronización ---------- */
 // Artículos del núcleo que tocan en la sesión de un bloque: { fallos, repaso, nuevos }.
-export const planDeSesion = (state, bloque, n) => planNucleo({ nucleo: state.nucleo, historial: state.preguntas, temas: bloque.temas, n });
+export const planDeSesion = (state, bloque, n) => planNucleo({ nucleo: state.nucleo, historial: state.preguntas, temas: bloque.temas, n, finalDesde: inicioFinal(isoLocal(new Date())) });
 export const textoPlan = (plan, bloque, n) => {
   const partes = [
     plan.fallos.length ? `primero, ${plan.fallos.length === 1 ? "el artículo que fallaste" : `los ${plan.fallos.length} artículos que fallaste`} la última vez` : "",
@@ -35,10 +37,10 @@ export function BarraNucleo({ nucleo }) {
 // Lo que toca hoy según la semana tipo del plan de estudio, con la semana en un calendario:
 // cada día hecho, pendiente u hoy. Tocar un día pendiente abre su sesión en Test.
 // Un día atrasado se puede «saltar»: cuenta como hecho sin tanda (state.planSaltados).
-function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
+function HoyToca({ state, persist, abrirSesion, abrirResumen, abrirTarjetas }) {
   const hoy = new Date();
   const dia = hoy.getDay();
-  const bloque = bloqueDelDia(hoy);
+  const { tipo: tipoHoy, bloque = null } = planDelDia(hoy);
   const simulacros = (state.sesiones || []).filter((s) => s.titulo === TITULO_SIMULACRO_PAMPLONA).slice(-6);
   const [, refrescar] = useState(0); // para repintar al descartar la tanda a medias (vive en localStorage)
   const saltados = state.planSaltados || [];
@@ -56,11 +58,13 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
   const hoyIso = isoLocal(hoy);
   const diaHoy = (state.diario || {})[hoyIso] || {};
   const temaRes = temaResumenDelDia(bloque, state, hoyIso);
+  const flojosHoy = flojosDelDia(state, hoyIso);
+  const yaEsta = tipoHoy === "vispera" || tipoHoy === "examen"; // esos días, solo lo imprescindible
   const leerResumen = (t) => {
     if (!diaHoy.resumen) persist({ ...state, diario: recortarDiario({ ...(state.diario || {}), [hoyIso]: { ...diaHoy, resumen: t } }) });
     abrirResumen(t);
   };
-  const titulo = bloque ? `${bloque.nombre} · ${bloque.titulo}` : dia === 6 ? "Sábado · Simulacro Pamplona" : "Domingo · Día libre";
+  const titulo = bloque ? `${bloque.nombre} · ${bloque.titulo}` : { simulacro: "Sábado · Simulacro Pamplona", vispera: "Viernes · Mañana es el examen", examen: "Sábado · Examen" }[tipoHoy] || "Día libre";
   // Lo que se marca como «seguro» tiene que acertarse siempre: el objetivo es 100 para asegurar 90.
   const seguro = (state.confianza || {}).seguro;
   const nSeguro = seguro ? (seguro.aciertos || 0) + (seguro.fallos || 0) : 0;
@@ -79,13 +83,13 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 4, marginBottom: 12 }}>
         {semana.map((d) => {
           const e = estilo[d.estado];
-          const pulsable = d.estado === "pendiente" || d.estado === "hoy" || d.estado === "saltada";
+          const pulsable = (d.item.bloque || d.item.tipo === "simulacro") && (d.estado === "pendiente" || d.estado === "hoy" || d.estado === "saltada");
           return (
             <button key={d.iso} className="opt" disabled={!pulsable} onClick={() => abrir(d)}
               title={`${d.largo} · ${d.nombre}${e.marca ? ` · ${e.marca}` : ""}`}
               style={{ minWidth: 0, padding: "6px 2px", borderRadius: 4, border: `1.5px solid ${e.border}`, background: e.bg, cursor: pulsable ? "pointer" : "default", textAlign: "center", fontFamily: MONO, color: e.color }}>
               <div style={{ fontSize: 11, fontWeight: 700 }}>{d.corto}</div>
-              <div style={{ fontSize: 9.5, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{d.estado === "hecha" ? "✓" : d.estado === "saltada" ? "salt." : d.estado === "pendiente" ? "pend." : d.estado === "hoy" ? "hoy" : d.estado === "libre" ? "libre" : d.item.tipo === "simulacro" ? "simul." : "·"}</div>
+              <div style={{ fontSize: 9.5, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{d.estado === "hecha" ? "✓" : d.estado === "saltada" ? "salt." : d.estado === "pendiente" ? "pend." : d.estado === "hoy" ? "hoy" : d.estado === "libre" ? "libre" : d.item.tipo === "simulacro" ? "simul." : d.item.tipo === "examen" ? "examen" : "·"}</div>
             </button>
           );
         })}
@@ -100,7 +104,7 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
         </div>
       )}
       {bloque && deHoy && (deHoy.estado === "hoy" || deHoy.estado === "hecha") && (() => {
-        const hecho1 = !!diaHoy.resumen, hecho2 = deHoy.estado === "hecha";
+        const hecho1 = !!diaHoy.resumen, hecho2 = deHoy.estado === "hecha", hecho3 = hecho2 && (!!diaHoy.tarjetas || !flojosHoy.length);
         const rend = rendimiento(state, temaRes);
         const paso = (n, hecho, tituloPaso, contenido) => (
           <div style={{ display: "flex", gap: 10, padding: "10px 0", borderTop: n > 1 ? `1px solid ${C.hair}` : "none" }}>
@@ -115,8 +119,8 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
           <div style={{ border: `1.5px solid ${C.ink}`, borderRadius: 6, padding: "6px 12px", marginBottom: 12 }}>
             {temaRes && paso(1, hecho1, REPASOS[temaRes] ? `Repaso de 15 minutos · ${temaRes}` : `Repaso · resumen de ${temaRes} (15 min)`, (
               <>
-                <p style={{ ...pSmall, margin: "0 0 8px" }}>{temaTitulo(temaRes)}. Es, de este bloque, el tema que más puntos te quita: pesa {REPARTO_PAMPLONA[temaRes]} de 100{rend.v >= 10 ? ` y aciertas el ${pctTema(rend)}${rend.reciente ? " últimamente" : ""}` : ""}. {REPASOS[temaRes] ? `Lee las ${REPASOS[temaRes].reglas.length} reglas con su trampa y las tablas antes del test.` : "Lee las tablas y las reglas antes del test."}</p>
-                <button className="cta" style={hecho1 ? ctaGhost : ctaPrimary} onClick={() => leerResumen(temaRes)}>{REPASOS[temaRes] ? (hecho1 ? "Volver al repaso" : "Leer el repaso →") : (hecho1 ? "Volver al resumen" : "Leer el resumen →")}</button>
+                <p style={{ ...pSmall, margin: "0 0 8px" }}>{temaTitulo(temaRes)}. Es, de este bloque, el tema que más puntos te quita: pesa {REPARTO_PAMPLONA[temaRes]} de 100{rend.v >= 10 ? ` y aciertas el ${pctTema(rend)}${rend.reciente ? " últimamente" : ""}` : ""}. {REPASOS[temaRes] ? `Son ${REPASOS[temaRes].reglas.length} reglas con los datos tapados: di cada uno antes de destaparlo.` : "Mira las tablas y las reglas antes del test."}</p>
+                <button className="cta" style={hecho1 ? ctaGhost : ctaPrimary} onClick={() => leerResumen(temaRes)}>{REPASOS[temaRes] ? (hecho1 ? "Volver al repaso" : "Hacer el repaso →") : (hecho1 ? "Volver al resumen" : "Leer el resumen →")}</button>
               </>
             ))}
             {paso(2, hecho2, "Test · sesión de hoy", (
@@ -125,13 +129,22 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
                 {!hecho2 && <button className="cta" style={hecho1 || !temaRes ? ctaPrimary : ctaGhost} onClick={() => abrir(deHoy)}>Empezar la sesión →</button>}
               </>
             ))}
+            {paso(3, hecho3, "Tarjetas de lo flojo", (
+              <>
+                <p style={{ ...pSmall, margin: hecho2 && !hecho3 ? "0 0 8px" : 0 }}>{hecho3 ? "Hecho." : hecho2 ? `${flojosHoy.length === 1 ? "Un artículo que has" : `${flojosHoy.length} artículos que has`} fallado o dudado hoy. Di el dato sin opciones delante; mañana te lo pregunta el test.` : "Al acabar el test, los datos de lo que hayas fallado o dudado, sin opciones delante."}</p>
+                {hecho2 && !hecho3 && <button className="cta" style={ctaPrimary} onClick={() => abrirTarjetas({ claves: flojosHoy, planFecha: hoyIso })}>Hacer las tarjetas →</button>}
+              </>
+            ))}
           </div>
         );
       })()}
-      {dia === 6 && deHoy?.estado !== "hecha" && <p style={p}>Simulacro de 100 con el reparto de Pamplona, a 100 minutos y marcando la seguridad. Después, 20 minutos para mirar los fallos.</p>}
+      {tipoHoy === "simulacro" && deHoy?.estado !== "hecha" && <p style={p}>Simulacro de 100 con el reparto de Pamplona. Contéstalas todas, como en el examen, y marca «a ciegas» en las que no sepas: así vuelven igual. Mejor a las 9 de la mañana, que es la hora del examen.</p>}
+      {tipoHoy === "simulacro" && deHoy?.estado === "hecha" && flojosHoy.length > 0 && !diaHoy.tarjetas && <button className="cta" style={{ ...ctaPrimary, marginBottom: 12 }} onClick={() => abrirTarjetas({ claves: flojosHoy, planFecha: hoyIso })}>Tarjetas de lo fallado ({flojosHoy.length}) →</button>}
+      {tipoHoy === "vispera" && <p style={p}>Hoy no hay test. Si te apetece, unas tarjetas rápidas; ya está todo hecho. Para mañana: DNI y bolígrafo azul o negro. A las 9:00 en el aulario de la UPNA.</p>}
+      {tipoHoy === "examen" && <p style={p}>A las 9:00 en el aulario de la UPNA, con el DNI y bolígrafo azul o negro. Contéstalas todas: primero las que sabes, después las dudosas.</p>}
       {deHoy?.estado === "hecha" && !bloque && <p style={p}>La sesión de hoy ya está hecha.{pendientes.length ? " Si te apetece, puedes recuperar una atrasada." : ""}</p>}
-      {dia === 0 && <p style={p}>Día libre.{pendientes.length ? " Si te apetece, puedes recuperar una sesión atrasada." : ""} La de mañana empezará por lo que fallaste.</p>}
-      {pendientes.length > 0 && (
+      {tipoHoy === "libre" && dia === 0 && <p style={p}>Día libre.{pendientes.length ? " Si te apetece, puedes recuperar una sesión atrasada." : ""} La de mañana empezará por lo que fallaste.</p>}
+      {pendientes.length > 0 && !yaEsta && (
         <div style={{ marginBottom: 12 }}>
           <Label>Atrasadas · toca una para hacerla</Label>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
@@ -155,27 +168,30 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen }) {
           <p style={{ ...pSmall, margin: 0 }}>«Repaso» abre el de ese día. No hace falta recuperarlas todas: tus fallos no se pierden, salen primero en la siguiente sesión. Si solo puedes hacer una, mejor la de hoy; si un día puedes más, recupera la atrasada que más pesa. Si no la vas a hacer, «Saltar» la marca como hecha y la quita de aquí.</p>
         </div>
       )}
-      {simulacros.length > 0 && (
+      {simulacros.length > 0 && !yaEsta && (
         <p style={{ ...pSmall, fontFamily: MONO }}>
           Simulacros Pamplona (netas): {simulacros.map((s) => fmtNum(netasDe(s))).join(" · ")} · objetivo 100 · corte 50
         </p>
       )}
-      {nSeguro >= 10 && (
+      {nSeguro >= 10 && !yaEsta && (
         <p style={{ ...pSmall, fontFamily: MONO, color: seguro.aciertos / nSeguro >= 0.95 ? C.ok : C.red }}>
           Cuando marcas «seguro» aciertas el {Math.round((seguro.aciertos / nSeguro) * 100)} % · objetivo: 100 %
         </p>
       )}
-      {deHoy && deHoy.estado === "hoy" && !bloque && <button className="cta" style={ctaPrimary} onClick={() => abrir(deHoy)}>{dia === 6 ? "Empezar el simulacro →" : "Empezar la sesión de hoy →"}</button>}
+      {deHoy && deHoy.estado === "hoy" && tipoHoy === "simulacro" && <button className="cta" style={ctaPrimary} onClick={() => abrir(deHoy)}>Empezar el simulacro →</button>}
       <div style={{ borderTop: `1px solid ${C.hair}`, marginTop: 16, paddingTop: 12 }}>
-        <Label>¿Tienes más tiempo? · Refuerzo</Label>
-        <p style={{ ...pSmall, margin: "0 0 10px" }}>{NUM_REFUERZO} preguntas de los temas que más puntos te quitan en el examen (lo que pesan por lo que fallas): {refuerzo.map((r) => `${r.tema}${r.vistas >= 10 ? ` (${Math.round(r.acierto * 100)} %)` : ""}`).join(", ")}. Con corrección al momento; es una tanda extra y no cuenta para el calendario.</p>
-        <button className="cta" style={ctaGhost} onClick={() => abrirSesion({ modo: "refuerzo" })}>Hacer un refuerzo →</button>
+        <Label>¿Un rato suelto?</Label>
+        <p style={{ ...pSmall, margin: "0 0 10px" }}>Tarjetas rápidas, para el móvil en cualquier momento del día.{yaEsta ? "" : <> Si tienes más tiempo, un refuerzo: {NUM_REFUERZO} preguntas de los temas que más puntos te quitan ({refuerzo.map((r) => `${r.tema}${r.vistas >= 10 ? ` ${Math.round(r.acierto * 100)} %` : ""}`).join(", ")}).</>}</p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button className="cta" style={ctaGhost} onClick={() => abrirTarjetas(null)}>Tarjetas →</button>
+          {!yaEsta && <button className="cta" style={ctaGhost} onClick={() => abrirSesion({ modo: "refuerzo" })}>Refuerzo →</button>}
+        </div>
       </div>
     </Ficha>
   );
 }
 
-export function Inicio({ state, persist, abrirSesion, abrirResumen, reload }) {
+export function Inicio({ state, persist, abrirSesion, abrirResumen, abrirTarjetas, reload }) {
   const [codigo, setCod] = useState(getCodigo());
   const [backupMsg, setBackupMsg] = useState(null); // { ok, texto }
   const [syncMsg, setSyncMsg] = useState(null);
@@ -248,16 +264,23 @@ export function Inicio({ state, persist, abrirSesion, abrirResumen, reload }) {
 
   return (
     <div>
-      <HoyToca state={state} persist={persist} abrirSesion={abrirSesion} abrirResumen={abrirResumen} />
-      <Ficha codigo="NÚCLEO" titulo={`Los ${NUCLEO.length} artículos que más caen`}>
-        <BarraNucleo nucleo={state.nucleo} />
-        <p style={{ ...pSmall, margin: "8px 0 0" }}>Un artículo queda superado con {PARA_SUPERAR} aciertos en días distintos. Un fallo vuelve al día siguiente; un acierto con duda, antes que uno seguro.</p>
-      </Ficha>
+      <HoyToca state={state} persist={persist} abrirSesion={abrirSesion} abrirResumen={abrirResumen} abrirTarjetas={abrirTarjetas} />
+      {(() => {
+        const fase = faseDe(isoLocal(new Date()));
+        return (
+          <Ficha codigo={fase ? `FASE ${fase.n} DE ${FASES.length} · ${fase.nombre.toUpperCase()}` : "NÚCLEO"} titulo={`Los ${NUCLEO.length} artículos que más caen`}>
+            <BarraNucleo nucleo={state.nucleo} />
+            <p style={{ ...pSmall, margin: "8px 0 0" }}>{fase ? `${fase.texto} ` : ""}Un artículo queda superado con {PARA_SUPERAR} aciertos en días distintos.</p>
+          </Ficha>
+        );
+      })()}
       <button className="cta" style={{ ...ctaGhost, marginBottom: 14 }} aria-expanded={masInicio} onClick={() => setMasInicio((v) => !v)}>{masInicio ? "Menos ▴" : "Plan, datos, sincronización y copia ▾"}</button>
       {masInicio && <>
       <Ficha codigo="PLAN DE ATAQUE" titulo="Cómo se gana esta plaza">
-        <p style={p}>La 1ª prueba es el <b>sábado 6 de marzo de 2027 a las 9:00, en el aulario de la UPNA</b>. Son dos pruebas eliminatorias que se suman: la <b>1ª</b> (test, 100 preguntas, 30 pts, penaliza 1/3, mínimo 15) y la <b>2ª</b> (supuestos, 70 pts, mínimo 35). <b>Primero el test, apuntando a 100 de 100 para asegurar 90; los supuestos, después.</b></p>
-        <p style={p}>Sin consulta de textos en ninguna prueba: hay que llevar artículos, plazos y umbrales memorizados. Por eso el test cita el artículo en cada explicación.</p>
+        <p style={p}>La 1ª prueba (test) es el <b>sábado 6 de marzo de 2027 a las 9:00, en el aulario de la UPNA</b>: 100 preguntas, 30 puntos, cada fallo resta 1/3 y hacen falta 15 puntos. La 2ª (supuestos) vale 70 y pide 35. Sin textos en ninguna de las dos.</p>
+        <p style={p}><b>Cómo se estudia cada artículo.</b> Lo fallas en el test, lees la regla, dices el dato con la tarjeta ese mismo día y el test te lo vuelve a preguntar al siguiente. Después vuelve a los 3, 7 y 14 días. No hace falta releer temas enteros.</p>
+        {FASES.map((f) => <p key={f.id} style={p}><b>Fase {f.n}, {f.cuando}: {f.nombre.toLowerCase()}.</b> {f.texto}</p>)}
+        <p style={p}><b>En el examen, contéstalas todas.</b> Con cuatro opciones y −1/3, contestar a ciegas ni suma ni resta de media, y en cuanto descartas una opción ya suma.</p>
       </Ficha>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12, margin: "18px 0" }}>
