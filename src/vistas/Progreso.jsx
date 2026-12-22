@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { NOTAS_NAVARRA, NOTA_ARRIBA, puestoNavarra } from "../data/notasNavarra.js";
 import { temaTitulo } from "../data/temas.js";
 import { REPARTO_PAMPLONA } from "../data/reparto.js";
 import { resumenCajas, NIVELES_SEGURIDAD } from "../lib/repaso.js";
@@ -42,7 +43,7 @@ function LineaEvolucion({ puntos, max, refs = [], formato, color }) {
           <title>{`${pt.etiqueta}: ${formato(pt.valor)}`}</title>
         </circle>
       ))}
-      {ultimo && <text x={X(puntos.length - 1)} y={Y(ultimo.valor) - 10} textAnchor="middle" style={{ fill: C.ink, fontFamily: MONO, fontSize: 15, fontWeight: 700 }}>{formato(ultimo.valor)}</text>}
+      {ultimo && <text x={X(puntos.length - 1)} y={Y(ultimo.valor) - 10} textAnchor="end" style={{ fill: C.ink, fontFamily: MONO, fontSize: 15, fontWeight: 700 }}>{formato(ultimo.valor)}</text>}
       {puntos.length > 0 && <text x={X(0)} y={H - 8} textAnchor="start" style={{ fill: C.ink2, fontFamily: MONO, fontSize: 14 }}>{puntos[0].etiqueta}</text>}
       {puntos.length > 1 && <text x={X(puntos.length - 1)} y={H - 8} textAnchor="end" style={{ fill: C.ink2, fontFamily: MONO, fontSize: 14 }}>{ultimo.etiqueta}</text>}
     </svg>
@@ -96,7 +97,7 @@ function Evolucion({ state }) {
       </div>
       <p style={pSmall}>
         {ultimoSim ? `El último simulacro (${fechaCorta(isoLocal(new Date(ultimoSim.fecha)))}, ${ultimoSim.n} preguntas) da ${fmtNum(nota30(ultimoSim), 2)} sobre 30. ` : "Aún no has hecho ningún simulacro de 50 preguntas o más. "}
-        La estimación aplica tu acierto y tus fallos recientes de cada tema al reparto del examen de Pamplona. Corte: 15. Objetivo: 30.
+        La estimación aplica tu acierto y tus fallos recientes de cada tema al reparto del examen de Pamplona. Corte: 15. En el test del Gobierno de Navarra de marzo de 2026 ({NOTAS_NAVARRA.length} personas), con {fmtNum(NOTA_ARRIBA)} se quedaba entre los nueve primeros{ultimoSim ? `; con la nota de tu último simulacro, en el puesto ${puestoNavarra(nota30(ultimoSim))}` : ""}. Era otro examen: sirve de referencia, no de predicción.
       </p>
       {(rf.reales.v > 0 || rf.app.v > 0) && (
         <>
@@ -111,7 +112,7 @@ function Evolucion({ state }) {
       {sims.length > 0 && (
         <>
           <Label style={{ marginTop: 14 }}>Nota sobre 30 en los simulacros</Label>
-          <LineaEvolucion puntos={sims.map((s) => ({ etiqueta: fechaCorta(isoLocal(new Date(s.fecha))), valor: nota30(s) }))} max={30} refs={[{ valor: 15, texto: "corte" }]} formato={(v) => fmtNum(v, v % 1 ? 1 : 0)} color={C.red} />
+          <LineaEvolucion puntos={sims.map((s) => ({ etiqueta: fechaCorta(isoLocal(new Date(s.fecha))), valor: nota30(s) }))} max={30} refs={[{ valor: 15, texto: "corte" }, { valor: NOTA_ARRIBA, texto: "arriba" }]} formato={(v) => fmtNum(v, v % 1 ? 1 : 0)} color={C.red} />
         </>
       )}
       <Label style={{ marginTop: 14 }}>Porcentaje de acierto por día</Label>
