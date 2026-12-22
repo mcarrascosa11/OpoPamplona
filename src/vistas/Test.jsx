@@ -2,15 +2,17 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { TEMAS_GENERAL, TEMAS_ESP, temaTitulo, temaNum, totalGeneral, totalEsp } from "../data/temas.js";
 import { EXAMENES_REALES } from "../data/reales.js";
 import { REPASOS } from "../data/repasos.js";
-import { REPARTO_PAMPLONA, BLOQUES_SEMANA, bloqueDelDia, pesoBloque } from "../data/reparto.js";
-import { siguienteRepaso, preguntasVencidas, NIVELES_SEGURIDAD, consejoSeguridad } from "../lib/repaso.js";
-import { UNIDAD, unidadDe, superada, empezada, PARA_SUPERAR, anotarNucleo, preguntaDeUnidad } from "../lib/nucleo.js";
+import { BLOQUES_SEMANA, bloqueDelDia, pesoBloque } from "../data/reparto.js";
+import { siguienteRepaso, NIVELES_SEGURIDAD, consejoSeguridad } from "../lib/repaso.js";
+import { UNIDAD, unidadDe, superada, empezada, PARA_SUPERAR, anotarNucleo } from "../lib/nucleo.js";
 import { sesionesPendientes, isoLocal, fechaDeIso, planDelDia } from "../lib/plan.js";
-import { esPreguntaActiva, REALES_ACTIVAS, PREGUNTAS_ACTIVAS, TODAS_ACTIVAS, VARIANTES, ACTIVA_POR_ID, FUERA_NUCLEO, DEPENDE_ORDEN, PREGUNTA_POR_ID, realesDeExamen, C, MONO, SANS, TITULO_SIMULACRO_PAMPLONA, shuffle, intercalar, ordenOpciones, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, seleccionarAdaptativas, fmtTime, CLAVE_TANDA, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost, selectStyle } from "../base.jsx";
+import { esPreguntaActiva, REALES_ACTIVAS, PREGUNTAS_ACTIVAS, TODAS_ACTIVAS, ACTIVA_POR_ID, DEPENDE_ORDEN, PREGUNTA_POR_ID, realesDeExamen, C, MONO, SANS, TITULO_SIMULACRO_PAMPLONA, shuffle, ordenOpciones, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, seleccionarAdaptativas, fmtTime, CLAVE_TANDA, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost, selectStyle } from "../base.jsx";
 import { planDeSesion, textoPlan } from "./Inicio.jsx";
+import { flojosDe } from "./Tarjetas.jsx";
 import { RevisionTanda, Explicacion, ApuntarRegla } from "./Revision.jsx";
+import { seleccionHoy, seleccionRefuerzo, seleccionPamplona } from "../seleccion.js";
 
-export function Test({ state, persist, preset, clearPreset, abrirResumen }) {
+export function Test({ state, persist, preset, clearPreset, abrirResumen, abrirTarjetas }) {
   const [fase, setFase] = useState("config");
   const [pool, setPool] = useState([]); const [idx, setIdx] = useState(0);
   const [sel, setSel] = useState(null); const [shown, setShown] = useState(false);
@@ -102,81 +104,11 @@ const preguntasAprendido = BANCO.filter(
   const enTema = (q) => q.tema === `${parteR}${temaUnico}`;
   const disponiblesTema = BANCO.filter(enTema).length;
 
-// Sesión de hoy: sale del plan de artículos del núcleo (src/lib/nucleo.js). Primero, los que se fallaron la
-// última vez; después, mezclados, los de repaso y los nuevos. Lo que falte se completa con preguntas de
-// fuera del núcleo: antes los fallos pendientes del bloque del día y luego las demás del bloque.
-const vistasDe = (x) => Number(state.preguntas?.[x.id]?.vistas) || 0;
-// Entre la original y sus variantes, la que menos veces ha salido (a igualdad, una variante).
-const elegirVersion = (q) => {
-  const vs = VARIANTES.get(q.id);
-  return vs && vs.length ? [...vs, q].reduce((m, x) => (vistasDe(x) < vistasDe(m) ? x : m)) : q;
-};
-const seleccionHoy = () => {
-  const usadas = new Set();
-  const deUnidades = (unidades) => unidades.map((u) => {
-    const q = preguntaDeUnidad(u, { porId: ACTIVA_POR_ID, falladas: state.falladas, historial: state.preguntas, usadas });
-    if (q) usadas.add(q.id);
-    return q && elegirVersion(q);
-  }).filter(Boolean);
-  const fallos = deUnidades(planHoy.fallos), resto = deUnidades([...planHoy.repaso, ...planHoy.nuevos]);
-  const faltan = numHoy - fallos.length - resto.length;
-  if (faltan > 0) {
-    const delBloque = FUERA_NUCLEO.filter((q) => bloque.temas.includes(q.tema));
-    const vencidas = preguntasVencidas(delBloque, state.preguntas, state.falladas, Date.now(), (t) => REPARTO_PAMPLONA[t]).slice(0, faltan);
-    const ya = new Set(vencidas.map((q) => q.id));
-    resto.push(...vencidas.map(elegirVersion), ...seleccionarAdaptativas(delBloque.filter((q) => !ya.has(q.id)), state.preguntas, state.falladas, faltan - vencidas.length, (t) => REPARTO_PAMPLONA[t]));
-  }
-  return [...shuffle(fallos), ...intercalar(resto)];
-};
-
-// Refuerzo: 15 preguntas de los temas que más puntos quitan (temasRefuerzo). Cada tema tiene un cupo
-// proporcional a lo que quita (mínimo 2); hasta la mitad del cupo son fallos pendientes de ese tema y el
-// resto se elige como en las demás tandas (lo no visto y lo fallado antes). De cada fallo sale la versión
-// que menos has visto (la original o una variante).
 const refuerzo = useMemo(() => temasRefuerzo(state), [state.temas, state.sesiones]);
-const seleccionRefuerzo = () => {
-  const total = refuerzo.reduce((sum, r) => sum + r.pierdes, 0) || 1;
-  const base = refuerzo.map((r) => ({ tema: r.tema, x: (NUM_REFUERZO * r.pierdes) / total }));
-  const cupos = Object.fromEntries(base.map((b) => [b.tema, Math.max(2, Math.floor(b.x))]));
-  let resto = NUM_REFUERZO - Object.values(cupos).reduce((sum, n) => sum + n, 0);
-  for (const b of [...base].sort((u, v) => (v.x % 1) - (u.x % 1))) { if (resto <= 0) break; cupos[b.tema] += 1; resto -= 1; }
-  while (resto < 0) { const t = Object.keys(cupos).sort((u, v) => cupos[v] - cupos[u])[0]; cupos[t] -= 1; resto += 1; }
-  const fallados = new Set(state.falladas || []);
-  const elegidas = [];
-  for (const { tema } of base) {
-    const candidatas = TODAS_ACTIVAS.filter((q) => q.tema === tema && !q.variante_de);
-    const deFallos = shuffle(candidatas.filter((q) => fallados.has(q.id))).slice(0, Math.ceil(cupos[tema] / 2));
-    const usados = new Set(deFallos.map((q) => q.id));
-    const otras = seleccionarAdaptativas(candidatas.filter((q) => !usados.has(q.id)), state.preguntas, state.falladas, cupos[tema] - deFallos.length);
-    elegidas.push(...deFallos, ...otras);
-  }
-  return intercalar(elegidas.map((q) => (fallados.has(q.id) ? elegirVersion(q) : q)));
-};
-
-// Simulacro Pamplona: 100 preguntas con el reparto estimado por tema. Para medir el nivel
-// sin inflarlo, se eligen primero las que no has visto y después las que hace más que no salen; van mezcladas.
-const seleccionPamplona = () => {
-  const historial = state.preguntas || {};
-  const elegir = (lista, n) => shuffle(lista)
-    .map((q) => ({ q, vista: (historial[q.id]?.vistas || 0) > 0 ? historial[q.id].ultima || 1 : 0 }))
-    .sort((x, y) => x.vista - y.vista)
-    .slice(0, n)
-    .map((x) => x.q);
-  const elegidas = [];
-  for (const [t, n] of Object.entries(REPARTO_PAMPLONA)) {
-    if (!n) continue;
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => q.tema === t && !q.variante_de), n));
-  }
-  if (elegidas.length < 100) {
-    const usados = new Set(elegidas.map((q) => q.id));
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => !usados.has(q.id) && !q.variante_de && (REPARTO_PAMPLONA[q.tema] || 0) > 0), 100 - elegidas.length));
-  }
-  return intercalar(elegidas);
-};
 
 const iniciar = () => {
   let base = BANCO;
-  const especial = modo === "hoy" ? seleccionHoy() : modo === "pamplona" ? seleccionPamplona() : modo === "refuerzo" ? seleccionRefuerzo() : null;
+  const especial = modo === "hoy" ? seleccionHoy(state, planHoy, bloque, numHoy) : modo === "pamplona" ? seleccionPamplona(state) : modo === "refuerzo" ? seleccionRefuerzo(state, refuerzo) : null;
 
   if (modo === "falladas") {
     const ids = alcanceFallos === "recientes"
@@ -436,7 +368,7 @@ next.sesiones = [
   (modo === "examenreal" && !realesDeExamen(examenReal).length);
     return (
       <Ficha codigo="1ª PRUEBA · TEST" titulo="Configura la tanda">
-        <p style={p}>Cuatro opciones, una válida. Corrección como el examen real: cada fallo resta 1/3; en blanco, ni suma ni resta.</p>
+        <p style={p}>Cuatro opciones, una válida. Corrección como el examen real: cada fallo resta 1/3; en blanco, ni suma ni resta. Contéstalas todas y marca «a ciegas» en las que no sepas: así vuelven igual que un fallo.</p>
         {pendiente && (
           <div style={{ border: `1.5px solid ${C.red}`, borderRadius: 6, padding: 14, marginBottom: 16, background: C.paper }}>
             <Label>Tanda sin terminar</Label>
@@ -500,7 +432,7 @@ next.sesiones = [
               return (
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 10px", padding: "8px 0", borderTop: `1px solid ${C.hair}`, borderBottom: `1px solid ${C.hair}` }}>
                   <span style={{ fontFamily: SANS, fontSize: 13, color: leido ? C.ok : C.ink, flex: "1 1 180px" }}>{leido ? "✓ " : ""}Paso 1 · {REPASOS[temaPaso1] ? "Repaso de 15 minutos" : "Resumen"} de {temaPaso1}{planFecha !== hoyIso ? ` (${nombrePlan(planFecha)})` : ""}</span>
-                  <button className="cta" style={{ ...(leido ? ctaGhost : ctaPrimary), padding: "7px 12px", fontSize: 12 }} onClick={() => leerRepasoDePlan(planFecha, temaPaso1, state, persist, abrirResumen)}>{leido ? "Volver al repaso" : "Leer el repaso →"}</button>
+                  <button className="cta" style={{ ...(leido ? ctaGhost : ctaPrimary), padding: "7px 12px", fontSize: 12 }} onClick={() => leerRepasoDePlan(planFecha, temaPaso1, state, persist, abrirResumen)}>{leido ? "Volver al repaso" : "Hacer el repaso →"}</button>
                 </div>
               );
             })()}
@@ -833,6 +765,16 @@ next.sesiones = [
     const a = rs.filter((r) => r.ok).length, f = rs.filter((r) => !r.ok && !r.blank).length, b = rs.filter((r) => r.blank).length;
     const neto = a - f / 3, sobre30 = pool.length ? Math.max(0, (neto / pool.length) * 30) : 0;
     const aprobado = sobre30 >= 15;
+    // La tanda ya está guardada: de ella salen las tarjetas de lo fallado o dudado.
+    const ultimaSesion = (state.sesiones || [])[(state.sesiones || []).length - 1] || {};
+    const flojos = flojosDe(ultimaSesion);
+    // Lo que habrían dado de media los blancos contestados a ciegas, con tu propio acierto a ciegas.
+    const ciegas = (state.confianza || {}).ciegas || { aciertos: 0, fallos: 0 };
+    const nCiegas = ciegas.aciertos + ciegas.fallos, pCiegas = nCiegas ? ciegas.aciertos / nCiegas : 0;
+    const ganancia = b * (pCiegas - (1 - pCiegas) / 3);
+    const consejoBlancos = !b ? "" : nCiegas >= 30 && ganancia > 0
+      ? `A ciegas aciertas el ${Math.round(pCiegas * 100)} %: contestar ${b === 1 ? "la que has dejado" : `las ${b} que has dejado`} en blanco habría dado de media ${ganancia.toFixed(1).replace(".", ",")} netas más.`
+      : "Contesta también las que no sepas: con cuatro opciones, a ciegas no se pierde de media.";
     const visibles = pool
       .map((q, i) => ({ q, i, r: rs[i] }))
       .filter(({ r, i }) => (filtroRev === "fallos" ? !r.ok && !r.blank : filtroRev === "blancos" ? r.blank : filtroRev === "seguroMal" ? !r.ok && !r.blank && conf[i] === "seguro" : true));
@@ -847,7 +789,7 @@ next.sesiones = [
           <Stat n={b} label="en blanco" /><Stat n={neto.toFixed(2)} label="nota neta" />
         </div>
         <div style={{ borderLeft: `3px solid ${aprobado ? C.ok : C.red}`, padding: "10px 14px", background: C.card, marginBottom: examen ? 14 : 18 }}>
-          <p style={{ ...pSmall, margin: 0 }}>Equivalente sobre 30: <b style={{ fontFamily: MONO, color: aprobado ? C.ok : C.red }}>{sobre30.toFixed(2)}</b> pts. Corte de la 1ª prueba: 15/30. En duda razonable, contesta; en duda total, blanco.</p>
+          <p style={{ ...pSmall, margin: 0 }}>Equivalente sobre 30: <b style={{ fontFamily: MONO, color: aprobado ? C.ok : C.red }}>{sobre30.toFixed(2)}</b> pts. Corte de la 1ª prueba: 15/30.{consejoBlancos ? ` ${consejoBlancos}` : ""}</p>
         </div>
         {examen && (
           <div style={{ marginBottom: 18 }}>
@@ -903,12 +845,13 @@ next.sesiones = [
                 {g.masTarde ? <><b>{g.masTarde}</b> {g.masTarde === 1 ? "vuelve" : "vuelven"} más adelante, con otra pregunta. </> : null}
                 {g.superados.length ? <><b>{g.superados.length}</b> {g.superados.length === 1 ? "superado" : "superados"}: {g.superados.map((u) => u.titulo).slice(0, 6).join("; ")}{g.superados.length > 6 ? "…" : "."}</> : null}
               </p>
-              {f + b > 0 && <p style={{ ...pSmall, margin: "6px 0 0" }}>No hace falta repetir los fallos ahora: lee su explicación abajo. Lo que los fija es recordarlos otro día.</p>}
+              {f + b > 0 && <p style={{ ...pSmall, margin: "6px 0 0" }}>Lee abajo la explicación de cada fallo y después di el dato con su tarjeta, sin opciones delante. Lo que lo fija es recordarlo otra vez al día siguiente.</p>}
             </div>
           );
         })()}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <button className="cta" style={ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>
+          {flojos.length > 0 && <button className="cta" style={ctaPrimary} onClick={() => abrirTarjetas({ claves: flojos, planFecha: ultimaSesion.plan || null })}>Tarjetas de lo flojo ({flojos.length}) →</button>}
+          <button className="cta" style={flojos.length ? ctaGhost : ctaPrimary} onClick={() => setFase("config")}>Otra tanda</button>
           {f + b > 0 && <button className="cta" style={ctaGhost} onClick={() => {
             const falladas = pool.filter((q, i) => !rs[i].ok).map((q) => ({ ...q, _order: ordenOpciones(q) }));
             setCola(shuffle(falladas)); setSelRep(null); setShownRep(false); setRondaRep({ total: falladas.length, intentos: 0 }); setFase("repite");
