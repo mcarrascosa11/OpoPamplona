@@ -170,7 +170,7 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen, abrirTarjetas }) {
       )}
       {simulacros.length > 0 && !yaEsta && (
         <p style={{ ...pSmall, fontFamily: MONO }}>
-          Simulacros Pamplona (netas): {simulacros.map((s) => fmtNum(netasDe(s))).join(" · ")} · corte 50 · con 65, entre los primeros
+          Simulacros Pamplona (netas): {simulacros.map((s) => fmtNum(netasDe(s))).join(" · ")} · corte 50
         </p>
       )}
       {nSeguro >= 10 && !yaEsta && (
