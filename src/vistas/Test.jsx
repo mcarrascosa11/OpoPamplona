@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { NOTAS_NAVARRA, puestoNavarra } from "../data/notasNavarra.js";
 import { TEMAS_GENERAL, TEMAS_ESP, temaTitulo, temaNum, totalGeneral, totalEsp } from "../data/temas.js";
 import { EXAMENES_REALES } from "../data/reales.js";
 import { REPASOS } from "../data/repasos.js";
@@ -789,7 +790,7 @@ next.sesiones = [
           <Stat n={b} label="en blanco" /><Stat n={neto.toFixed(2)} label="nota neta" />
         </div>
         <div style={{ borderLeft: `3px solid ${aprobado ? C.ok : C.red}`, padding: "10px 14px", background: C.card, marginBottom: examen ? 14 : 18 }}>
-          <p style={{ ...pSmall, margin: 0 }}>Equivalente sobre 30: <b style={{ fontFamily: MONO, color: aprobado ? C.ok : C.red }}>{sobre30.toFixed(2)}</b> pts. Corte de la 1ª prueba: 15/30.{consejoBlancos ? ` ${consejoBlancos}` : ""}</p>
+          <p style={{ ...pSmall, margin: 0 }}>Equivalente sobre 30: <b style={{ fontFamily: MONO, color: aprobado ? C.ok : C.red }}>{sobre30.toFixed(2)}</b> pts. Corte de la 1ª prueba: 15/30.{modo === "pamplona" ? ` En el test del Gobierno de Navarra de marzo de 2026 habría sido el puesto ${puestoNavarra(sobre30)} de ${NOTAS_NAVARRA.length}.` : ""}{consejoBlancos ? ` ${consejoBlancos}` : ""}</p>
         </div>
         {examen && (
           <div style={{ marginBottom: 18 }}>
