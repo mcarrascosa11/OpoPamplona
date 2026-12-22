@@ -6,8 +6,8 @@
    guardado algo desde otro dispositivo: así no se pierde nada.
      · contadores (vistas, aciertos, fallos): se suman los dos avances;
      · caja, próxima y última de una pregunta: las del intento más reciente;
-     · artículos del núcleo: el registro del intento más reciente, con las
-       veces que ha salido y los fallos sumados;
+     · artículos del núcleo y tarjetas: el registro del intento más reciente,
+       con las veces que ha salido y los fallos sumados;
      · sesiones: todas, por fecha;
      · listas de ids o fechas: altas y bajas de ambos lados;
      · anotaciones: se conservan las líneas de los dos;
@@ -55,7 +55,7 @@ export function fusionar(base, local, remoto) {
       if (clave === "sesiones") return unirSesiones(b, l, r);
       return [...l, ...r].every((x) => typeof x !== "object") ? unirListas(b, l, r) : l;
     }
-    if (padre === "nucleo" && esObjeto(l) && esObjeto(r)) {
+    if ((padre === "nucleo" || padre === "tarjetas") && esObjeto(l) && esObjeto(r)) {
       const suma = (k) => (sinBase ? Math.max(l[k] || 0, r[k] || 0) : Math.max(0, (r[k] || 0) + (l[k] || 0) - (b?.[k] || 0)));
       return { ...((l.ultima || 0) >= (r.ultima || 0) ? l : r), v: suma("v"), f: suma("f") };
     }

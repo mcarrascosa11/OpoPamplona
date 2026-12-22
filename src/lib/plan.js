@@ -13,6 +13,7 @@
    «hecha».
    ------------------------------------------------------------------ */
 import { BLOQUES_SEMANA } from "../data/reparto.js";
+import { EXAMEN, VISPERA } from "./fases.js";
 
 export const PLAN_INICIO = "2026-11-05";
 export const TITULO_SIMULACRO = "Simulacro Pamplona";
@@ -23,8 +24,10 @@ export const isoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).pa
 const desdeIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
 const sumarDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
-// Qué toca un día: { tipo: "bloque" | "simulacro" | "libre", bloque? }
+// Qué toca un día: { tipo: "bloque" | "simulacro" | "libre" | "vispera" | "examen", bloque? }
 export function planDelDia(fecha) {
+  const iso = isoLocal(fecha);
+  if (iso >= VISPERA) return { tipo: iso === VISPERA ? "vispera" : iso === EXAMEN ? "examen" : "libre" };
   const dia = fecha.getDay();
   if (dia === 0) return { tipo: "libre" };
   if (dia === 6) return { tipo: "simulacro" };
@@ -45,13 +48,14 @@ function describir(fecha, hoyIso, sesiones, saltados = []) {
   const item = planDelDia(fecha);
   let estado;
   if (item.tipo === "libre") estado = "libre";
+  else if (item.tipo === "vispera" || item.tipo === "examen") estado = iso === hoyIso ? "hoy" : iso < hoyIso ? "hecha" : "futura";
   else if (iso < PLAN_INICIO) estado = "antes";
   else if (hecha(sesiones, fecha, item)) estado = "hecha";
   else if (saltados.includes(iso)) estado = "saltada";
   else if (iso === hoyIso) estado = "hoy";
   else if (iso < hoyIso) estado = "pendiente";
   else estado = "futura";
-  const nombre = item.tipo === "simulacro" ? "Simulacro" : item.tipo === "libre" ? "Libre" : item.bloque.titulo;
+  const nombre = { simulacro: "Simulacro", libre: "Libre", vispera: "Víspera", examen: "Examen" }[item.tipo] || item.bloque.titulo;
   return {
     iso, item, estado, nombre,
     corto: `${DIAS_CORTOS[fecha.getDay()]} ${fecha.getDate()}`,

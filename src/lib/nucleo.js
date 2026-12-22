@@ -70,16 +70,20 @@ export const sabidoAntes = (u, historial = {}) => {
      3. artículos nuevos: unos 7 de cada 30 (20 mientras haya poco repaso),
         primero los del bloque del día y los que más puntos quitan. Si se
         acumula repaso entran menos, pero siempre alguno.
+   En la fase final (finalDesde: cuándo empezó) toca todo lo que no ha
+   salido desde entonces, primero lo que más cae, y no entra nada nuevo
+   mientras quede repaso.
    Lo que falte para llegar a n lo completa la app con el resto del banco. */
-export function planNucleo({ nucleo = {}, historial = {}, temas = [], n = 30, ahora = Date.now() }) {
+export function planNucleo({ nucleo = {}, historial = {}, temas = [], n = 30, ahora = Date.now(), finalDesde = null }) {
   const limite = finDelDia(ahora);
+  const toca = (r) => empezada(r) && (r.proxima <= limite || (finalDesde && r.ultima < finalDesde));
   const urgencia = (u) => (u.valor + 0.15) * (1 + Math.max(0, (ahora - nucleo[u.clave].proxima) / DIA) / 3);
-  const tocan = NUCLEO.filter((u) => empezada(nucleo[u.clave]) && nucleo[u.clave].proxima <= limite).sort((x, y) => urgencia(y) - urgencia(x));
+  const tocan = NUCLEO.filter((u) => toca(nucleo[u.clave])).sort((x, y) => urgencia(y) - urgencia(x));
   const esFallo = (u) => nucleo[u.clave].a === 0 && !nucleo[u.clave].media;
   const fallos = tocan.filter(esFallo), resto = tocan.filter((u) => !esFallo(u));
   const interes = (u) => u.valor * (1.1 - sabidoAntes(u, historial));
   const sinEmpezar = NUCLEO.filter((u) => !empezada(nucleo[u.clave])).sort((x, y) => (temas.includes(y.tema) - temas.includes(x.tema)) || interes(y) - interes(x));
-  const cupo = Math.round((n * (tocan.length < n / 3 ? 20 : 7)) / 30), minimo = Math.round(n / 10);
+  const cupo = Math.round((n * (tocan.length < n / 3 ? 20 : 7)) / 30), minimo = finalDesde ? 0 : Math.round(n / 10);
   const nNuevos = Math.min(sinEmpezar.length, Math.max(minimo, Math.min(cupo, n - tocan.length)));
   const hueco = n - nNuevos;
   // Como mucho dos tercios del hueco para los fallos, para que también avance lo que va bien.

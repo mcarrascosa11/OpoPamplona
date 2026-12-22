@@ -71,8 +71,8 @@ export const INK_FIJA = "#1C1B19"; // texto sobre subrayados: siempre oscuro, el
 export const MONO = "ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace";
 export const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
-export const defaultState = () => ({ temas: {}, falladas: [], supuestos: {}, sesiones: [], leidos: {}, preguntas: {}, notasResumen: {}, confianza: {}, nucleo: {} });
-// Compatibilidad con estados guardados antes de introducir preguntas, notasResumen, confianza o nucleo.
+export const defaultState = () => ({ temas: {}, falladas: [], supuestos: {}, sesiones: [], leidos: {}, preguntas: {}, notasResumen: {}, confianza: {}, nucleo: {}, tarjetas: {} });
+// Compatibilidad con estados guardados antes de introducir preguntas, notasResumen, confianza, nucleo o tarjetas.
 export const normalizarEstado = (s) => {
   const base = s || defaultState();
   return migrarDuplicadas({
@@ -84,6 +84,7 @@ export const normalizarEstado = (s) => {
     notasResumen: base.notasResumen || {},
     confianza: base.confianza || {},
     nucleo: base.nucleo || {},
+    tarjetas: base.tarjetas || {},
   });
 };
 // El repaso de una pregunta repetida que se ha quitado pasa a su gemela, si esta aún no tiene historial.
@@ -127,8 +128,9 @@ export const ordenOpciones = (q) => (q && Array.isArray(q.o) ? q.o.map((_, i) =>
 // No modifica el historial: solamente decide qué preguntas merecen volver a
 // aparecer hoy. La prioridad combina el fallo aún pendiente, el rendimiento
 // histórico y el tiempo transcurrido desde la última vez que se vio.
-// Plan de cada día de lunes a viernes: 1) repaso de 15 minutos de un tema y 2) test (sesión de hoy), que
-// empieza por lo que se falló los días anteriores. El tema leído se guarda en state.diario[fecha] = { resumen }.
+// Plan de cada día de lunes a viernes: 1) repaso de 15 minutos de un tema, 2) test (sesión de hoy), que
+// empieza por lo que se falló los días anteriores, y 3) tarjetas de lo que ha quedado flojo en el test.
+// Lo hecho se guarda en state.diario[fecha] = { resumen: tema leído, tarjetas: true }.
 // El tema del repaso sale de los temas del bloque con «Repaso de 15 minutos» (src/data/repasos.js) o, si no
 // hay ninguno, de los dos que más puntos quitan entre los que tienen resumen. Se elige el de mayor
 // puntos que quita (peso × % de fallo) × días desde que se leyó por última vez (sin leer nunca, primero):
