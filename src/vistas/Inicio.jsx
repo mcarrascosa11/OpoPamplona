@@ -131,7 +131,7 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen, abrirTarjetas }) {
             ))}
             {paso(3, hecho3, "Tarjetas de lo flojo", (
               <>
-                <p style={{ ...pSmall, margin: hecho2 && !hecho3 ? "0 0 8px" : 0 }}>{hecho3 ? "Hecho." : hecho2 ? `${flojosHoy.length === 1 ? "Un artículo que has" : `${flojosHoy.length} artículos que has`} fallado o dudado hoy. Di el dato sin opciones delante; mañana te lo pregunta el test.` : "Al acabar el test, los datos de lo que hayas fallado o dudado, sin opciones delante."}</p>
+                <p style={{ ...pSmall, margin: hecho2 && !hecho3 ? "0 0 8px" : 0 }}>{hecho3 ? "Hecho." : hecho2 ? `${flojosHoy.length === 1 ? "Un artículo que has" : `${flojosHoy.length} artículos que has`} fallado o dudado hoy. Rellena los datos que faltan; mañana te lo pregunta el test.` : "Al acabar el test, a rellenar los datos de lo que hayas fallado o dudado."}</p>
                 {hecho2 && !hecho3 && <button className="cta" style={ctaPrimary} onClick={() => abrirTarjetas({ claves: flojosHoy, planFecha: hoyIso })}>Hacer las tarjetas →</button>}
               </>
             ))}
@@ -278,7 +278,7 @@ export function Inicio({ state, persist, abrirSesion, abrirResumen, abrirTarjeta
       {masInicio && <>
       <Ficha codigo="PLAN DE ATAQUE" titulo="Cómo se gana esta plaza">
         <p style={p}>La 1ª prueba (test) es el <b>sábado 6 de marzo de 2027 a las 9:00, en el aulario de la UPNA</b>: 100 preguntas, 30 puntos, cada fallo resta 1/3 y hacen falta 15 puntos. La 2ª (supuestos) vale 70 y pide 35. Sin textos en ninguna de las dos.</p>
-        <p style={p}><b>Cómo se estudia cada artículo.</b> Lo fallas en el test, lees la regla, dices el dato con la tarjeta ese mismo día y el test te lo vuelve a preguntar al siguiente. Después vuelve a los 3, 7 y 14 días. No hace falta releer temas enteros.</p>
+        <p style={p}><b>Cómo se estudia cada artículo.</b> Lo fallas en el test, lees la regla, rellenas su tarjeta ese mismo día y el test te lo vuelve a preguntar al siguiente. Después vuelve a los 3, 7 y 14 días. No hace falta releer temas enteros.</p>
         {FASES.map((f) => <p key={f.id} style={p}><b>Fase {f.n}, {f.cuando}: {f.nombre.toLowerCase()}.</b> {f.texto}</p>)}
         <p style={p}><b>En el examen, contéstalas todas.</b> Con cuatro opciones y −1/3, contestar a ciegas ni suma ni resta de media, y en cuanto descartas una opción ya suma.</p>
       </Ficha>
