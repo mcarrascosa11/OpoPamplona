@@ -90,6 +90,19 @@ variables de servidor:
 Las peticiones deben usar `Authorization: Bearer <GENERAR_PREGUNTAS_TOKEN>`.
 No pongas ninguna de esas variables con prefijo `VITE_`.
 
+## Cómo elige las preguntas la sesión de hoy
+
+El repaso va por artículos del núcleo, no por preguntas (`src/lib/nucleo.js`). El avance de cada
+artículo se guarda en `state.nucleo[clave]`. Cada sesión sale así:
+
+1. los artículos fallados la última vez, al principio;
+2. los que toca repasar, cada uno con otra de sus preguntas;
+3. algunos artículos nuevos, antes los del bloque del día y los que más caen;
+4. si sobra sitio, preguntas de fuera del núcleo de los temas del bloque.
+
+Un acierto seguro vuelve a los 3 y 7 días y con el tercero queda superado; con duda no sube de paso
+a la primera; un fallo, un blanco o un acierto a ciegas vuelve al día siguiente.
+
 ## Cómo crece el contenido
 
 Todo el contenido vive en `src/data/`, separado de la lógica, con un archivo por tema:
@@ -102,6 +115,10 @@ Todo el contenido vive en `src/data/`, separado de la lógica, con un archivo po
 - `resumenes/<TEMA>.js` — resumen de cada tema. `resumenes.js` explica el formato y une los temas.
 - `supuestos.js` — supuestos prácticos de la 2ª prueba.
 - `temas.js` — índice oficial (no tocar salvo erratas).
+
+- `nucleo.js` — los artículos que más caen (los que se repiten en los exámenes de Navarra y las
+  reglas propias de Pamplona), con sus preguntas. Lo genera `node scripts/generar_nucleo.mjs` a
+  partir de las referencias de las preguntas y de `scripts/nucleo_ajustes.json`; no se edita a mano.
 
 Para un tema nuevo se crean sus dos archivos y se añaden el `import` y la entrada en
 `preguntas.js` y `resumenes.js`, en el orden G1–G13, E1–E59.

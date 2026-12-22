@@ -27,6 +27,10 @@ pushes en un solo día).
   `src/data/resumenes.js` conserva la cabecera con el formato y solo importa y une los temas.
 - Tema nuevo: crea sus dos archivos y añade el `import` y la entrada en ambos índices, en el orden
   G1–G13, E1–E59. Comprueba con `npm run check` antes de publicar.
+- Núcleo: `src/data/nucleo.js` agrupa las preguntas por artículo y decide el repaso diario. Se genera con
+  `node scripts/generar_nucleo.mjs` (correcciones a mano en `scripts/nucleo_ajustes.json`). Vuelve a generarlo
+  al añadir, retirar o cambiar de referencia preguntas que no sean variantes, y no cambies las claves de los
+  artículos: el progreso de Marcos se guarda con ellas en `state.nucleo`.
 
 ## Publicar desde una conversación normal
 
@@ -34,8 +38,9 @@ Marcos no trabaja desde Claude Code: pide los cambios en conversaciones normales
 código. Los cambios se suben con el conector de GitHub (`push_files`), en un solo commit por tarea y
 solo con los archivos del tema tocado más los índices si cambian. Por eso los datos están divididos por
 tema: no vuelvas a juntarlos en un único archivo grande, porque el conector no puede subirlo.
-Los archivos grandes que no se pueden dividir (como `src/App.jsx`) se cambian desde el editor web de
-GitHub en el navegador, con el permiso de Marcos, comprobando el diff antes de confirmar.
+La interfaz también va dividida: `src/App.jsx` (cabecera y pestañas), `src/vistas/` (una pantalla por archivo)
+y `src/base.jsx` (lo que comparten). Mantén cada archivo por debajo de 60 KB, para poder subirlo entero.
+Después de subir, compara lo publicado con lo local (`git fetch` y `git show origin/main:<archivo>`).
 
 ## Vigencia de las normas
 
