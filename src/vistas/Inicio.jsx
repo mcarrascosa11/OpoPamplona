@@ -8,7 +8,7 @@ import { FASES, faseDe, inicioFinal } from "../lib/fases.js";
 import { NUCLEO, PARA_SUPERAR, planNucleo, resumenNucleo } from "../lib/nucleo.js";
 import { semanaPlan, sesionesPendientes, isoLocal, planDelDia } from "../lib/plan.js";
 import { REALES_ACTIVAS, PREGUNTAS_ACTIVAS, rendimiento, pctTema, C, MONO, SANS, netasDe, fmtNum, TITULO_SIMULACRO_PAMPLONA, recortarDiario, temaResumenDelDia, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
-import { flojosDelDia } from "./Tarjetas.jsx";
+import { flojosDelDia, leerRonda } from "./Tarjetas.jsx";
 
 /* ---------- INICIO + sincronización ---------- */
 // Artículos del núcleo que tocan en la sesión de un bloque: { fallos, repaso, nuevos }.
@@ -132,7 +132,7 @@ function HoyToca({ state, persist, abrirSesion, abrirResumen, abrirTarjetas }) {
             {paso(3, hecho3, "Tarjetas de lo flojo", (
               <>
                 <p style={{ ...pSmall, margin: hecho2 && !hecho3 ? "0 0 8px" : 0 }}>{hecho3 ? "Hecho." : hecho2 ? `${flojosHoy.length === 1 ? "Un artículo que has" : `${flojosHoy.length} artículos que has`} fallado o dudado hoy. Rellena los datos que faltan; mañana te lo pregunta el test.` : "Al acabar el test, a rellenar los datos de lo que hayas fallado o dudado."}</p>
-                {hecho2 && !hecho3 && <button className="cta" style={ctaPrimary} onClick={() => abrirTarjetas({ claves: flojosHoy, planFecha: hoyIso })}>Hacer las tarjetas →</button>}
+                {hecho2 && !hecho3 && <button className="cta" style={ctaPrimary} onClick={() => abrirTarjetas({ claves: flojosHoy, planFecha: hoyIso })}>{leerRonda()?.planFecha === hoyIso ? "Seguir con las tarjetas →" : "Hacer las tarjetas →"}</button>}
               </>
             ))}
           </div>
