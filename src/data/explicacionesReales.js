@@ -46,6 +46,7 @@ import ATNAV20 from "./explicacionesReales/ATNAV20.js";
 export const EXPLICACIONES_REALES = { ...NAV26, ...ZIZ26, ...NAV26L, ...NAV23, ...NAV22, ...NOA22B, ...NOA22A, ...NAV20, ...MEL26, ...CAS26, ...CYL26, ...GRA26, ...VAL26, ...UA25, ...GC25, ...EXT24E, ...VAL24E, ...CAM19, ...CLM25, ...AND24, ...AVI24, ...EXT22, ...MAD18, ...EST22, ...ZAR25, ...ATNAV25, ...ATUPNA25, ...ATNAV23, ...ATNAV20 };
 
 export const RETIRADAS_REALES = {
+  "R-CAS26-039": "examen de Aragón; la clave se apoya en el inciso del art. 11.4.a del RDL 7/2015 que anuló la STC 143/2017",
   "R-ZIZ26-064": "respuesta oficial discutible: la a) de la plantilla trae una errata («VRN = VRN – depreciaciones»; la fórmula del art. 19.1 de la Orden ECO/805/2003 es VRN = VRB – depreciación física y funcional) y la d) (VRB = S + G + CC) coincide con la suma del art. 18.1 (valor del terreno + coste de la edificación + gastos necesarios)",
   "R-NAV20-075": "fuera del alcance del tema E1: la obligatoriedad del seguro decenal y la excepción del autopromotor de una única vivienda están en la disposición adicional segunda de la LOE, y el tema solo incluye los capítulos I a IV",
   "R-NAV26-062": "fuera del alcance del tema E25: la relación de trabajos con riesgos especiales está en el anexo II del RD 1627/1997, y el tema solo incluye los capítulos I a IV",
@@ -53,4 +54,10 @@ export const RETIRADAS_REALES = {
   "R-UA25-046": "fuera del alcance del tema G5: la delegación de competencias (Ley 40/2015, art. 9.2) es de la sección 2.ª del capítulo II del Título Preliminar, y el tema solo incluye la sección 1.ª",
   "R-MEL26-045": "fuera del alcance del tema E28: pregunta por el número de artículo de la acción pública, y el art. 62 del TRLSRU es del Título VIII, del que el tema solo incluye el capítulo IV (Registro de la Propiedad)",
   "R-NOA22B-001": "pregunta defectuosa: en el cuestionario oficial dos opciones tienen exactamente el mismo texto y la plantilla da por buena solo una, así que acertarla sabiendo la respuesta depende del azar",
+};
+
+// Opciones puestas al día porque la ley cambió después del examen y habría dos correctas (id → las cuatro opciones,
+// en su orden). El archivo del examen conserva las originales y la explicación avisa del cambio.
+export const OPCIONES_REALES = {
+  "R-ATNAV23-044": ["Régimen de arrendamiento.", "Régimen de propiedad.", "Régimen de cesión de propiedad.", "Régimen de arrendamiento asequible."],
 };

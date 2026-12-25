@@ -2,7 +2,7 @@
 export default {
   "E6|DB-SUA|SUA 1.4": [
     "Uso restringido: anchura mínima {{0,80 m|0,90 m|0,60 m}}, contrahuella máxima {{20 cm|19 cm|18 cm}} y huella mínima {{22 cm|25 cm|18 cm}}.",
-    "Uso general: contrahuella entre {{13|16|15}} y {{18,5|16,5|17,5}} cm; en zonas de uso público sin ascensor alternativo, máximo {{17,5 cm|19,0 cm|18,0 cm}}.",
+    "Uso general: contrahuella entre {{13|16|15}} y {{18,5|16,5|17,5}} cm; máximo {{17,5 cm|19,0 cm|18,0 cm}} en zonas de uso público (aunque haya ascensor) y, en cualquier zona, si no hay ascensor alternativo.",
   ],
   "E13|10/2010|art. 7": [
     "Precio final por m² útil de vivienda y garaje anejo: VPO ≤ {{1,30|0,90|1,70}} veces el {{módulo ponderado|módulo sin ponderar|precio de tasación}}; precio tasado ≤ {{1,50|1,20|1,40}} veces. Otros anejos: ≤ {{40 %|30 %|50 %}} del precio máximo del m² útil de vivienda.",
@@ -51,7 +51,7 @@ export default {
     "Se presume no habitada la vivienda sin uso residencial efectivo durante más de {{seis meses consecutivos|tres meses consecutivos|doce meses consecutivos}} en el curso de {{un año|dos años|seis meses}} desde el último día de habitación.",
   ],
   "E18|142/2004|art. 2": [
-    "Antes de dar licencia para vivienda nueva, o reforma que afecte a la habitabilidad, la entidad local pide {{informe previo de habitabilidad|cédula de habitabilidad|informe de evaluación del edificio}} al Servicio de Vivienda.",
+    "Antes de dar licencia para vivienda nueva, o reforma que afecte a la habitabilidad, la entidad local pide {{informe previo de habitabilidad|cédula de habitabilidad|informe de evaluación del edificio}} al Departamento competente en vivienda.",
     "Notarios, registradores y {{agentes de la propiedad inmobiliaria|arquitectos|administradores de fincas}} exigen cédula {{en vigor|caducada|provisional}}.",
   ],
   "E18|142/2004|art. 7": [
@@ -64,20 +64,20 @@ export default {
   ],
   "E6|DB-SUA|anejo A": [
     "Aseos y vestuarios accesibles: no se admite iluminación con {{temporización|detectores|led}}.",
-    "Los usos definidos son general, privado, público y {{restringido|reservado|colectivo}} (máximo {{10|15|25}} personas usuarias habituales). El uso {{esporádico|general|privado}} no existe.",
+    "Según quién utiliza la zona, el uso es general, privado, público o {{restringido|reservado|colectivo}} (máximo {{10|15|25}} personas usuarias habituales). El uso {{esporádico|general|privado}} no existe.",
   ],
   "E3|DB-SI|SI 3.3": [
-    "{{Una|Dos|Ninguna}} salida de planta: ocupación ≤ {{100 personas|85 personas|90 personas}} y recorrido ≤ {{25 m|30 m|28 m}} ({{35 m|50 m|75 m}} en Aparcamiento). Con {{más de una|menos de una|una sola}} salida: recorrido ≤ {{50 m|65 m|60 m}}. Con extinción automática, recorridos +{{25 %|28 %|30 %}}.",
+    "{{Una|Dos|Ninguna}} salida de planta, con carácter general: ocupación ≤ {{100 personas|85 personas|90 personas}} y recorrido ≤ {{25 m|30 m|28 m}} ({{35 m|50 m|75 m}} en Aparcamiento), con altura de evacuación descendente ≤ {{28 m|24 m|35 m}} (ascendente, ≤ {{10 m|6 m|4 m}}). Con {{más de una|menos de una|una sola}} salida: recorrido ≤ {{50 m|65 m|60 m}}. Con extinción automática, recorridos +{{25 %|28 %|30 %}}.",
   ],
   "E3|DB-SI|SI 3.4": [
-    "{{Puertas|Pasillos|Rampas}}: A ≥ P/200 ≥ {{0,80 m|2,46 m|0,70 m}}, con hojas de {{0,60|0,70|0,50}} a {{1,23 m|1,05 m|1,03 m}} (dos hojas: hasta {{2,46 m|2,20 m|1,96 m}}). {{Pasillos|Puertas|Escaleras}}: A ≥ P/200 ≥ {{1,00 m|2,20 m|1,20 m}}. Hospitalario: puertas ≥ {{1,05 m|1,20 m|2,20 m}} y pasillos ≥ {{2,20 m|1,70 m|2,70 m}}.",
+    "{{Puertas|Pasillos|Rampas}}: A ≥ P/200 ≥ {{0,80 m|2,46 m|0,70 m}}, con hojas de {{0,60|0,70|0,50}} a {{1,23 m|1,05 m|1,03 m}}. {{Pasillos|Puertas|Escaleras}}: A ≥ P/200 ≥ {{1,00 m|2,20 m|1,20 m}}. Hospitalario: puertas ≥ {{1,05 m|1,20 m|2,20 m}} y pasillos ≥ {{2,20 m|1,70 m|2,70 m}}.",
   ],
   "E12|DB-SE-C|apdo. 4": [
     "Cimientos directos: {{zapatas|pilotes|micropilotes}}, {{pozos|pantallas|encepados}}, {{emparrillados|muros pantalla|pilotes}} y {{losas|tirantes|encepados}}. Los pilotes y micropilotes son cimentación {{profunda|directa|superficial}}.",
     "Pozos: excavación {{manual|mecánica|con agotamiento}} solo si no se alcanza el nivel freático; {{mecánica|manual|por aire comprimido}}, en cualquier caso.",
   ],
   "G10|3/2018|art. 13": [
-    "Derechos (arts. 13 a 18): acceso, {{rectificación|anulación|consulta}}, {{supresión|olvido|cancelación}}, {{limitación|anonimización|bloqueo}} del tratamiento, {{portabilidad|copia|desconexión}} y {{oposición|reclamación|impugnación}}. En la ley orgánica no se llama «olvido» ni entra la desconexión digital.",
+    "Derechos (arts. 13 a 18): acceso, {{rectificación|anulación|consulta}}, {{supresión|olvido|cancelación}}, {{limitación|anonimización|bloqueo}} del tratamiento, {{portabilidad|copia|desconexión}} y {{oposición|reclamación|impugnación}}. En esos artículos no se llama «olvido» ni entra la desconexión digital: van aparte, en los arts. 93, 94 y 88.",
   ],
   "G10|3/2018|art. 5": [
     "Responsables, encargados y cualquiera que intervenga: deber de {{confidencialidad|secreto|sigilo}}, que sigue {{aunque acabe la relación|solo mientras dura la relación|durante cinco años}} y es {{complementario|sustitutivo|incompatible}} del secreto profesional.",
@@ -102,7 +102,7 @@ export default {
     "Interesados: quienes {{promueven|resuelven|informan}} el procedimiento; quienes tienen {{derechos|opiniones|vecinos}} que puedan resultar afectados, aunque no lo inicien; y quienes tienen {{intereses legítimos|intereses económicos|simples expectativas}} afectados y se {{personan|informan|registran}} antes de la resolución.",
   ],
   "G6|39/2015|art. 47": [
-    "Nulidad: solo las {{siete|cinco|diez}} causas del art. 47.1. Todo lo demás, incluida la {{desviación de poder|lesión de derechos fundamentales|incompetencia por la materia}}, es {{anulabilidad|nulidad|irregularidad sin efecto}}.",
+    "Los actos son nulos solo por las {{siete|cinco|diez}} causas del art. 47.1. Las demás infracciones, incluida la {{desviación de poder|lesión de derechos fundamentales|incompetencia manifiesta por la materia}}, dan lugar a {{anulabilidad|nulidad|irregularidad sin efecto}} (el defecto de forma, solo si impide el fin del acto o causa indefensión).",
   ],
   "E14|10/2010|art. 79": [
     "Registro General de Viviendas, público: dirección, superficie, antigüedad, {{ayudas públicas|deudas|obras}} obtenidas y si viene de un {{desahucio|alquiler|divorcio}}. No es público: {{el titular|el tamaño|el número}} del Registro de la Riqueza Territorial.",
@@ -125,7 +125,7 @@ export default {
   ],
   "E13|10/2010|art. 10": [
     "Módulos anuales, desde el {{1 de enero|1 de julio|1 de marzo}}. Sin ponderar = {{96 %|95 %|90 %}} del ponderado. Precio máximo del derecho de superficie: {{95 %|90 %|96 %}} del de plena propiedad.",
-    "Renta máxima: {{5,40 €|5,10 €|8,25 €}} por m² útil, actualizada con {{el IPC|el módulo ponderado|el euríbor}} ({{5,1 €|8,3 €|4,1 €}} en municipios de menos de {{10.000|7.500|8.000}} habitantes). Arrendamiento asequible: {{8,25 €|6,25 €|7,25 €}}, y sube un {{2 %|4 %|3 %}} al año.",
+    "Renta máxima: {{5,40 €|5,10 €|8,25 €}} por m² útil, actualizada con {{el IPC|el módulo ponderado|el euríbor}} ({{5,1 €|8,3 €|4,1 €}} en municipios de menos de {{10.000|7.500|8.000}} habitantes fuera del área metropolitana de Pamplona). Arrendamiento asequible: {{8,25 €|6,25 €|7,25 €}}, y sube un {{2 %|4 %|3 %}} al año.",
   ],
   "E13|10/2010|art. 3 bis": [
     "{{Derecho subjetivo|Preferencia|Prestación}} a la vivienda: en defecto de vivienda disponible, se garantiza con un sistema de {{deducciones fiscales|ayudas a la compra|avales}} por arrendamiento abonadas de forma {{anticipada|mensual y posterior|única}}. Es directamente exigible ante la Administración de la Comunidad Foral.",
@@ -142,7 +142,7 @@ export default {
   ],
   "E6|DB-SUA|SUA 1.3": [
     "Barrera obligatoria con desnivel mayor de {{55 cm|25 cm|40 cm}}. Altura: {{0,90 m|1,10 m|0,70 m}} hasta {{6 m|4 m|5 m}} de desnivel y {{1,10 m|1,00 m|0,95 m}} si es mayor.",
-    "Aberturas: no pasa una esfera de {{10 cm|15 cm|7 cm}} en vivienda, escuelas infantiles, comercial y pública concurrencia; de {{15 cm|9 cm|12 cm}} en el resto.",
+    "Aberturas: no pasa una esfera de {{10 cm|15 cm|7 cm}} en vivienda, escuelas infantiles y zonas de uso público de comercial y pública concurrencia; de {{15 cm|9 cm|12 cm}} en las zonas de uso público del resto.",
   ],
   "E6|DB-SUA|SUA 2.1": [
     "Altura libre: uso restringido {{2,10 m|2,00 m|1,90 m}}, resto {{2,20 m|2,50 m|2,00 m}}, umbral de puertas {{2 m|2,4 m|2,6 m}}. Salientes en fachada, a {{2,20 m|2,50 m|3,00 m}} como mínimo.",
@@ -191,8 +191,8 @@ export default {
     "{{Funcionalidad|Seguridad|Habitabilidad}}: utilización, accesibilidad, telecomunicaciones y servicios postales. {{Seguridad|Funcionalidad|Estabilidad}}: estructural, incendio y utilización. {{Habitabilidad|Funcionalidad|Seguridad}}: higiene, salud y medio ambiente; ruido; ahorro de energía y aislamiento térmico; otros aspectos funcionales.",
   ],
   "E18|142/2004|anexo II, art. 3": [
-    "Se exime por Resolución del {{Director General|Alcalde|Consejero}}, tanto del anexo {{I|III|IV}} como del {{II|III|IV}}: imposibilidad o {{desproporcionada dificultad|falta de presupuesto|decisión del promotor}}, centro histórico o diseño {{bioclimático|minimalista|de autor}}.",
-    "La incompatibilidad con el {{planeamiento|confort|bioclimatismo}} no es motivo de exención.",
+    "Exime una Resolución del {{Director General|Alcalde|Consejero}}. Del anexo II, si se da {{una|todas|dos}} de estas causas: imposibilidad o {{desproporcionada dificultad|falta de presupuesto|decisión del promotor}}, obra nueva en un centro histórico cuyas parcelas impiden cumplir, o diseño {{bioclimático|minimalista|de autor}} con prestaciones similares. La incompatibilidad con el {{planeamiento|confort|bioclimatismo}} no es motivo.",
+    "Del anexo I, solo si se dan {{las dos|una de las dos|ninguna}}: construcción anterior al 1-3-{{1944|1957|1964}} y residente propietario que la usa como alojamiento habitual desde antes del 1-7-{{1985|1978|1992}}."
   ],
   "E18|142/2004|art. 9": [
     "Cédula clase A: certificado de {{final de obra|calificación energética|solar}} visado y licencia de {{primera utilización|obras|actividad clasificada}}.",
@@ -226,7 +226,7 @@ export default {
     "Prohibidos los tubos de {{aluminio|cobre|polietileno}} y los que lleven {{plomo|zinc|carbono}}. Agua potable: tubería {{verde oscuro|rojo|negro}} o {{azul|gris|amarillo}}.",
   ],
   "G6|39/2015|art. 24": [
-    "A {{solicitud|denuncia|inspección}}, el silencio es {{estimatorio|desestimatorio|neutro}} salvo norma con rango de ley, de la UE o de Derecho internacional. Es {{desestimatorio|estimatorio|suspensivo}} en petición, dominio o servicio público, medio ambiente, responsabilidad patrimonial, impugnación y revisión de oficio.",
+    "A {{solicitud|denuncia|inspección}}, el silencio es {{estimatorio|desestimatorio|neutro}} salvo norma con rango de ley, de la UE o de Derecho internacional. Es {{desestimatorio|estimatorio|suspensivo}} en petición, dominio o servicio público, medio ambiente, responsabilidad patrimonial, impugnación y revisión de oficio. Doble silencio: la alzada contra un silencio desestimatorio, si tampoco se resuelve en plazo, se entiende {{estimada|desestimada|caducada}}, salvo en petición, dominio o servicio público, medio ambiente y responsabilidad patrimonial.",
   ],
   "G6|39/2015|art. 40": [
     "La notificación se {{cursa|recibe|publica}} en {{diez días|quince días|un mes}} desde que se dicta el acto. Para cumplir el plazo máximo de resolver basta el {{texto íntegro|resumen|número de expediente}} más el {{intento|éxito|segundo intento}} de notificación debidamente acreditado (40.4).",
@@ -259,8 +259,8 @@ export default {
   ],
   "E3|DB-SI|SI 4.1": [
     "{{Pública concurrencia|Comercial|Administrativo}}: {{detección|alarma|extinción automática}} si la superficie construida excede de {{1.000 m²|2.000 m²|500 m²}}; {{alarma|detección|columna seca}} si la {{ocupación|superficie|altura}} excede de {{500 personas|400 personas|350 personas}}, apta para megafonía; BIE si la superficie excede de {{500 m²|600 m²|750 m²}}.",
-    "La {{detección|alarma|columna seca}} con más de {{1.000 m²|500 m²|2.000 m²}} es exclusiva de Pública concurrencia. En Comercial, Administrativo y Docente, más de {{1.000 m²|2.000 m²|500 m²}} es la {{alarma|detección|extinción automática}} y la detección pide más de {{2.000 m²|1.500 m²|1.200 m²}}.",
-    "{{Columna seca|BIE|Ascensor de emergencia}} si h > {{24 m|80 m|30 m}}; {{ascensor de emergencia|columna seca|extinción automática}} si h > {{28 m|18 m|80 m}}; detección y alarma en Residencial Vivienda si h > {{50 m|80 m|65 m}}; extinción automática si h > {{80 m|75 m|90 m}}.",
+    "Pedir {{detección|alarma|columna seca}} con más de {{1.000 m²|1.500 m²|2.000 m²}} es propio de Pública concurrencia (Residencial Público y Aparcamiento, más de 500 m²; Hospitalario, siempre). En Comercial, Administrativo y Docente, más de {{1.000 m²|2.000 m²|500 m²}} es la {{alarma|detección|extinción automática}} y la detección pide más de {{2.000 m²|1.500 m²|1.200 m²}}.",
+    "Con carácter general: {{columna seca|BIE|ascensor de emergencia}} si h > {{24 m|80 m|30 m}}; {{ascensor de emergencia|columna seca|extinción automática}} si h > {{28 m|18 m|80 m}} (en Hospitalario, las dos con más de 15 m); detección y alarma en Residencial Vivienda si h > {{50 m|80 m|65 m}}; extinción automática si h > {{80 m|75 m|90 m}} (28 m en Residencial Público).",
   ],
   "E12|DB-SE-C|apdo. 5": [
     "Cimentación profunda: extremo inferior a más de {{8 veces|6 veces|10 veces}} su diámetro o ancho. Pilotes: {{prefabricados hincados|cortos|flexibles}} y {{hormigonados in situ|largos|rígidos}}.",
@@ -304,7 +304,7 @@ export default {
     "Pendiente mínima: colector colgado {{1 %|2 %|3 %}}, enterrado {{2 %|1,5 %|4 %}}.",
   ],
   "E8|DB-HE|HE 4": [
-    "Renovables para agua caliente: {{70 %|60 %|30 %}}, que baja al {{60 %|45 %|50 %}} si la demanda es menor de {{5.000 l/d|3.000 l/d|7.500 l/d}}. Edificio existente: a partir de {{100 l/d|50 l/d|85 l/d}} si se reforma.",
+    "Renovables para agua caliente: {{70 %|60 %|30 %}}, que baja al {{60 %|45 %|50 %}} si la demanda es menor de {{5.000 l/d|3.000 l/d|7.500 l/d}}. Edificio existente: a partir de {{100 l/d|50 l/d|85 l/d}} si se reforma entero (el edificio o la generación térmica) o cambia de uso.",
   ],
   "E8|DB-HE|HE 5": [
     "HE 5: edificio nuevo de más de {{1.000 m²|500 m²|2.000 m²}} construidos, ampliación de más de {{1.000 m²|2.000 m²|500 m²}} y reforma íntegra o cambio de uso en edificios de más de {{1.000 m²|2.000 m²|500 m²}}.",

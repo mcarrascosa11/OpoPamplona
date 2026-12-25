@@ -50,7 +50,7 @@ import ATNAV25 from "./reales/ATNAV25.js";
 import ATUPNA25 from "./reales/ATUPNA25.js";
 import ATNAV23 from "./reales/ATNAV23.js";
 import ATNAV20 from "./reales/ATNAV20.js";
-import { EXPLICACIONES_REALES, RETIRADAS_REALES } from "./explicacionesReales.js";
+import { EXPLICACIONES_REALES, RETIRADAS_REALES, OPCIONES_REALES } from "./explicacionesReales.js";
 
 // Primero Navarra, después los de arquitecto técnico de Navarra y al final el resto; dentro de cada grupo, del más reciente al más antiguo.
 const EXAMENES = [
@@ -92,7 +92,7 @@ const ajustar = (q) => {
   if (RETIRADAS_REALES[q.id]) return { ...q, estado: "retirada", motivo: RETIRADAS_REALES[q.id] };
   const extra = EXPLICACIONES_REALES[q.id];
   // exp empieza por la regla; el examen, la letra de la plantilla y la referencia van aparte, en origen.
-  return extra ? { ...q, exp: extra, origen: q.exp } : q;
+  return extra ? { ...q, o: OPCIONES_REALES[q.id] || q.o, exp: extra, origen: q.exp } : q;
 };
 export const EXAMENES_REALES = EXAMENES.map((e) => ({ ...e, preguntas: e.preguntas.map(ajustar) }));
 
