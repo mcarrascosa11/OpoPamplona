@@ -19,7 +19,7 @@ export default [
   // «Ninguna» es falsa en E38-V2-19. Enunciados: los 15 citan la norma; 7 citan además el artículo (V2-01, 02, 05, 10,
   // 19, 25 y V3-35); 9 acaban en «:» y 6 son preguntas directas.
   { id: "E38-V2-01", tema: "E38", subtema: "Ámbito de aplicación: finalidades (art. 2)", tipo: "LISTA",
-    q: "Conforme a lo establecido en el artículo 2 de la Orden ECO/805/2003, de 27 de marzo, sobre normas de valoración de bienes inmuebles y de determinados derechos para ciertas finalidades financieras, la Orden será de aplicación siempre que el valor de tasación se utilice para alguna de las siguientes finalidades:",
+    q: "Conforme a lo establecido en el artículo 2 de la Orden ECO/805/2003, de 27 de marzo, sobre normas de valoración de bienes inmuebles y de determinados derechos para ciertas finalidades financieras, ¿cuál es la relación completa de finalidades del valor de tasación a las que se aplica la Orden?",
     o: ["Garantía hipotecaria de créditos de la cartera de cobertura, entidades aseguradoras y reaseguradoras, instituciones de inversión colectiva inmobiliarias y fondos de pensiones.",
         "Garantía hipotecaria de créditos de la cartera de cobertura, entidades aseguradoras y reaseguradoras, sociedades cotizadas de inversión inmobiliaria y fondos de pensiones.",
         "Garantía hipotecaria de créditos de la cartera de cobertura, entidades aseguradoras y reaseguradoras e instituciones de inversión colectiva inmobiliarias.",
