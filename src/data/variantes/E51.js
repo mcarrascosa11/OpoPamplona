@@ -69,7 +69,7 @@ export default [
       "Suelo de valor para su explotación natural."
     ],
     "c": 0,
-    "exp": "Decreto Foral 45/2011, de 16 de mayo (POT 3 Área Central), Normativa, art. 20.2: el «Suelo No Urbanizable de Protección. Suelo de valor ambiental» comprende la Vegetación de especial interés, la Conectividad territorial, los Lugares de especial interés geológico (SNUPrtA: LEIG), los Humedales y la Zona Fluvial (a). El Suelo de valor paisajístico agrupa los Paisajes singulares y los Paisajes naturales (b), y el Suelo de valor cultural, los Caminos Históricos (c). El Suelo de valor para su explotación natural, agropecuario o forestal, no es una subcategoría del suelo no urbanizable de protección, sino del de preservación (art. 24.2) (d)."
+    "exp": "Decreto Foral 45/2011, de 16 de mayo (POT 3 Área Central), Normativa, art. 20.2: el «Suelo No Urbanizable de Protección. Suelo de valor ambiental» comprende la Vegetación de especial interés, la Conectividad territorial, los Lugares de especial interés geológico (SNUPrtA: LEIG), los Humedales y la Zona Fluvial (a). El Suelo de valor paisajístico agrupa los Paisajes singulares y los Paisajes naturales (b), y el Suelo de valor cultural, los Caminos Históricos (c). El Suelo de valor para su explotación natural, agropecuario o forestal, no está entre las subcategorías del art. 20.2: el POT 3 lo recoge en el de preservación (art. 24.2), aunque la ley foral lo admite en las dos categorías (DFL 1/2017, art. 92.3) (d)."
   },
   {
     "id": "E51-F06",
