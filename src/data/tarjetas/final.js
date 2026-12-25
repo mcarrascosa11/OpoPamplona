@@ -83,15 +83,15 @@ export default {
     "La cubierta y los trasteros caben bajo planos con pendiente del {{40 %|30 %|35 %}} desde el {{vuelo máximo|la alineación oficial|el eje de la calle}}, y hasta {{3 m|2 m|4 m}} sobre la altura del edificio.",
   ],
   "E57|OHA|arts. 8-15": [
-    "Autoservicios y supermercados: sala de ventas mínima de {{400 m²|200 m²|600 m²}}. Frutas y verduras expuestas fuera, a más de {{80 cm|60 cm|100 cm}} del suelo.",
-    "Grifo del lavamanos: pedal u otro dispositivo no manual; accionado con el {{codo|pie|sensor}}, {{no|sí}} vale.",
+    "Sala de ventas mínima: supermercados, {{400 m²|200 m²|600 m²}}; hipermercados, {{2.500 m²|1.500 m²|1.000 m²}}. Frutas y verduras expuestas fuera, a más de {{80 cm|60 cm|100 cm}} del suelo.",
+    "Grifo del lavamanos: pedal u otro dispositivo no manual; el que se acciona con el codo {{no|sí}} vale.",
   ],
   "E59|SUDS|marco regulatorio": [
     "Directiva 2006/7/CE: aguas de {{baño|consumo humano|riego}}. Directiva 2006/118/CE: contaminación de {{acuíferos|aguas de baño|playas}}. Directiva 91/271/CEE: {{aguas residuales urbanas|aguas subterráneas|aguas de lluvia}}.",
     "Las nuevas urbanizaciones {{deberán|podrán|no podrán}} introducir drenaje sostenible: RD {{638/2016|1290/2012|1620/2007}}, art. 126 ter.7 del reglamento.",
   ],
   "E55|PEPRI|art. 89": [
-    "Casco Antiguo, hostelería prohibida: grupos {{1.2|1.1|0.2}} (bares), {{2|0.1|0.2}} y {{3|0.1|1.1}}. Tolerados: 0.1, 0.2 y {{1.1|1.2|2}} (cafeterías y restaurantes).",
+    "Casco Antiguo, hostelería prohibida: grupos {{1.2|1.1|0.2}} (bares), {{2|0.1|0.2}} y {{3|0.1|1.1}}. Tolerados: 0.1 (con su definición anulada en 2018), 0.2 y {{1.1|1.2|2}} (cafeterías y restaurantes).",
     "Los prohibidos que ya existen pueden reformarse sin aumentar el aforo más del {{25 %|50 %|10 %}} ni la superficie de público.",
   ],
   "E55|PEPRI|arts. 56, 57, 59 y 66": [
@@ -99,7 +99,7 @@ export default {
     "La altura de cornisa llega a la línea {{inferior|superior|media}} del alero y se mide en {{el punto medio|el punto más alto|el punto más bajo}} de la fachada.",
   ],
   "E55|PEPRI|arts. 87 y 88": [
-    "Casco Antiguo: apartamentos turísticos {{prohibidos|tolerados|autorizables}}; albergues del Camino en planta baja, {{tolerados|prohibidos|obligatorios}}. Entre oficinas bancarias, {{100 m|50 m|150 m}}.",
+    "Casco Antiguo: apartamentos turísticos {{prohibidos|tolerados|autorizables}} (salvo los que ya tenían licencia); albergues del Camino en planta baja, {{tolerados|prohibidos|obligatorios}}. Entre oficinas bancarias, {{100 m|50 m|150 m}}.",
     "En la medición de superficies no cuentan zonas de menos de {{1,50 m|1,20 m|2,20 m}} de altura.",
   ],
   "E37|14/2005|art. 36": [
@@ -127,7 +127,7 @@ export default {
   ],
   "E58|Plan de Ciclabilidad|red": [
     "Red ciclista: {{124,4 km|64,3 km|82,6 km}} = {{41,8|82,6|64,3}} de conexión metropolitana (11 itinerarios) + {{82,6|41,8|64,3}} de proximidad (13 zonas). De nueva creación: {{64,3 km|52,3 km|58,3 km}}.",
-    "El resto de calles es la red de {{cobertura|proximidad|conexión metropolitana}}, compartida a {{30 km/h|20 km/h|25 km/h}}.",
+    "El resto de calles es la red de {{cobertura|proximidad|conexión metropolitana}}, compartida con el tráfico a {{30 km/h|40 km/h|50 km/h}} como máximo.",
   ],
   "E58|PMUSCP|objetivos": [
     "Reparto modal objetivo: {{20|15|30}} transporte colectivo / {{30|40|35}} coche / {{50|65|40}} no motorizado. Lo elaboran la {{Mancomunidad|Diputación|Federación de Municipios}}, el Gobierno de Navarra y {{18|25|15}} ayuntamientos.",
@@ -138,7 +138,7 @@ export default {
     "Nuevos desarrollos: hay que {{justificar|prohibir|sortear}} si la red es separativa o unitaria y limitar la aportación de {{pluviales|residuales|industriales}}.",
   ],
   "E53|NUG|art. 19": [
-    "VPO: al menos el {{15 %|20 %|25 %}} de la nueva capacidad residencial de los {{8 años|6 años|7 años}} siguientes, sin la de precio tasado (estructurante). Fuera de ordenación: sin obras de consolidación; demolición o expropiación en {{15 años|10 años|20 años}}.",
+    "VPO según el Plan Municipal: al menos el {{15 %|20 %|25 %}} de la nueva capacidad residencial de los {{8 años|6 años|7 años}} siguientes, sin la de precio tasado (estructurante). La ley foral pide hoy el {{50 %|30 %|40 %}} de vivienda protegida en la Comarca de Pamplona (DFL 1/2017, art. 54.1). Fuera de ordenación: sin obras de consolidación; demolición o expropiación en {{15 años|10 años|20 años}}.",
   ],
   "E53|NUG|art. 35": [
     "Portales, garajes, trasteros e instalaciones en planta baja {{computan|no computan|computan la mitad}} igual que el resto de la planta; los retranqueos {{no|sí}} se descuentan.",
@@ -156,7 +156,7 @@ export default {
   ],
   "E53|NUG|arts. 80-85": [
     "Ascensor en edificio existente: esta sección no rige en el {{Casco Antiguo|Primer Ensanche|Suelo urbano consolidado}} ni en catalogados de grado {{1 y 2|3 y 4|1 a 3}}. Ampliación compensatoria: hasta {{cinco veces|dos veces|diez veces}} la superficie útil afectada.",
-    "Si vuela sobre espacio público: {{Estudio de Detalle|Plan Especial|Plan Parcial}}. Si lo ocupa: {{Plan Especial|Estudio de Detalle|Licencia de obra menor}}.",
+    "Si vuela sobre espacio público más de lo que admite la actuación directa ({{1,5 m|1 m|2 m}}, en calles de más de 9 m): {{Estudio de Detalle|Plan Especial|Plan Parcial}}. Si lo ocupa: {{Plan Especial|Estudio de Detalle|Licencia de obra menor}}.",
   ],
   "E55|PEPRI|arts. 35-37": [
     "Edificios inadecuados: están {{integrados en la ordenación|excluidos de la ordenación|pendientes de derribo}} mientras subsistan y no se intervenga en ellos; no están {{fuera de ordenación|integrados|protegidos}}.",
@@ -174,7 +174,7 @@ export default {
     "Concesión de obras: mismo objeto que el de {{obras|servicios|suministros}}, pero se cobra con {{el derecho a explotar|un alquiler|una subvención}} la obra, solo o con un {{precio|aval|canon fijo del Estado}}. El concesionario asume el riesgo {{operacional|político|sanitario}}.",
   ],
   "E47|2/2018|art. 45": [
-    "Servicios y suministros: máximo {{5 años|4 años|3 años}} con prórrogas. Concesión de obras: {{30 años|50 años|20 años}}, salvo circunstancias excepcionales, y {{sin|con una|con dos}} prórroga.",
+    "Máximo con carácter general, salvo circunstancias excepcionales. Servicios y suministros: {{5 años|4 años|3 años}}, prórrogas incluidas. Concesión de obras: {{30 años|50 años|20 años}}, {{sin|con una|con dos}} prórroga.",
   ],
   "E48|2/2018|art. 50": [
     "Mesa obligatoria: servicios y suministros de más de {{60.000 €|50.000 €|200.000 €}}, obras de más de {{200.000 €|250.000 €|150.000 €}} y {{concesiones|suministros menores|contratos menores}} siempre. No es solo para procedimientos abiertos.",
@@ -184,7 +184,7 @@ export default {
     "El contrato al ganador puede ir por {{negociado sin convocatoria|abierto simplificado|contrato menor}} si es continuidad y {{estaba previsto|lo pide el jurado|baja el precio}}.",
   ],
   "E54|NG|arts. 20 y 26-30": [
-    "Grado 1: se mantienen los huecos de {{fachada|patio|cubierta}}; solo cabe {{recuperación tipológica|reestructuración parcial|ampliación}}; vaciado {{prohibido|autorizable|obligatorio}}.",
+    "Grado 1: se mantienen los huecos de {{fachada|patio|cubierta}} (de ellos solo cabe su {{recuperación tipológica|ampliación|redistribución}}); reestructuración parcial, solo {{excepcional|en fachada|en cubierta}}; vaciado {{prohibido|autorizable|obligatorio}}.",
     "Grado 2: reestructuración parcial {{autorizable|prohibida|obligatoria}}; total, {{prohibida|autorizable|tolerada}}.",
   ],
   "E55|PEPRI|arts. 58, 61 y 62": [
@@ -209,10 +209,10 @@ export default {
   ],
   "E56|OGE|arts. 149, 150 y 155": [
     "Garaje de 40 a 100 plazas: {{dos|un|tres}} accesos de peatones y {{un|dos|tres}} aseo. Más de 100 plazas: {{dos|tres|un}} accesos de vehículos, balizados en sentido {{único|doble|alterno}}.",
-    "Área de recepción: dentro de {{la parcela|la vía pública|el vado}}, para {{dos|cuatro|un}} vehículos como mínimo.",
+    "Garaje robotizado, área de recepción: dentro de {{la parcela|la vía pública|el vado}}, para {{dos|cuatro|un}} vehículos como mínimo.",
   ],
   "E56|OGE|arts. 35, 37 y 41": [
-    "Entre bloques: {{un cuarto|la mitad|un tercio}} de la altura del más alto, mínimo {{4 m|3 m|6 m}}. Ancho máximo: {{20 m|12 m|16 m}} sin patios cerrados y {{30 m|35 m|25 m}} con patios.",
+    "Separación entre bloques: {{la altura del más alto|la mitad de la altura|un tercio de la altura}} sin patios cerrados y {{vez y media|el doble de|dos tercios de}} esa altura con patios; la distancia menor, en cualquier dirección, {{un cuarto|la mitad|un tercio}} de la altura del más alto y mínimo {{4 m|3 m|6 m}}. Ancho máximo: {{20 m|12 m|16 m}} sin patios cerrados y {{30 m|35 m|25 m}} con patios.",
     "Bajo rasante solo garajes, {{servicios auxiliares|viviendas|oficinas}} y {{almacenamiento|comercio|hostelería}}.",
   ],
   "E57|OHS|arts. 15 y 21": [
