@@ -15,7 +15,7 @@ export default [
       "A la ventilación permanente en la coronación del patio tendedero."
     ],
     "c": 2,
-    "exp": "Anexo II del Decreto Foral 142/2004, artículo 17.4: el tendedero cerrado «Dispondrá de un hueco practicable al exterior de no menos de 1,20 m² y tendrá prevista la evacuación de agua» (c). La a) confunde ese hueco con el propio tendedero cerrado, cuya superficie mínima es de 2,4 m² (art. 17.4). La b) es la apertura de la escalera a espacio exterior, que «tendrá una superficie mínima de 1 m² en cada planta y rosca completa de escalera», con 0,3 m² practicables para ventilación (art. 3.1). La d) es de los patios tendedero que se admiten en obras de rehabilitación (art. 17.6): cuentan con «una superficie mínima de ventilación permanente en su coronación de 2 m²» y una toma de aire del exterior en la planta más baja de 0,10 m² (art. 17.7)."
+    "exp": "Anexo II del Decreto Foral 142/2004, artículo 17.4: el tendedero cerrado «Dispondrá de un hueco practicable al exterior de no menos de 1,20 m² y tendrá prevista la evacuación de agua» (c). La a) confunde ese hueco con el propio tendedero cerrado, cuya superficie mínima es de 2,4 m² (art. 17.4). La b) es la apertura de la escalera a espacio exterior, que «tendrá una superficie mínima de 1 m² en cada planta y rosca completa de escalera», con 0,3 m² practicables para ventilación (art. 6.3.1). La d) es de los patios tendedero que se admiten en obras de rehabilitación (art. 17.6): cuentan con «una superficie mínima de ventilación permanente en su coronación de 2 m²» y una toma de aire del exterior en la planta más baja de 0,10 m² (art. 17.7)."
   },
   {
     "id": "E19-F02",
