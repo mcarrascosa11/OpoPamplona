@@ -9,8 +9,8 @@ export default {
     "Parcelaciones incluidas en un proyecto de reparcelación: {{no|sí}} necesitan licencia. Sondeos, catas y ensayos: {{declaración responsable o comunicación|licencia de obras|autorización del Departamento}}.",
   ],
   "E30|1/2017|art. 110": [
-    "Permitidas (sin autorización, pero {{con licencia|sin licencia|con declaración responsable}}): casetas de aperos o animales de hasta {{15 m²|20 m²|18 m²}}, cierres y ampliación agrícola o ganadera de menos del {{20 %|30 %|18 %}}.",
-    "Autorizables (autorización {{del 117|del Ayuntamiento|del Gobierno de Navarra}} y licencia): las constructivas {{no permitidas|prohibidas|agrícolas}} y los {{cambios de uso|derribos|cierres}} en edificios que ya existen.",
+    "Permitidas (sin la autorización del art. 117, aunque con la licencia o declaración que corresponda): casetas de aperos o animales de hasta {{15 m²|20 m²|18 m²}}, cierres y ampliación agrícola o ganadera de menos del {{20 %|30 %|18 %}}.",
+    "Autorizables (autorización {{del Departamento de ordenación del territorio|del Ayuntamiento|de la Mancomunidad}}, art. 117, además de la licencia): las constructivas {{no permitidas|prohibidas|agrícolas}} y los {{cambios de uso|derribos|cierres}} en edificios que ya existen.",
   ],
   "E35|1/2017|art. 197": [
     "Cambia el plan y hay licencia pero las obras no han empezado: se declara {{extinguida su eficacia|suspendida su eficacia|prorrogada su eficacia}} en lo disconforme, fijando antes la {{indemnización|nueva ordenación|sanción}}.",
@@ -80,7 +80,7 @@ export default {
     "En urbanizable residencial, la {{dotación supramunicipal|dotación local|reserva de aparcamiento}} (≥ {{3|2|4}} m²/100 m² residenciales; edificabilidad ≥ {{7 %|8 %|10 %}} del sector) {{no|sí}} computa en la cesión al ayuntamiento, {{no|sí}} suma al aprovechamiento máximo y {{no|sí}} genera dotaciones.",
   ],
   "E29|1/2017|art. 57": [
-    "El PGM establece la ordenación pormenorizada {{solo|también|preferentemente}} del suelo urbano {{consolidado|no consolidado|urbanizable}}; para el no consolidado y el urbanizable fija {{criterios generales|todo el detalle|solo alineaciones}}. La estructurante, para todo el término (57.2).",
+    "El PGM establece la ordenación pormenorizada {{solo|también|preferentemente}} del suelo urbano {{consolidado|no consolidado|urbanizable}}; para el no consolidado y el urbanizable fija {{criterios generales|todo el detalle|solo alineaciones}}. La estructurante, para todo el término (57.2). Excepción: en municipios de menos de {{500|1.000|250}} habitantes puede ordenar con detalle todo el suelo urbano o urbanizable, si lo prevé su Estrategia y Modelo de Ordenación del Territorio (57.3).",
   ],
   "E29|1/2017|art. 61": [
     "El {{plan especial|plan parcial|estudio de detalle}} actúa sobre {{cualquier|solo la urbana|solo la urbanizable}} clase de suelo. El PEAU, sobre suelo urbano; si es de regeneración o renovación integrada, puede reclasificar no urbanizable para dotaciones e infraestructuras hasta el {{10 %|20 %|15 %}} del ámbito.",
@@ -121,7 +121,7 @@ export default {
     "Suelo rural: el terreno, por {{capitalización de la renta|comparación|método residual}} anual real o potencial, la que sea {{superior|inferior|media}}. Las construcciones, por {{coste de reposición|capitalización de la renta|comparación}} según estado y antigüedad.",
   ],
   "E28|7/2015|art. 37": [
-    "Suelo urbanizado con edificación legal: el valor {{superior|inferior|medio}} entre {{comparación|coste de reposición|capitalización de rentas}} (suelo y edificio juntos) y {{residual|estático|catastral}} (solo el suelo).",
+    "Suelo urbanizado con edificación legal: el valor {{superior|inferior|medio}} entre {{comparación|coste de reposición|capitalización de rentas}} (suelo y edificio juntos) y {{residual|registral|catastral}} (solo el suelo).",
     "En reforma o renovación de la urbanización, el residual usa la ordenación en su situación de {{origen|destino|ejecución}}.",
   ],
   "E28|7/2015|art. 53": [
@@ -153,7 +153,7 @@ export default {
     "Cualquier modificación de determinaciones en {{suelo urbano|suelo no urbanizable|suelo urbanizable}} (subir la edificabilidad de un solar, mover un espacio libre local, cambiar usos) se tramita mediante {{plan especial de actuación urbana|estudio de detalle|revisión del plan general}}.",
   ],
   "E29|1/2017|art. 82": [
-    "Fuera de ordenación {{no|sí}} se puede: consolidar en general, aumentar volumen, modernizar ni subir el {{valor de expropiación|número de ocupantes|consumo de energía}}.",
+    "Fuera de ordenación, salvo que el plan diga otra cosa o no haya expropiación o demolición programada en {{diez|cinco|veinte}} años, {{no|sí}} se puede: consolidar en general, aumentar volumen, modernizar ni subir el {{valor de expropiación|número de ocupantes|consumo de energía}}.",
     "Sí se puede: reparaciones por {{seguridad e higiene|mejora estética|cambio de uso}}, consolidaciones {{necesarias y parciales|generales|totales}} y lo que exija {{la normativa|el propietario|el arrendatario}} para usar el edificio.",
   ],
   "E27|23/2011|art. 5": [
