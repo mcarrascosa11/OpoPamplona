@@ -6,6 +6,7 @@ import { BLOQUES_SEMANA, bloqueDelDia, pesoBloque } from "../data/reparto.js";
 import { siguienteRepaso, NIVELES_SEGURIDAD, consejoSeguridad } from "../lib/repaso.js";
 import { UNIDAD, unidadDe, superada, empezada, PARA_SUPERAR, anotarNucleo } from "../lib/nucleo.js";
 import { sesionesPendientes, isoLocal, fechaDeIso, planDelDia } from "../lib/plan.js";
+import { versionDe } from "../data/reescritas.js";
 import { esPreguntaActiva, REALES_ACTIVAS, PREGUNTAS_ACTIVAS, TODAS_ACTIVAS, ACTIVA_POR_ID, DEPENDE_ORDEN, PREGUNTA_POR_ID, realesDeExamen, C, MONO, SANS, TITULO_SIMULACRO_PAMPLONA, shuffle, ordenOpciones, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, seleccionarAdaptativas, fmtTime, CLAVE_TANDA, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost, selectStyle } from "../base.jsx";
 import { planDeSesion, textoPlan } from "./Inicio.jsx";
 import { flojosDe } from "./Tarjetas.jsx";
@@ -162,7 +163,7 @@ const iniciar = () => {
     if (!s || !s.detalle) return;
     const falladas = s.detalle
       .map((d) => ({ d, q: PREGUNTA_POR_ID.get(d.id) }))
-      .filter(({ d, q }) => q && esPreguntaActiva(q) && d.r !== q.c)
+      .filter(({ d, q }) => q && esPreguntaActiva(q) && d.r !== versionDe(q, s.fecha).c)
       .map(({ q }) => ({ ...q, _order: ordenOpciones(q) }));
     if (!falladas.length) return;
     setModo("hoy"); setPlanFecha(s.plan || null); setPool([]);
@@ -171,7 +172,7 @@ const iniciar = () => {
   // Retomar la tanda guardada, tal como estaba (respuestas, seguridad, pregunta y tiempo que quedaba).
   const continuarTanda = () => {
     const x = pendiente; if (!x) return;
-    const qs = x.ids.map((id, i) => { const q = PREGUNTA_POR_ID.get(id); return q ? { ...q, _order: (x.orders && x.orders[i]) || ordenOpciones(q) } : null; });
+    const qs = x.ids.map((id, i) => { const q = versionDe(PREGUNTA_POR_ID.get(id), x.guardada); return q ? { ...q, _order: (x.orders && x.orders[i]) || ordenOpciones(q) } : null; });
     if (qs.some((q) => !q)) { borrarTanda(); setPendiente(null); return; }
     const n = qs.length;
     const ans = Array.from({ length: n }, (_, i) => (x.answers && x.answers[i] !== undefined ? x.answers[i] : null));
