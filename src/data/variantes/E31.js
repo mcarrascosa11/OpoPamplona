@@ -225,4 +225,32 @@ export default [
     "c": 0,
     "exp": "Decreto Foral Legislativo 1/2017, art. 176.1: las cantidades a cuenta se exigen «por el importe correspondiente a las inversiones a realizar en los seis meses siguientes», y el pago «deberá efectuarse en el plazo que se señale, nunca inferior a un mes, desde el requerimiento que se formule por la Administración». Un plazo de dos meses respeta ese mínimo; uno de quince días no. Por eso solo la a) se ajusta. La b) concede menos de un mes para pagar; la c) extiende la exigencia a las inversiones de doce meses, y la d) incurre en los dos errores. Transcurrido el plazo, la Administración procede a la exacción de las cuotas por vía de apremio (176.1), y puede convenir con los propietarios un aplazamiento cuando las circunstancias lo aconsejen (176.2)."
   },
+  {
+    "id": "E31-F17",
+    "tema": "E31",
+    "variante_de": "E31-16",
+    "q": "¿Cuál de las siguientes parejas está formada por un sistema de actuación privada y uno de actuación pública, por ese orden, según el artículo 157 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo?",
+    "o": [
+      "Cooperación y agente urbanizador.",
+      "Compensación y reparcelación voluntaria.",
+      "Reparcelación voluntaria y ejecución forzosa.",
+      "Expropiación y cooperación."
+    ],
+    "c": 2,
+    "exp": "DFL 1/2017, art. 157.2 y 157.3: son de actuación privada la compensación, la reparcelación voluntaria y el agente urbanizador; y de actuación pública, la cooperación, la ejecución forzosa y la expropiación. La c) es privada y pública, en ese orden. La a) está al revés (pública y privada), la b) son las dos privadas y la d), las dos públicas."
+  },
+  {
+    "id": "E31-F18",
+    "tema": "E31",
+    "variante_de": "E31-16",
+    "q": "Conforme al artículo 157 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, ¿cuál de los siguientes no es un sistema de actuación pública?",
+    "o": [
+      "Agente urbanizador.",
+      "Cooperación.",
+      "Ejecución forzosa.",
+      "Expropiación."
+    ],
+    "c": 0,
+    "exp": "DFL 1/2017, art. 157.2.c): el agente urbanizador es un sistema de actuación privada, con la compensación y la reparcelación voluntaria (a). Los tres de actuación pública son la cooperación (b), la ejecución forzosa (c) y la expropiación (d) (art. 157.3)."
+  },
 ];

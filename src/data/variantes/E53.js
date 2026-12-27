@@ -85,4 +85,88 @@ export default [
     "c": 1,
     "exp": "Normativa Urbanística General del Plan Municipal de Pamplona, art. 13 (Áreas de Reparto): su finalidad consiste en la obtención del aprovechamiento tipo y «También constituye el ámbito al que se refiere el uso característico tal y como se refleja en los artículos 46 y 58 de esta normativa» (b). Además, el aprovechamiento tipo se expresa en metros cuadrados de techo construibles del uso característico por metro cuadrado de suelo (art. 33), y los coeficientes de uso se fijan respecto del característico de cada Área de Reparto (arts. 47 y 59), aunque el ámbito de cómputo del aprovechamiento es la parcela. Los demás usos tienen otros ámbitos (art. 27.a): el global, la Zona, el Sector o el Área (a); el pormenorizado, la Unidad Básica o las parcelas (c); y el detallado, las edificaciones (d)."
   },
+  {
+    "id": "E53-F07",
+    "tema": "E53",
+    "variante_de": "E53-49",
+    "q": "Conforme al artículo 74 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), en suelo no urbanizable se permite una caseta para aperos por parcela, que ocupará como máximo y tendrá una altura exterior máxima de:",
+    "o": [
+      "10 m² y 2,50 metros.",
+      "10 m² y 3 metros.",
+      "15 m² y 2,50 metros.",
+      "15 m² y 3 metros."
+    ],
+    "c": 1,
+    "exp": "NUG del Plan Municipal, art. 74: «se permite una por parcela, ocupando un máximo de 10 m², con altura exterior máxima de 3 metros entre el suelo y la parte más alta del techado» (b). Los 15 m² de c) y d) son los de la caseta de aperos permitida por la ley foral (DFL 1/2017, art. 110); el Plan de Pamplona es más estricto. Los 2,50 metros de a) y c) no figuran en el artículo."
+  },
+  {
+    "id": "E53-F08",
+    "tema": "E53",
+    "variante_de": "E53-49",
+    "q": "Según el artículo 74 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), en suelo no urbanizable la posibilidad de construir un almacén agrícola estará vinculada a una explotación agraria que, dentro del mismo ámbito, tenga una superficie superior a:",
+    "o": [
+      "5.000 m².",
+      "10.000 m².",
+      "15.000 m².",
+      "20.000 m²."
+    ],
+    "c": 1,
+    "exp": "NUG del Plan Municipal, art. 74: «La posibilidad de construir almacenes estará vinculada a la existencia de una explotación agraria que, dentro del mismo ámbito, tenga una superficie superior a 10.000 m²» (b). El almacén puede ocupar el 3 % de la parcela, con un máximo de 400 m², y llegar a 6 m hasta la cumbrera. Las otras superficies no figuran en el artículo."
+  },
+  {
+    "id": "E53-F09",
+    "tema": "E53",
+    "variante_de": "E53-64",
+    "q": "Conforme al artículo 77.3 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), en el uso industrial las alturas de la edificación no sobrepasarán lo correspondiente a planta baja y una altura (B+1), con una dimensión máxima de:",
+    "o": [
+      "8 metros.",
+      "10 metros.",
+      "12 metros.",
+      "20 metros."
+    ],
+    "c": 1,
+    "exp": "NUG del Plan Municipal, art. 77.3: en el uso industrial, «planta baja y una altura (B+1), con una dimensión máxima de 10 metros» (b), con más altura solo para los elementos singulares del proceso productivo. Las otras cifras son de otros usos: 8 metros con B+1, las áreas de actividad económica (a) (art. 78); 12 metros con B+2, comercial y oficinas (c) (77.4 y 77.5); y 20 metros con B+5, residencial colectivo (d) (77.1)."
+  },
+  {
+    "id": "E53-F10",
+    "tema": "E53",
+    "variante_de": "E53-64",
+    "q": "De acuerdo con el artículo 79 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), la ocupación máxima de parcela en los equipamientos docentes será del:",
+    "o": [
+      "50 %.",
+      "55 %.",
+      "60 %.",
+      "70 %."
+    ],
+    "c": 2,
+    "exp": "NUG del Plan Municipal, art. 79: «La ocupación máxima de parcela en el caso de los equipamientos docentes será del 60%» (c). El 50 % (a) es el de los asistenciales con espacio libre privado; el 55 % (b), el de los deportivos sobre rasante; y el 70 % (d), el de los deportivos bajo rasante. Los polivalentes, culturales, sanitarios, administrativos y religiosos pueden ocupar toda la parcela."
+  },
+  {
+    "id": "E53-F11",
+    "tema": "E53",
+    "variante_de": "E53-63",
+    "q": "En las tablas de compatibilidad del artículo 28 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), el porcentaje máximo para la implantación de los usos tolerados, respecto de la superficie construida, es del:",
+    "o": [
+      "10 %.",
+      "20 %.",
+      "25 %.",
+      "50 %."
+    ],
+    "c": 2,
+    "exp": "NUG del Plan Municipal, art. 28, aplicación de la tabla, apartado 1: «El porcentaje máximo que se establece para la implantación de los usos tolerados es el de un 25% de la superficie construida» (c). El 50 % (d) es otra regla del mismo artículo: el máximo de vivienda y residencia en planta baja en las Zonas de Relevancia Comercial, medido en longitud de fachada (apartado 19). El 10 y el 20 % no figuran."
+  },
+  {
+    "id": "E53-F12",
+    "tema": "E53",
+    "variante_de": "E53-63",
+    "q": "Según el apartado 9 bis del artículo 28 de la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008), en su redacción vigente, cuando la Residencia Eventual comparta acceso con las viviendas en un edificio de uso Residencial Colectivo, la suma de sus superficies construidas y las destinadas al alquiler de habitaciones con fines turísticos no podrá superar:",
+    "o": [
+      "200 m².",
+      "250 m².",
+      "300 m².",
+      "400 m²."
+    ],
+    "c": 0,
+    "exp": "NUG del Plan Municipal, art. 28, apartado 9 bis: la suma de esas superficies construidas «no podrá superar los 200 m2» (a), y en esas circunstancias solo puede haber un establecimiento de Residencia Eventual. Los 400 de la d) son la distancia, en metros, que deben guardar los locales de apuestas y de juego (apartado 21). 250 y 300 m² no figuran en el artículo."
+  },
 ];
