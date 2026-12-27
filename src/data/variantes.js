@@ -13,6 +13,7 @@ import G4 from "./variantes/G4.js";
 import G6 from "./variantes/G6.js";
 import G7 from "./variantes/G7.js";
 import G10 from "./variantes/G10.js";
+import G12 from "./variantes/G12.js";
 import E1 from "./variantes/E1.js";
 import E3 from "./variantes/E3.js";
 import E6 from "./variantes/E6.js";
@@ -29,6 +30,7 @@ import E26 from "./variantes/E26.js";
 import E27 from "./variantes/E27.js";
 import E28 from "./variantes/E28.js";
 import E29 from "./variantes/E29.js";
+import E29b from "./variantes/E29b.js";
 import E30 from "./variantes/E30.js";
 import E31 from "./variantes/E31.js";
 import E32 from "./variantes/E32.js";
@@ -50,6 +52,7 @@ import E54 from "./variantes/E54.js";
 import E55 from "./variantes/E55.js";
 import E56 from "./variantes/E56.js";
 import E57 from "./variantes/E57.js";
+import E59 from "./variantes/E59.js";
 
 export const VARIANTES = [
   ...G2,
@@ -57,6 +60,7 @@ export const VARIANTES = [
   ...G6,
   ...G7,
   ...G10,
+  ...G12,
   ...E1,
   ...E3,
   ...E6,
@@ -73,6 +77,7 @@ export const VARIANTES = [
   ...E27,
   ...E28,
   ...E29,
+  ...E29b,
   ...E30,
   ...E31,
   ...E32,
@@ -94,4 +99,5 @@ export const VARIANTES = [
   ...E55,
   ...E56,
   ...E57,
+  ...E59,
 ];

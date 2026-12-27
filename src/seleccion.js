@@ -16,10 +16,15 @@ const elegirVersion = (state) => (q) => {
 export const seleccionHoy = (state, plan, bloque, n) => {
   const version = elegirVersion(state);
   const usadas = new Set();
+  const pendientes = new Set(state.falladas || []);
   const deUnidades = (unidades) => unidades.map((u) => {
     const q = preguntaDeUnidad(u, { porId: ACTIVA_POR_ID, falladas: state.falladas, historial: state.preguntas, usadas });
-    if (q) usadas.add(q.id);
-    return q && version(q);
+    if (!q) return null;
+    usadas.add(q.id);
+    const v = version(q);
+    // Si ya se ha visto y no es un fallo pendiente, sale antes cualquier variante del artículo sin ver.
+    if (pendientes.has(q.id) || !vistasDe(state, v)) return v;
+    return shuffle(u.preguntas.flatMap((id) => VARIANTES.get(id) || []).filter((x) => !vistasDe(state, x)))[0] || v;
   }).filter(Boolean);
   const fallos = deUnidades(plan.fallos), resto = deUnidades([...plan.repaso, ...plan.nuevos]);
   const faltan = n - fallos.length - resto.length;
