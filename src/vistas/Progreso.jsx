@@ -4,6 +4,7 @@ import { REPARTO_PAMPLONA } from "../data/reparto.js";
 import { resumenCajas, NIVELES_SEGURIDAD } from "../lib/repaso.js";
 import { NUCLEO, superada, empezada, PARA_SUPERAR, resumenNucleo, UNIDAD, unidadDe } from "../lib/nucleo.js";
 import { isoLocal } from "../lib/plan.js";
+import { versionDe } from "../data/reescritas.js";
 import { esPreguntaActiva, TODAS_ACTIVAS, FUERA_NUCLEO, PREGUNTA_POR_ID, rendimiento, C, MONO, SANS, defaultState, netasDe, fmtNum, TITULO_SIMULACRO_PAMPLONA, Ficha, Stat, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
 import { BarraNucleo } from "./Inicio.jsx";
 import { RevisionTanda } from "./Revision.jsx";
@@ -195,7 +196,7 @@ export function Progreso({ state, persist, abrirSesion }) {
   const fechaLarga = (f) => new Date(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   const sesionVista = verFecha ? (state.sesiones || []).find((x) => x.fecha === verFecha) : null;
   if (sesionVista) {
-    const items = (sesionVista.detalle || []).map((d) => ({ q: PREGUNTA_POR_ID.get(d.id), elegida: d.r, conf: d.s })).filter((x) => x.q);
+    const items = (sesionVista.detalle || []).map((d) => ({ q: versionDe(PREGUNTA_POR_ID.get(d.id), sesionVista.fecha), elegida: d.r, conf: d.s })).filter((x) => x.q);
     const porRepetir = items.filter((x) => esPreguntaActiva(x.q) && x.elegida !== x.q.c).length;
     return (
       <div>
