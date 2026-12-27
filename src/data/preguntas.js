@@ -88,8 +88,9 @@ import E58 from "./preguntas/E58.js";
 import E59 from "./preguntas/E59.js";
 // Variantes de fallos (preguntas nuevas sobre los artículos que más se fallan): src/data/variantes.js
 import { VARIANTES } from "./variantes.js";
+import { aplicarReescritas } from "./reescritas.js";
 
-export const PREGUNTAS = [
+export const PREGUNTAS = aplicarReescritas([
   ...G1,
   ...G2,
   ...G3,
@@ -163,4 +164,4 @@ export const PREGUNTAS = [
   ...E58,
   ...E59,
   ...VARIANTES,
-];
+]);

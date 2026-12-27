@@ -31,6 +31,8 @@ pushes en un solo día).
   `node scripts/generar_nucleo.mjs` (correcciones a mano en `scripts/nucleo_ajustes.json`). Vuelve a generarlo
   al añadir, retirar o cambiar de referencia preguntas que no sean variantes, y no cambies las claves de los
   artículos: el progreso de Marcos se guarda con ellas en `state.nucleo`.
+- 68 preguntas propias están reescritas en `src/data/reescritas/` y mandan sobre su versión de `src/data/preguntas/` y
+  `src/data/variantes/`: para corregir una de esas, edita allí.
 - Tarjetas: `src/data/tarjetas/`, una o dos frases por artículo del núcleo con los datos en huecos
   `{{correcta|falsa|falsa}}`. Todo artículo del núcleo necesita la suya. Comprueba el dato con el texto del
   tema y que las falsas lo sean de verdad en ese hueco (cuidado con las listas de orden intercambiable).

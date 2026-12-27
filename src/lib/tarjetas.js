@@ -9,6 +9,7 @@
    ------------------------------------------------------------------ */
 import { NUCLEO, UNIDAD, unidadDe, empezada, superada } from "./nucleo.js";
 import { TARJETAS } from "../data/tarjetas.js";
+import { versionDe } from "../data/reescritas.js";
 
 const DIA = 86_400_000;
 export { TARJETAS };
@@ -43,7 +44,7 @@ export const taparRegla = (texto) => {
 export function flojosDeSesion(sesion, porId) {
   const claves = new Set();
   for (const d of sesion?.detalle || []) {
-    const q = porId.get(d.id); const k = unidadDe(q);
+    const q = versionDe(porId.get(d.id), sesion.fecha); const k = unidadDe(q);
     if (k && (d.r !== q.c || d.s === "dudo" || d.s === "ciegas")) claves.add(k);
   }
   return [...claves];

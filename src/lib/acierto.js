@@ -6,6 +6,8 @@
    últimas). Los blancos cuentan como no acertadas, igual que en
    state.temas. Con menos de MINIMO recientes se usa el total.
    ------------------------------------------------------------------ */
+import { versionDe } from "../data/reescritas.js";
+
 const RECIENTES = 30;
 const MINIMO = 10;
 
@@ -13,7 +15,7 @@ export function aciertoReciente(sesiones = [], porId) {
   const r = {};
   for (let i = sesiones.length - 1; i >= 0; i--) {
     for (const d of sesiones[i].detalle || []) {
-      const q = porId.get(d.id); if (!q) continue;
+      const q = versionDe(porId.get(d.id), sesiones[i].fecha); if (!q) continue;
       const t = (r[q.tema] ||= { v: 0, a: 0, f: 0 });
       if (t.v >= RECIENTES) continue;
       t.v += 1;
