@@ -57,4 +57,32 @@ export default [
     "c": 1,
     "exp": "Decreto Foral Legislativo 1/2017, art. 242.2: la delimitación de las zonas podrá efectuarse con arreglo al siguiente procedimiento: «a) Aprobación inicial por orden foral del titular del Departamento competente en materia de ordenación del territorio y urbanismo. b) Información pública durante un mes y audiencia de las entidades locales afectadas. c) Informe de la Comisión de Ordenación del Territorio sobre las alegaciones presentadas. d) Aprobación mediante decreto foral del Gobierno de Navarra». La b) es la INCORRECTA: la información pública dura un mes, no veinte días. La a), la c) y la d) recogen los trámites a), c) y d) del artículo: aprobación inicial por orden foral del titular del Departamento, informe de la Comisión de Ordenación del Territorio sobre las alegaciones presentadas y aprobación mediante decreto foral del Gobierno de Navarra. Este procedimiento es una vía alternativa («Asimismo») a la delimitación en el planeamiento territorial y urbanístico por el Gobierno de Navarra y los Ayuntamientos (242.1)."
   },
+  {
+    "id": "E33-F05",
+    "tema": "E33",
+    "variante_de": "R-EST22-055",
+    "q": "El artículo 230 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo distingue el destino de los bienes del patrimonio municipal del suelo (apartado 1) y el de los ingresos obtenidos con ellos (apartado 2). ¿Cuál de los siguientes es un destino de los bienes?",
+    "o": [
+      "Obras de urbanización.",
+      "Usos de interés social.",
+      "Gastos de realojo y de retorno.",
+      "Ejecución de sistemas generales."
+    ],
+    "c": 1,
+    "exp": "DFL 1/2017, art. 230.1: los bienes, una vez incorporados al proceso de urbanización y edificación, «deberán ser destinados a la construcción de viviendas sujetas a algún régimen de protección pública o a otros usos de interés social» (b). Las obras de urbanización (a), los gastos de realojo y de retorno (c) y la obtención y ejecución de sistemas generales (d) son destinos de los ingresos (art. 230.2.a, e y b)."
+  },
+  {
+    "id": "E33-F06",
+    "tema": "E33",
+    "variante_de": "R-EST22-055",
+    "q": "Un Ayuntamiento quiere costear la construcción de un equipamiento colectivo con los ingresos obtenidos al enajenar terrenos de su patrimonio municipal del suelo. ¿Qué condición exige para ello el artículo 230.2.c) del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo?",
+    "o": [
+      "Que el equipamiento esté previsto como sistema general.",
+      "Que el equipamiento se construya en suelo del propio patrimonio.",
+      "Que lo promuevan las Administraciones públicas o sus sociedades instrumentales.",
+      "Que lo gestione directamente el Ayuntamiento una vez construido."
+    ],
+    "c": 2,
+    "exp": "DFL 1/2017, art. 230.2.c): «Construcción de equipamientos colectivos u otras instalaciones de uso público municipal, siempre que sean promovidos por las Administraciones públicas o sus sociedades instrumentales» (c). La ley mira quién promueve, no la clase de suelo ni la gestión posterior: no pide que sea sistema general (a), cuya obtención y ejecución es otra finalidad distinta (230.2.b), ni que el suelo sea del patrimonio municipal (b), ni la gestión directa (d)."
+  },
 ];

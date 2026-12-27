@@ -85,4 +85,32 @@ export default [
     "c": 2,
     "exp": "Decreto Foral Legislativo 1/2017, arts. 95.3.b) y 99.3. En suelo urbano no consolidado, el aprovechamiento de los propietarios se refiere al «correspondiente a la unidad de ejecución o, en su caso, al área de reparto» (art. 95.3.b): delimitada el área, la referencia es su aprovechamiento tipo, no el que resulta dentro de la unidad. Por eso «Las unidades de ejecución que se delimiten dentro de cada área de reparto cuyo aprovechamiento tipo sea superior al de ésta, deberán incluir la parte proporcional que les corresponda de los terrenos destinados a sistemas generales incluidos o, en su caso, adscritos a la misma, para así alcanzar el aprovechamiento tipo establecido en dicha área de reparto» (art. 99.3) (c). La a) y la b) toman como referencia el aprovechamiento de la propia unidad, y fallan también en su segunda mitad: la a) deja a sus propietarios el exceso sobre el tipo del área, y la b) niega la obligación de incluir en la unidad la parte proporcional de sistemas generales que impone el art. 99.3. La d) invierte el remedio del art. 99.4, que solo juega con la carga de urbanización en la situación contraria: en las unidades cuyo aprovechamiento tipo es inferior al del área se puede disminuir la carga de urbanización en cuantía igual al valor del aprovechamiento no materializable, hacer efectiva la diferencia en otras unidades de ejecución en situación inversa de la misma área, o ambas cosas a la vez; para el exceso, la ley no prevé aumentar la carga, sino incluir sistemas generales (art. 99.3)."
   },
+  {
+    "id": "E30-F07",
+    "tema": "E30",
+    "variante_de": "E30-06",
+    "q": "Según el artículo 96.1.a) del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, los propietarios de suelo urbano consolidado sobre los que se prevean actuaciones edificatorias deben ceder al ayuntamiento los terrenos que queden fuera de las alineaciones, sin que en ningún caso puedan superar:",
+    "o": [
+      "El 5 por 100 de la superficie total de la finca.",
+      "El 10 por 100 de la superficie total de la finca.",
+      "El 10 por 100 del aprovechamiento de la finca.",
+      "El 15 por 100 del aprovechamiento de la finca."
+    ],
+    "c": 1,
+    "exp": "DFL 1/2017, art. 96.1.a): deben «ceder al ayuntamiento los terrenos que queden fuera de las alineaciones señaladas en el planeamiento, sin que en ningún caso puedan superar el 10 por 100 de la superficie total de la finca» (b). El límite se mide en superficie, no en aprovechamiento (c y d): el 10 por 100 del aprovechamiento es la cesión del suelo urbano no consolidado (96.3.c). El 5 y el 15 por 100 son el mínimo y el máximo excepcionales de la entrega en las actuaciones de dotación (96.2.a)."
+  },
+  {
+    "id": "E30-F08",
+    "tema": "E30",
+    "variante_de": "E30-06",
+    "q": "En las actuaciones de dotación en suelo urbano consolidado se entrega, con carácter general, el suelo correspondiente al 10 por 100 del incremento del aprovechamiento. Conforme al artículo 96.2.a) del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, con carácter excepcional y a la vista de la memoria de viabilidad y sostenibilidad económica, ese porcentaje se podrá:",
+    "o": [
+      "Reducir hasta un 3 por 100 o incrementar hasta un 15 por 100.",
+      "Reducir hasta un 3 por 100 o incrementar hasta un 20 por 100.",
+      "Reducir hasta un 5 por 100 o incrementar hasta un 15 por 100.",
+      "Reducir hasta un 5 por 100 o incrementar hasta un 20 por 100."
+    ],
+    "c": 2,
+    "exp": "DFL 1/2017, art. 96.2.a), segundo párrafo: «Con carácter excepcional, y a la vista de la memoria de viabilidad y sostenibilidad económica, el porcentaje se podrá reducir hasta un mínimo de un 5 por ciento, o incrementar de forma proporcionada y motivada hasta un máximo de un 15 por ciento» (c). El 3 por 100 de a) y b) y el 20 por 100 de b) y d) no figuran en el artículo."
+  },
 ];

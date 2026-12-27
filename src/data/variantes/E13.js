@@ -99,4 +99,32 @@ export default [
     "c": 0,
     "exp": "Ley Foral 10/2010, art. 7.3: «Las viviendas de precio tasado únicamente podrán calificarse en régimen de propiedad plena o en derecho de superficie». La cesión de uso figura solo en la lista de regímenes de las viviendas de protección oficial, que se calificarán «En régimen de propiedad, cuya titularidad podrá ser plena o en derecho de superficie», en régimen de arrendamiento, en régimen de arrendamiento asequible y «En régimen de cesión de uso». Una promoción de viviendas de precio tasado puede calificarse, por tanto, en régimen de propiedad con titularidad en derecho de superficie, pero no en cesión de uso: es la a). La b) acierta con el derecho de superficie, pero extiende a las viviendas de precio tasado la cesión de uso, que es un régimen de las de protección oficial. La c) invierte las dos respuestas: niega el derecho de superficie, que el art. 7.3 prevé expresamente para las de precio tasado, y les atribuye la cesión de uso. La d) acierta con la cesión de uso, pero niega el derecho de superficie: las viviendas de precio tasado no se limitan a la propiedad plena."
   },
+  {
+    "id": "E13-F08",
+    "tema": "E13",
+    "variante_de": "R-NAV20-076",
+    "q": "Conforme al artículo 3 bis de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, el derecho a disfrutar de una vivienda digna y adecuada que en él se reconoce corresponde a:",
+    "o": [
+      "Toda persona inscrita en el Censo de solicitantes de vivienda protegida.",
+      "Toda persona empadronada en Navarra.",
+      "Toda persona nacida en Navarra.",
+      "Toda persona contribuyente del IRPF en Navarra."
+    ],
+    "c": 1,
+    "exp": "LF 10/2010, art. 3 bis.1: el derecho es de «Toda persona empadronada en Navarra» (b). No depende de estar inscrito en el Censo de solicitantes (a), que sirve para adjudicar vivienda protegida, ni del lugar de nacimiento (c). Que se garantice con deducciones fiscales por arrendamiento (3 bis.2) no lo limita a los contribuyentes (d): esas deducciones son el medio, no la condición para tenerlo."
+  },
+  {
+    "id": "E13-F09",
+    "tema": "E13",
+    "variante_de": "R-NAV20-076",
+    "q": "El derecho subjetivo de acceso a la vivienda del artículo 3 bis de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra es directamente exigible:",
+    "o": [
+      "Ante el Ayuntamiento del municipio de empadronamiento.",
+      "Ante la Administración de la Comunidad Foral de Navarra.",
+      "Ante la sociedad pública que gestiona la Bolsa de alquiler.",
+      "Ante la Administración foral y el Ayuntamiento, indistintamente."
+    ],
+    "c": 1,
+    "exp": "LF 10/2010, art. 3 bis.3: la satisfacción del derecho es directamente exigible «ante la Administración de la Comunidad Foral de Navarra» (b). El empadronamiento sirve para saber quién tiene el derecho (3 bis.1), pero no obliga al Ayuntamiento (a y d). La Bolsa de alquiler (c) es otro instrumento de la ley (art. 13), no la garantía de este artículo."
+  },
 ];

@@ -85,4 +85,60 @@ export default [
     "c": 0,
     "exp": "Decreto Foral 45/2011, de 16 de mayo (POT 3 Área Central), Normativa, art. 7.5: «La iniciativa para la revisión y modificación del POT corresponde al Departamento competente en materia de ordenación del territorio y podrá ser propuesta por al menos un tercio de las entidades locales incluidas en su ámbito». La INCORRECTA es la a), que eleva esa proporción mínima a la mitad. Las demás son ciertas: el POT podrá modificarse o revisarse de acuerdo con el artículo 37 de la LFOTU (art. 7.1; las remisiones a la LFOTU se entienden hoy hechas al Texto Refundido del Decreto Foral Legislativo 1/2017) (b); «En concreto y sin carácter taxativo, procederá la revisión en los siguientes supuestos», que son tres: cuando se apruebe una nueva ETN que establezca para la Comunidad Foral un MDT sustancialmente diferente del vigente en el momento de aprobación del POT; con la entrada en vigor de una nueva legislación en materia de ordenación del territorio que introduzca variaciones sustanciales que afecten al contenido, objeto y finalidad del POT; y cuando se considere necesaria la revisión por haber quedado superado el MDT que establece (art. 7.2) (c); y la revisión y la modificación se ajustarán al mismo procedimiento legalmente establecido para su elaboración y aprobación, aunque para la modificación no será necesaria la fase de Avance (art. 7.4) (d)."
   },
+  {
+    "id": "E51-F07",
+    "tema": "E51",
+    "variante_de": "R-NAV20-056",
+    "q": "Conforme al artículo 2 de la Normativa del Decreto Foral 45/2011, de 16 de mayo, por el que se aprueba el Plan de Ordenación Territorial del Área Central (POT 3), ¿cuál de los siguientes municipios está incluido en su ámbito de aplicación?",
+    "o": [
+      "Aoiz/Agoitz.",
+      "Lumbier.",
+      "Mendigorría.",
+      "Obanos."
+    ],
+    "c": 3,
+    "exp": "Decreto Foral 45/2011, Normativa, art. 2.1: Obanos (d) está en la lista de términos municipales del POT 3, y el art. 3 lo sitúa en la subárea 10.6, Valdizarbe, con Puente la Reina, Muruzábal o Legarda. Aoiz (a), Lumbier (b) y Mendigorría (c) lindan con el ámbito o están cerca, pero no figuran en esa lista."
+  },
+  {
+    "id": "E51-F08",
+    "tema": "E51",
+    "variante_de": "R-NAV20-056",
+    "q": "Según el artículo 2.2 de la Normativa del Decreto Foral 45/2011, de 16 de mayo, por el que se aprueba el Plan de Ordenación Territorial del Área Central (POT 3), son territorios no adscritos a ningún ámbito POT:",
+    "o": [
+      "Las sierras de Urbasa y Andía y la sierra de Aralar.",
+      "La sierra de Aralar y la sierra de Lóquiz.",
+      "Las sierras de Urbasa y Andía y las Bardenas Reales.",
+      "Las Bardenas Reales y la sierra de Lóquiz."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral 45/2011, Normativa, art. 2.2: las Sierras de Urbasa y Andía «son territorios no adscritos a ningún ámbito POT» y las Bardenas Reales de Navarra son «un territorio no adscrito a ningún ámbito POT» (c); cada uno tiene su propio Plan de Ordenación de los Recursos Naturales. Las sierras de Aralar y de Lóquiz (a, b y d) son otro caso: territorios de ámbito compartido que se incorporan al ámbito POT correspondiente."
+  },
+  {
+    "id": "E51-F09",
+    "tema": "E51",
+    "variante_de": "R-NAV26-023",
+    "q": "Conforme al Anexo PN8 «Criterios de autorización de determinados usos y actividades» del Decreto Foral 45/2011, de 16 de mayo, por el que se aprueba el Plan de Ordenación Territorial del Área Central (POT 3), la superficie mínima de una finca de suelo no urbanizable para ser Huerta de ocio será, con carácter general, de:",
+    "o": [
+      "500 m².",
+      "1.000 m².",
+      "5.000 m².",
+      "10.000 m²."
+    ],
+    "c": 1,
+    "exp": "Decreto Foral 45/2011, anexo PN8, horticultura de ocio, epígrafe C.4: «La superficie mínima de una finca de suelo no urbanizable para ser Huerta de ocio o Huerta de ocio tradicional será de 1.000 m²» (b); los Planes Especiales de las huertas tradicionales pueden ajustarla. Los 5.000 m² (c) son el mínimo de las fincas que resulten de una segregación, y los 10.000 m² (d), el máximo de la finca que resulte de una agregación. 500 m² (a) no figura."
+  },
+  {
+    "id": "E51-F10",
+    "tema": "E51",
+    "variante_de": "R-NAV26-023",
+    "q": "Señale la respuesta INCORRECTA sobre las condiciones generales de las Huertas de ocio, según el Anexo PN8 «Criterios de autorización de determinados usos y actividades» del Decreto Foral 45/2011, de 16 de mayo, por el que se aprueba el Plan de Ordenación Territorial del Área Central (POT 3):",
+    "o": [
+      "Las construcciones estarán, como mínimo, a 3 metros de los linderos.",
+      "En ningún caso se podrá otorgar cédula de habitabilidad a las Casetas de ocio.",
+      "En cada huerta se podrá autorizar una Caseta de ocio y, además, una Caseta de aperos.",
+      "Las construcciones que se autoricen no podrán destinarse a vivienda habitual."
+    ],
+    "c": 2,
+    "exp": "Decreto Foral 45/2011, anexo PN8, epígrafe C.3: «Se autorizará exclusivamente una Caseta de ocio, y sus edificaciones auxiliares, o Caseta de aperos por Huerta de ocio». Es una u otra, no las dos: la c) es la INCORRECTA. Las demás son ciertas: «la distancia mínima a linderos de las construcciones será de 3 metros» (a); «No se podrá, en ningún caso, otorgar cédula de habitabilidad a las Casetas de ocio» (b); y las construcciones no podrán «destinarse a vivienda habitual, permanente o temporal» (d) (epígrafe C.5)."
+  },
 ];
