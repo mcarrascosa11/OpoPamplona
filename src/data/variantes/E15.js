@@ -43,4 +43,32 @@ export default [
     "c": 2,
     "exp": "Decreto Foral 61/2013, art. 24.1: los promotores de viviendas protegidas «dispondrán de un plazo de treinta y seis meses a partir de la fecha de obtención de la calificación provisional para presentar la solicitud de calificación definitiva», y el Departamento competente en materia de vivienda «podrá justificadamente prorrogar el plazo indicado, a instancia del promotor, hasta un máximo de dieciocho meses más, siempre y cuando la solicitud se formalice con anterioridad al vencimiento del plazo inicial». Desde octubre de 2022, los 36 meses vencen en octubre de 2025, y los 18 de prórroga llevan el plazo hasta abril de 2027, 54 meses después de la calificación provisional: es la c). La a) suma 24 + 18 meses (abril de 2026); la b), 36 + 12 (octubre de 2026), y la d), 36 + 24 (octubre de 2027). Si la solicitud de calificación definitiva no se presenta en plazo, el expediente se archiva directamente mediante resolución del Director General competente en materia de vivienda (art. 24.2)."
   },
+  {
+    "id": "E15-F04",
+    "tema": "E15",
+    "variante_de": "E15-01",
+    "q": "Según el artículo 10.4 del Decreto Foral 61/2013, de 18 de septiembre, por el que se regulan las actuaciones protegibles en materia de vivienda, la suma de las superficies útiles de los locales no vinculados a las viviendas, incluidas las plazas de garaje no vinculadas, no podrá exceder, respecto de la superficie útil total de la promoción, del:",
+    "o": [
+      "20 %.",
+      "30 %.",
+      "40 %.",
+      "50 %."
+    ],
+    "c": 2,
+    "exp": "DF 61/2013, art. 10.4.a): «La suma de las superficies útiles de los locales no vinculados a las viviendas, incluidas las plazas de garaje no vinculadas, no podrá exceder del 40% de la superficie útil total de la promoción» (c). El mismo 40 % aparece en el apartado c), como precio del local respecto del de la vivienda, solo para calcular la repercusión del suelo. Las otras cifras no figuran en el artículo para estos locales."
+  },
+  {
+    "id": "E15-F05",
+    "tema": "E15",
+    "variante_de": "E15-01",
+    "q": "Conforme al artículo 10.1 del Decreto Foral 61/2013, de 18 de septiembre, por el que se regulan las actuaciones protegibles en materia de vivienda, las superficies útiles de los espacios exteriores, como balcones o terrazas, no podrán suponer, respecto de la superficie útil interior de la vivienda a la que pertenecen, más del:",
+    "o": [
+      "5 %.",
+      "10 %.",
+      "15 %.",
+      "20 %."
+    ],
+    "c": 1,
+    "exp": "DF 61/2013, art. 10.1: las superficies útiles de los espacios exteriores «se sumarán a la superficie útil interior de la vivienda y no podrán suponer más del 10% de la superficie útil interior de la vivienda a la que pertenecen» (b). El 5 % (a) es otra regla del artículo: la superficie máxima de iluminación de los locales vinculados respecto de su superficie útil (10.3.d). El 15 y el 20 % no figuran."
+  },
 ];

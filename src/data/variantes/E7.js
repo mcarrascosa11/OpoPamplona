@@ -29,4 +29,32 @@ export default [
     "c": 0,
     "exp": "DA DB-SUA/2, anejo B, tabla B.1 «Dimensiones de las cabinas de los ascensores»: con una puerta o dos enfrentadas, «90 x 120 cm (anchura x profundidad)»; con puertas adyacentes, «125 x 125 cm o bien 120 x 140 cm». La cabina de dos puertas enfrentadas de 100 × 115 cm tiene anchura de sobra, pero su profundidad, 115 cm, no llega a los 120 cm mínimos; por eso es la respuesta (a), aunque su anchura supere los 90 cm. La b), también con dos puertas enfrentadas, tiene justo la anchura mínima de 90 cm y una profundidad de 125 cm, mayor que la exigida. La c), con una sola puerta, tiene 95 cm de anchura y 130 cm de profundidad, por encima de los dos mínimos. La d), con puertas adyacentes, supera la medida de 125 × 125 cm (la otra admitida para ese caso es 120 × 140 cm). Cuando no sea posible instalar ascensores de estas dimensiones, «pueden diseñarse otros que no serían utilizables por usuarios de silla de ruedas pero sí por otras personas con movilidad reducida»."
   },
+  {
+    "id": "E7-F03",
+    "tema": "E7",
+    "variante_de": "E7-03",
+    "q": "Según la tabla 2 del Documento de Apoyo DA DB-SUA/2 «Adecuación efectiva de las condiciones de accesibilidad en edificios existentes», en las rampas de los itinerarios accesibles se admite una anchura libre de paso, en tramos rectos y entre pasamanos, de, como mínimo:",
+    "o": [
+      "0,80 m.",
+      "0,90 m.",
+      "1,00 m.",
+      "1,20 m."
+    ],
+    "c": 1,
+    "exp": "DA DB-SUA/2, tabla 2 (SUA 1-4.3.2): «Se admite una anchura libre de paso de 0,90 m como mínimo en tramos rectos y entre pasamanos» (b). Las otras medidas son de la misma tabla, pero de otros elementos: 0,80 m (a) es lo mínimo en los estrechamientos puntuales del itinerario, que pueden bajar de 1 m (c) pero no de esa cifra, y 1,20 m (d) es la medida admitida para las mesetas intermedias de las rampas y para los espacios de giro."
+  },
+  {
+    "id": "E7-F04",
+    "tema": "E7",
+    "variante_de": "E7-03",
+    "q": "Señale la respuesta INCORRECTA sobre las tolerancias que admite la tabla 2 del Documento de Apoyo DA DB-SUA/2 «Adecuación efectiva de las condiciones de accesibilidad en edificios existentes»:",
+    "o": [
+      "El itinerario accesible puede comunicar con una entrada que no sea la principal.",
+      "Los espacios para giro pueden tener al menos 1,20 m de diámetro, libre de obstáculos.",
+      "Los estrechamientos puntuales pueden medir menos de 1 m, pero no menos de 0,70 m.",
+      "Las mesetas intermedias de las rampas pueden medir al menos 1,20 m."
+    ],
+    "c": 2,
+    "exp": "DA DB-SUA/2, tabla 2 (itinerario accesible): «se admite que los estrechamientos puntuales tengan una anchura menor de 1 m pero no inferior a 0,80 m». La c) baja ese mínimo a 0,70 m, así que es la INCORRECTA. Las demás son tolerancias de la tabla: entrada que no sea principal (SUA 9-1.1.1) (a), giro de al menos 1,20 m de diámetro libre de obstáculos (b) y mesetas intermedias de al menos 1,20 m (SUA 1-4.3.3) (d)."
+  },
 ];

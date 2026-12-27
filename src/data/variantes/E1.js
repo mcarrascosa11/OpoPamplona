@@ -29,4 +29,32 @@ export default [
     "c": 1,
     "exp": "Ley 38/1999 (LOE), art. 17. Como la causa de los daños está individualizada, la responsabilidad del constructor es «personal e individualizada» (art. 17.2). Pero el art. 17.3, segundo párrafo, añade: «En todo caso, el promotor responderá solidariamente con los demás agentes intervinientes ante los posibles adquirentes de los daños materiales en el edificio ocasionados por vicios o defectos de construcción». Por eso responden el constructor y, solidariamente con él, el promotor (b), aunque este no tenga culpa. La d) rebaja esa responsabilidad a subsidiaria, cuando la ley la hace solidaria: los adquirentes pueden dirigirse directamente contra el promotor. La a) y la c) meten al director de obra, que responde por sus actos u omisiones propios y por los de las personas por las que deba responder (art. 17.2); el «en todo caso» del art. 17.3 se refiere solo al promotor, y la responsabilidad solidaria de todos los agentes del primer párrafo de ese apartado exige que no pueda individualizarse la causa de los daños o que, probada la concurrencia de culpas, no pueda precisarse el grado de intervención de cada agente."
   },
+  {
+    "id": "E1-F03",
+    "tema": "E1",
+    "variante_de": "E1-13",
+    "q": "Según el artículo 19.1.a) de la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, la garantía de un año por vicios o defectos de ejecución que afecten a elementos de terminación o acabado podrá sustituirse por la retención por el promotor, respecto del importe de la ejecución material de la obra, de un:",
+    "o": [
+      "3 por 100.",
+      "5 por 100.",
+      "10 por 100.",
+      "30 por 100."
+    ],
+    "c": 1,
+    "exp": "LOE, art. 19.1.a): el seguro o garantía de un año «podrá ser sustituido por la retención por el promotor de un 5 por 100 del importe de la ejecución material de la obra» (b). El 30 por 100 (d) es el capital mínimo asegurado de la garantía de tres años (19.5.b). El 3 y el 10 por 100 no figuran en el artículo."
+  },
+  {
+    "id": "E1-F04",
+    "tema": "E1",
+    "variante_de": "E1-13",
+    "q": "Conforme al artículo 19.9 de la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, salvo pacto en contrario, ¿cuál de los siguientes daños no queda excluido de las garantías que regula esa Ley?",
+    "o": [
+      "Los ocasionados a inmuebles contiguos o adyacentes al edificio.",
+      "Los causados a bienes muebles situados en el edificio.",
+      "Los originados por un incendio debido a defectos de sus instalaciones.",
+      "Los ocasionados por mal uso o falta de mantenimiento adecuado del edificio."
+    ],
+    "c": 2,
+    "exp": "LOE, art. 19.9.g): las garantías no cubren «Los daños que tengan su origen en un incendio o explosión, salvo por vicios o defectos de las instalaciones propias del edificio». Esa salvedad deja dentro de la cobertura los de la c). Las otras tres son exclusiones literales: inmuebles contiguos o adyacentes (a) (letra b), bienes muebles situados en el edificio (b) (letra c) y mal uso o falta de mantenimiento adecuado (d) (letra e)."
+  },
 ];
