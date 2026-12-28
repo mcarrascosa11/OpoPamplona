@@ -23,14 +23,19 @@ export const partir = (texto) => texto.split(/(\{\{.*?\}\})/).filter(Boolean)
   });
 
 // Las reglas de los repasos llevan en mayúsculas y con cifras lo que hay que recordar: eso es lo que se tapa.
-const SIGLAS = new Set("VPO BON PGM CTE DB SI SUA HS HE HR SE POT AEP LF DF LOE NUG BIC IPC IEE UE PSIS SNU PEAU PEM COT ABC DE BIE RITE RDL ETN PN".split(" "));
+// Lo que va en mayúsculas justo antes de dos puntos («RETRACTO:», «PÚBLICOS:») es la etiqueta que dice de qué
+// se habla y se deja a la vista, salvo que sea el dato de una frase («solo de PRESERVACIÓN: …»).
+const SIGLAS = new Set("VPO BON PGM CTE DB SI SUA HS HE HR SE POT AEP LF DF LOE NUG BIC IPC IEE UE PSIS SNU PEAU PEM COT ABC DE BIE RITE RDL ETN PN MDT VT VP TAN CCAA VEI LEIG".split(" "));
 const DATO = /(?<![\p{L}\d.,/])(\p{Lu}{2,}(?:\s+(?:(?:Y|O|DE|LA|EL|DEL|EN|NI|SIN|CON|SU)\s+)*\p{Lu}{2,})*|\d[\d.,]*(?:\s?(?:%|m²|m|cm|€|kPa)|\s(?:años?|meses|mes|días|plazas?|viviendas?|personas|dormitorios|veces|piezas))?)(?![\p{L}\d/²]|\.\d|\.º|\.ª)/gu;
-const ES_CITA = /(?:\b[Aa]rts?\.(?:\s?\d[\d.]*,?)*(?:\s[ya])?|n\.º|\bapdo\.?|\btabla|\bletras?|\banexo|\bsubárea|\bPN|\bLF|\bDF|\bLey|\bSI|\bdel|\()\s*$/;
+const ES_CITA = /(?:\b[Aa]rts?\.(?:\s?\d[\d.]*,?)*(?:\s[ya])?|n\.º|\bapdo\.?|\btabla|\bletras?|\banexo|\bsubárea|\bPN|\bPOT|\bmapa|\bLF|\bDF|\bLey|\bSI|\bdel|\()\s*$/;
+const ES_DATO_EN_FRASE = /(?:\bque sea|\bsolo de|\ben)\s+$/i;
+const esEtiqueta = (t, antes, despues) => !/\d/.test(t) && /^(?:\s*\([^)]*\))?:/.test(despues) && !ES_DATO_EN_FRASE.test(antes);
 export const taparRegla = (texto) => {
   const out = []; let i = 0;
   for (const m of texto.matchAll(DATO)) {
     const antes = texto.slice(0, m.index); const t = m[1].replace(/[.,]$/, "");
     if (/^\p{Lu}/u.test(t) ? t.split(/\s+/).every((w) => SIGLAS.has(w)) : ES_CITA.test(antes) && !/[%m€\s]/.test(t)) continue;
+    if (esEtiqueta(t, antes, texto.slice(m.index + t.length))) continue;
     const entre = texto.slice(i, m.index), ultimo = out[out.length - 1];
     if (ultimo?.hueco && /^\s*$/.test(entre)) ultimo.t += entre + t; // «2» «MESES» van en el mismo hueco
     else { if (entre) out.push({ t: entre, hueco: false }); out.push({ t, hueco: true }); }

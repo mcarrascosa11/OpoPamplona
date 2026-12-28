@@ -17,14 +17,15 @@ function RepasoRapido({ codigo }) {
   if (!rep) return null;
   return (
     <Ficha codigo={`${codigo} · REPASO DE 15 MINUTOS`} titulo="Lo que más fallas y más cae">
-      <p style={pSmall}>{rep.reglas.length} reglas, cada una con la trampa que ponen los exámenes, y {rep.tablas.length === 1 ? "una tabla" : `${rep.tablas.length} tablas`}. Los datos van tapados: di cada uno de memoria y toca la regla para comprobarlo. El resumen completo sigue debajo.</p>
+      <p style={pSmall}>{rep.reglas.length} reglas, cada una con la trampa que ponen los exámenes, y {rep.tablas.length === 1 ? "una tabla" : `${rep.tablas.length} tablas`}. El título dice de qué va cada una y los datos van tapados: di cada uno de memoria y toca la regla para comprobarlo. El resumen completo sigue debajo.</p>
       <Chip on={todo} onClick={() => { setTodo((v) => !v); setVistas(new Set()); }}>{todo ? "Volver a tapar" : "Destapar todo"}</Chip>
       <ol style={{ listStyle: "none", padding: 0, margin: "12px 0 0" }}>
         {rep.reglas.map((x, i) => {
           const abierta = todo || vistas.has(i);
           return (
             <li key={i} onClick={() => !abierta && setVistas((v) => new Set(v).add(i))} style={{ padding: "11px 0", borderTop: `1px solid ${C.hair}`, cursor: abierta ? "default" : "pointer" }}>
-              <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, letterSpacing: 0.5, color: C.red, marginBottom: 4 }}>{i + 1} · {x.art}</div>
+              <h3 style={{ fontFamily: SANS, fontSize: 15.5, fontWeight: 800, lineHeight: 1.35, color: C.ink, margin: 0 }}><span style={{ color: C.red }}>{i + 1}.</span> {x.titulo}</h3>
+              <div style={{ fontFamily: MONO, fontSize: 10.5, color: C.ink2, margin: "2px 0 6px" }}>{x.art}</div>
               <div style={{ fontFamily: SANS, fontSize: 14.5, lineHeight: 1.7, color: C.ink }}><Tapado trozos={taparRegla(x.regla)} abierto={abierta} /></div>
               {abierta && x.trampa && (
                 <div style={{ fontFamily: SANS, fontSize: 13, lineHeight: 1.5, color: C.ink2, marginTop: 6, paddingLeft: 10, borderLeft: `2px solid ${C.amber}` }}>

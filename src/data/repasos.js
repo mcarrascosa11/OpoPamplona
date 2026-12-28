@@ -8,7 +8,12 @@
      export default {
        tema: "E29",
        actualizado: "AAAA-MM-DD",
-       reglas: [ { art, regla, trampa }, ... ],      // 12–15
+       reglas: [ { titulo, art, regla, trampa }, ... ], // 12–15
+         titulo: de qué va, en palabras de la calle («Plazo para
+         recibir la obra»), sin dar el dato ni citar el artículo.
+         regla: en MAYÚSCULAS y con cifras solo lo que hay que
+         recordar (se tapa); el contexto va en minúsculas o como
+         etiqueta con dos puntos («RETRACTO: …»), que no se tapa.
        tablas: [ { titulo, columnas, filas } ],       // 1–3
      };
    Cada dato está comprobado en el texto del tema (temas/), vigente
