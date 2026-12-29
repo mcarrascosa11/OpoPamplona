@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { temaTitulo } from "../data/temas.js";
 import { UNIDAD, empezada } from "../lib/nucleo.js";
-import { TARJETAS, partir, elegirTarjetas, tarjetasDeTema, temasConTarjetas, flojosDeSesion, anotarTarjetas } from "../lib/tarjetas.js";
+import { TARJETAS, partir, numDatos, frasesFalladas, elegirTarjetas, tarjetasDeTema, temasConTarjetas, flojosDeSesion, anotarTarjetas } from "../lib/tarjetas.js";
 import { isoLocal } from "../lib/plan.js";
 import { C, MONO, SANS, PREGUNTA_POR_ID, recortarDiario, shuffle, Ficha, Chip, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
 
@@ -112,8 +112,9 @@ function Carta({ clave, quedan, total, sabidos, anotarDato, contestar, dejar }) 
    Con planFecha, al terminar queda hecho el paso 3 de ese día. */
 export function Tarjetas({ state, persist, preset, clearPreset }) {
   const hoyIso = isoLocal(new Date());
-  // respuestas: si se supo a la primera; sabidos: huecos ya acertados de cada tarjeta; anotadas: las ya guardadas en el progreso.
-  const nueva = (claves, titulo, planFecha = null) => ({ dia: hoyIso, claves: [...claves].sort(), cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, sabidos: {}, anotadas: [], vuelta: 0 });
+  // respuestas: si se supo a la primera; sabidos: huecos ya acertados de cada tarjeta; primeros: cómo salió cada hueco
+  // la primera vez que se preguntó (true o false); anotadas: las ya guardadas en el progreso.
+  const nueva = (claves, titulo, planFecha = null) => ({ dia: hoyIso, claves: [...claves].sort(), cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, sabidos: {}, primeros: {}, anotadas: [], vuelta: 0 });
   const mismas = (r, claves) => !!r && r.claves.join() === [...claves].sort().join();
   const [ronda, setRondaSolo] = useState(() => {
     if (!preset?.claves?.length) return null;
@@ -136,21 +137,28 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
       let next = anotarTarjetas(state, Object.fromEntries(Object.entries(r.respuestas).filter(([k]) => !r.anotadas.includes(k))));
       if (r.planFecha && !r.cola.length) next = { ...next, diario: recortarDiario({ ...(state.diario || {}), [r.planFecha]: { ...((state.diario || {})[r.planFecha] || {}), tarjetas: true } }) };
       persist(next);
-      setResumen({ titulo: r.titulo, aMedias: !!r.cola.length, n, sabidas: Object.values(r.respuestas).filter(Boolean).length, no: Object.keys(r.respuestas).filter((k) => !r.respuestas[k]) });
+      const primeros = r.primeros || {}, datos = Object.values(primeros).flatMap((x) => Object.values(x));
+      setResumen({
+        aMedias: !!r.cola.length, n, sabidas: Object.values(r.respuestas).filter(Boolean).length,
+        datos: datos.length, bien: datos.filter(Boolean).length,
+        no: Object.keys(r.respuestas).filter((k) => !r.respuestas[k]).map((k) => ({ k, mal: Object.values(primeros[k] || {}).filter((x) => !x).length, de: numDatos(k), frases: frasesFalladas(k, (i) => primeros[k]?.[i] === false) })),
+      });
     }
     guardarRonda(r.cola.length ? { ...r, anotadas: Object.keys(r.respuestas) } : null);
     setRondaSolo(null); window.scrollTo({ top: 0 });
   };
   // Cada dato se guarda en cuanto se contesta: el acertado ya no se vuelve a pedir en la ronda.
   const anotarDato = (n, ok) => {
-    const k = ronda.cola[0];
-    setRonda(ok ? { ...ronda, sabidos: { ...ronda.sabidos, [k]: [...(ronda.sabidos[k] || []), n] } }
-      : { ...ronda, respuestas: { ...ronda.respuestas, [k]: false } });
+    const k = ronda.cola[0], antes = ronda.primeros?.[k] || {};
+    const r = { ...ronda, primeros: { ...ronda.primeros, [k]: n in antes ? antes : { ...antes, [n]: ok } } };
+    setRonda(ok ? { ...r, sabidos: { ...r.sabidos, [k]: [...(r.sabidos[k] || []), n] } } : { ...r, respuestas: { ...r.respuestas, [k]: false } });
   };
   // La que no se sabe vuelve al final de la ronda hasta decirla bien; solo cuenta la primera respuesta.
   const contestar = (sabia) => {
     const [k, ...resto] = ronda.cola;
-    const r = { ...ronda, cola: sabia ? resto : [...resto, k], vuelta: ronda.vuelta + 1, respuestas: k in ronda.respuestas ? ronda.respuestas : { ...ronda.respuestas, [k]: sabia } };
+    // Dicha entera de memoria a la primera: cuentan todos sus datos. Si no se sabía, no se sabe cuáles fallaron.
+    const primeros = sabia && !(k in ronda.respuestas) ? { ...ronda.primeros, [k]: { ...Object.fromEntries(Array.from({ length: numDatos(k) }, (_, i) => [i, true])), ...ronda.primeros?.[k] } } : ronda.primeros;
+    const r = { ...ronda, primeros, cola: sabia ? resto : [...resto, k], vuelta: ronda.vuelta + 1, respuestas: k in ronda.respuestas ? ronda.respuestas : { ...ronda.respuestas, [k]: sabia } };
     if (r.cola.length) setRonda(r); else cerrar(r);
   };
 
@@ -163,11 +171,16 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
   return (
     <div>
       {resumen && (
-        <Ficha codigo={resumen.aMedias ? "TARJETAS · A MEDIAS" : "TARJETAS · HECHO"} titulo={`${resumen.sabidas} de ${resumen.n} a la primera`}>
+        <Ficha codigo={resumen.aMedias ? "TARJETAS · A MEDIAS" : "TARJETAS · HECHO"} titulo={resumen.datos && resumen.no.every((x) => x.mal) ? `${resumen.bien} de ${resumen.datos} datos a la primera` : `${resumen.sabidas} de ${resumen.n} tarjetas a la primera`}>
           {resumen.no.length > 0 ? (
             <>
-              <p style={pSmall}>Estas no las sabías. Te saldrán en la próxima sesión, con pregunta:</p>
-              {resumen.no.map((k) => <p key={k} style={{ ...pSmall, color: C.ink }}><b>{UNIDAD.get(k).titulo}</b> · {UNIDAD.get(k).norma}</p>)}
+              <p style={pSmall}>{resumen.sabidas ? `${resumen.sabidas === 1 ? "1 tarjeta entera" : `${resumen.sabidas} tarjetas enteras`} de ${resumen.n}. ` : ""}Esto es lo que has fallado. Vuelve en la próxima sesión, con pregunta:</p>
+              {resumen.no.map(({ k, mal, de, frases }) => (
+                <div key={k} style={{ padding: "9px 0", borderTop: `1px solid ${C.hair}` }}>
+                  <p style={{ ...pSmall, color: C.ink, margin: 0 }}><b>{UNIDAD.get(k).titulo}</b>{mal > 0 && <> <span style={{ color: C.ink2, whiteSpace: "nowrap" }}>· {mal === 1 ? "1 fallo" : `${mal} fallos`} en {de} datos</span></>}</p>
+                  {frases.map((f, i) => <p key={i} style={{ ...pSmall, margin: "4px 0 0", lineHeight: 1.6 }}>{f.map((x, j) => (x.mal ? <b key={j} style={{ color: C.ok }}>{x.t}</b> : <React.Fragment key={j}>{x.t}</React.Fragment>))}</p>)}
+                </div>
+              ))}
             </>
           ) : <p style={{ ...pSmall, margin: 0 }}>Todas a la primera.</p>}
         </Ficha>

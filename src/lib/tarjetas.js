@@ -22,6 +22,24 @@ export const partir = (texto) => texto.split(/(\{\{.*?\}\})/).filter(Boolean)
     return { t: opciones[0], hueco: true, opciones };
   });
 
+// Cuántos huecos tiene una tarjeta. Se numeran en el orden en que salen, frase a frase.
+export const numDatos = (clave) => (TARJETAS[clave] || []).flatMap(partir).filter((x) => x.hueco).length;
+// Las frases de una tarjeta en las que se falló algún hueco (fallado: número → sí o no), en trozos con el dato
+// fallado marcado y sin lo que queda lejos por delante y por detrás.
+const CERCA = 60;
+const delante = (t) => (t.length > CERCA ? `…${t.slice(-CERCA).replace(/^\S*\s/, "")}` : t);
+const detras = (t) => (t.length > CERCA ? `${t.slice(0, CERCA).replace(/\s\S*$/, "")}…` : t);
+export const frasesFalladas = (clave, fallado) => {
+  let n = -1;
+  return (TARJETAS[clave] || []).flatMap((frase) => {
+    const trozos = partir(frase).map((x) => ({ t: x.t, mal: x.hueco && fallado((n += 1)) }));
+    const a = trozos.findIndex((x) => x.mal), z = trozos.map((x) => x.mal).lastIndexOf(true);
+    if (a < 0) return [];
+    const junto = (l) => l.map((x) => x.t).join("");
+    return [[{ t: delante(junto(trozos.slice(0, a))) }, ...trozos.slice(a, z + 1), { t: detras(junto(trozos.slice(z + 1))) }]];
+  });
+};
+
 // Las reglas de los repasos llevan en mayúsculas y con cifras lo que hay que recordar: eso es lo que se tapa.
 // Lo que va en mayúsculas justo antes de dos puntos («RETRACTO:», «PÚBLICOS:») es la etiqueta que dice de qué
 // se habla y se deja a la vista, salvo que sea el dato de una frase («solo de PRESERVACIÓN: …»).
