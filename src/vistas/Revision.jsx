@@ -2,29 +2,43 @@ import React, { useState } from "react";
 import { temaTitulo } from "../data/temas.js";
 import { NIVELES_SEGURIDAD } from "../lib/repaso.js";
 import { UNIDAD, unidadDe } from "../lib/nucleo.js";
-import { C, MONO, SANS, Chip, p, pSmall, ctaGhost } from "../base.jsx";
+import { C, MONO, SANS, Chip, Label, p, pSmall, ctaGhost } from "../base.jsx";
 
 /* ---------- REVISIÓN DE UNA TANDA ----------
    items: [{ q, elegida (índice original o null), conf ("seguro" | "dudo" | "ciegas" | null) }].
    Se usa al acabar una tanda y para ver tandas antiguas desde Progreso. */
 export function RevisionTanda({ items, state, persist }) {
-  const [filtro, setFiltro] = useState("todas");
+  const [filtro, setFiltro] = useState("todas"); // cómo salió: clave de SALIO
+  const [nivel, setNivel] = useState(null); // lo seguro que ibas: id de NIVELES_SEGURIDAD o null
   const res = items.map((it, i) => {
     const blank = it.elegida === null || it.elegida === undefined;
     return { ...it, i, blank, ok: !blank && it.elegida === it.q.c };
   });
-  const f = res.filter((x) => !x.ok && !x.blank).length, b = res.filter((x) => x.blank).length;
-  const seguroMal = res.filter((x) => !x.ok && !x.blank && x.conf === "seguro").length;
-  const visibles = res.filter((x) => (filtro === "fallos" ? !x.ok && !x.blank : filtro === "blancos" ? x.blank : filtro === "seguroMal" ? !x.ok && !x.blank && x.conf === "seguro" : true));
+  // Dos filtros que se combinan: cómo salió y lo seguro que ibas. Los números de cada fila cuentan con el otro puesto.
+  const SALIO = { todas: () => true, aciertos: (x) => x.ok, fallos: (x) => !x.ok && !x.blank, blancos: (x) => x.blank };
+  const conNivel = (n) => res.filter((x) => !n || (!x.blank && x.conf === n));
+  const cuantas = (salio, n) => conNivel(n).filter(SALIO[salio]).length;
+  const visibles = conNivel(nivel).filter(SALIO[filtro]);
+  const niveles = NIVELES_SEGURIDAD.map((n) => ({ ...n, ok: cuantas("aciertos", n.id), mal: cuantas("fallos", n.id) })).filter((n) => n.ok + n.mal);
+  const elegirNivel = (n) => { const nuevo = nivel === n ? null : n; setNivel(nuevo); if (!cuantas(filtro, nuevo)) setFiltro("todas"); };
   const nombre = (c) => (NIVELES_SEGURIDAD.find((n) => n.id === c) || {}).nombre;
   return (
     <>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-        <Chip on={filtro === "todas"} onClick={() => setFiltro("todas")}>Todas ({res.length})</Chip>
-        <Chip on={filtro === "fallos"} onClick={() => setFiltro("fallos")} disabled={!f}>Solo fallos ({f})</Chip>
-        <Chip on={filtro === "blancos"} onClick={() => setFiltro("blancos")} disabled={!b}>Solo en blanco ({b})</Chip>
-        {seguroMal > 0 && <Chip on={filtro === "seguroMal"} onClick={() => setFiltro("seguroMal")}>Falladas yendo seguro ({seguroMal})</Chip>}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: niveles.length ? 12 : 18 }}>
+        {[["todas", "Todas"], ["aciertos", "Aciertos"], ["fallos", "Fallos"], ["blancos", "En blanco"]].map(([k, t]) => (
+          <Chip key={k} on={filtro === k} onClick={() => setFiltro(k)} disabled={!cuantas(k, nivel)}>{t} ({cuantas(k, nivel)})</Chip>
+        ))}
       </div>
+      {niveles.length > 0 && (
+        <div style={{ marginBottom: 18 }}>
+          <Label>Según lo seguro que ibas</Label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {niveles.map((n) => (
+              <Chip key={n.id} on={nivel === n.id} onClick={() => elegirNivel(n.id)}>{n.nombre} · {n.ok}✓ {n.mal}✗ · {Math.round((n.ok / (n.ok + n.mal)) * 100)} %</Chip>
+            ))}
+          </div>
+        </div>
+      )}
       {visibles.map((x) => {
         const { q, i } = x;
         const acc = x.ok ? C.ok : x.blank ? C.ink2 : C.red;
