@@ -125,6 +125,18 @@ export default {
     memorizacion: {
       tablas: [
         {
+          titulo: "Pendiente máxima de las rampas: qué norma manda en cada sitio",
+          columnas: ["Dónde", "Pendiente máxima", "Norma"],
+          filas: [
+            ["CALLE: rampa del itinerario peatonal accesible", "10 % hasta 3 m; 8 % hasta 9 m", "Orden TMA/851/2021, art. 14"],
+            ["CALLE: vado peatonal", "10 % hasta 2 m; 8 % hasta 3 m", "Orden TMA/851/2021, art. 20"],
+            ["EDIFICIO NUEVO: itinerario accesible", "10 % si L < 3 m; 8 % si L < 6 m; 6 % en el resto", "DB SUA, SUA 1, 4.3.1.a"],
+            ["EDIFICIO NUEVO: rampa fuera del itinerario accesible", "12 %", "DB SUA, SUA 1, 4.3.1"],
+            ["EDIFICIO EXISTENTE: itinerario accesible (tolerancia)", "12 % hasta 3 m; 10 % hasta 10 m; 8 % hasta 15 m; 6 % sin límite", "DA DB-SUA/2, tabla 2"]
+          ],
+          nota: "En rampas, el 12 % solo vale en edificios: en los existentes como tolerancia y en los nuevos si la rampa no es del itinerario accesible. En la calle, una rampa nunca pasa del 10 %; el 12 % de la Orden TMA es el de los andenes móviles (art. 17) y el del plano de encuentro con la isleta elevada (art. 22)."
+        },
+        {
           titulo: "Rampas de itinerarios accesibles: DB SUA frente a tolerancia del DA (tabla 2)",
           columnas: ["Parámetro", "DB SUA (tabla 1 del DA)", "Tolerancia admisible (tabla 2)"],
           filas: [
