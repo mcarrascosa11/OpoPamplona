@@ -9,7 +9,7 @@ import { sesionesPendientes, isoLocal, fechaDeIso, planDelDia } from "../lib/pla
 import { versionDe } from "../data/reescritas.js";
 import { esPreguntaActiva, REALES_ACTIVAS, PREGUNTAS_ACTIVAS, TODAS_ACTIVAS, ACTIVA_POR_ID, DEPENDE_ORDEN, PREGUNTA_POR_ID, realesDeExamen, C, MONO, SANS, TITULO_SIMULACRO_PAMPLONA, shuffle, ordenOpciones, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, seleccionarAdaptativas, fmtTime, CLAVE_TANDA, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost, selectStyle } from "../base.jsx";
 import { planDeSesion, textoPlan } from "./Inicio.jsx";
-import { flojosDe } from "./Tarjetas.jsx";
+import { flojosDe, conAlgoQuePreguntar } from "./Tarjetas.jsx";
 import { RevisionTanda, Explicacion, ApuntarRegla } from "./Revision.jsx";
 import { seleccionHoy, seleccionRefuerzo, seleccionPamplona } from "../seleccion.js";
 
@@ -768,7 +768,7 @@ next.sesiones = [
     const aprobado = sobre30 >= 15;
     // La tanda ya está guardada: de ella salen las tarjetas de lo fallado o dudado.
     const ultimaSesion = (state.sesiones || [])[(state.sesiones || []).length - 1] || {};
-    const flojos = flojosDe(ultimaSesion);
+    const flojos = conAlgoQuePreguntar(flojosDe(ultimaSesion), state);
     // Lo que habrían dado de media los blancos contestados a ciegas, con tu propio acierto a ciegas.
     const ciegas = (state.confianza || {}).ciegas || { aciertos: 0, fallos: 0 };
     const nCiegas = ciegas.aciertos + ciegas.fallos, pCiegas = nCiegas ? ciegas.aciertos / nCiegas : 0;
