@@ -92,12 +92,15 @@ export const taparRegla = (texto) => {
   return out;
 };
 
-// Artículos que se fallaron, se dejaron en blanco o se dudaron en una tanda guardada.
-export function flojosDeSesion(sesion, porId) {
+// Artículos que se fallaron, se dejaron en blanco o se dudaron en una tanda guardada. Los acertados con duda no
+// repiten tarjeta si ya se hizo en los RECIENTE días anteriores a la tanda.
+const RECIENTE = 3 * DIA;
+export function flojosDeSesion(sesion, porId, tarjetas = {}) {
   const claves = new Set();
+  const reciente = (k) => { const hace = sesion.fecha - (tarjetas[k]?.ultima || 0); return hace > 0 && hace < RECIENTE; };
   for (const d of sesion?.detalle || []) {
     const q = versionDe(porId.get(d.id), sesion.fecha); const k = unidadDe(q);
-    if (k && (d.r !== q.c || d.s === "dudo" || d.s === "ciegas")) claves.add(k);
+    if (k && (d.r !== q.c || d.s === "ciegas" || (d.s === "dudo" && !reciente(k)))) claves.add(k);
   }
   return [...claves];
 }

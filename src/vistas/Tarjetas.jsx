@@ -17,10 +17,10 @@ export function Tapado({ trozos, abierto, sabidos = null }) {
 
 // Lo que quedó flojo en una tanda (fallado, en blanco o con duda): como mucho, los 20 artículos que más caen.
 const MAX_FLOJAS = 20;
-export const flojosDe = (sesion) => flojosDeSesion(sesion, PREGUNTA_POR_ID).sort((a, b) => UNIDAD.get(b).valor - UNIDAD.get(a).valor).slice(0, MAX_FLOJAS);
+export const flojosDe = (sesion, state) => flojosDeSesion(sesion, PREGUNTA_POR_ID, state.tarjetas).sort((a, b) => UNIDAD.get(b).valor - UNIDAD.get(a).valor).slice(0, MAX_FLOJAS);
 // Las que ya te sabes enteras no se repiten.
 export const conAlgoQuePreguntar = (claves, state) => claves.filter((k) => quedaAlgo(k, state.tarjetas?.[k]));
-export const flojosDelDia = (state, iso) => conAlgoQuePreguntar(flojosDe([...(state.sesiones || [])].reverse().find((x) => x.plan === iso && x.detalle)), state);
+export const flojosDelDia = (state, iso) => conAlgoQuePreguntar(flojosDe([...(state.sesiones || [])].reverse().find((x) => x.plan === iso && x.detalle), state), state);
 
 const RAPIDAS = 10;
 
