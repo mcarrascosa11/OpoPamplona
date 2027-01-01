@@ -235,7 +235,13 @@ const iniciar = () => {
     window.scrollTo({ top: Math.max(0, arriba) });
   }, [idx, fase]);
 
+  const terminando = useRef(false); // sin conexión, guardar tarda: un segundo toque guardaba la tanda dos veces
   const finalizar = async (ansParam) => {
+    if (terminando.current) return;
+    terminando.current = true;
+    try { await corregirYGuardar(ansParam); } finally { terminando.current = false; }
+  };
+  const corregirYGuardar = async (ansParam) => {
     const respDadas = ansParam || answers;
     const rs = corregir(respDadas);
     const next = { ...state, temas: { ...state.temas }, falladas: [...state.falladas], preguntas: { ...(state.preguntas || {}) } };
@@ -768,7 +774,7 @@ next.sesiones = [
     const aprobado = sobre30 >= 15;
     // La tanda ya está guardada: de ella salen las tarjetas de lo fallado o dudado.
     const ultimaSesion = (state.sesiones || [])[(state.sesiones || []).length - 1] || {};
-    const flojos = conAlgoQuePreguntar(flojosDe(ultimaSesion), state);
+    const flojos = conAlgoQuePreguntar(flojosDe(ultimaSesion, state), state);
     // Lo que habrían dado de media los blancos contestados a ciegas, con tu propio acierto a ciegas.
     const ciegas = (state.confianza || {}).ciegas || { aciertos: 0, fallos: 0 };
     const nCiegas = ciegas.aciertos + ciegas.fallos, pCiegas = nCiegas ? ciegas.aciertos / nCiegas : 0;
