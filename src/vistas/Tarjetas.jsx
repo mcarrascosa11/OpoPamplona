@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { temaTitulo } from "../data/temas.js";
 import { UNIDAD, empezada } from "../lib/nucleo.js";
-import { TARJETAS, partir, numDatos, frasesFalladas, elegirTarjetas, tarjetasDeTema, temasConTarjetas, flojosDeSesion, anotarTarjetas } from "../lib/tarjetas.js";
+import { TARJETAS, SABIDO, partir, numDatos, frasesFalladas, datosTarjeta, datosPuestos, quedaAlgo, datosSabidos, elegirTarjetas, tarjetasDeTema, temasConTarjetas, flojosDeSesion, anotarTarjetas } from "../lib/tarjetas.js";
 import { isoLocal } from "../lib/plan.js";
 import { C, MONO, SANS, PREGUNTA_POR_ID, recortarDiario, shuffle, Ficha, Chip, Label, p, pSmall, ctaPrimary, ctaGhost } from "../base.jsx";
 
@@ -18,7 +18,9 @@ export function Tapado({ trozos, abierto, sabidos = null }) {
 // Lo que quedó flojo en una tanda (fallado, en blanco o con duda): como mucho, los 20 artículos que más caen.
 const MAX_FLOJAS = 20;
 export const flojosDe = (sesion) => flojosDeSesion(sesion, PREGUNTA_POR_ID).sort((a, b) => UNIDAD.get(b).valor - UNIDAD.get(a).valor).slice(0, MAX_FLOJAS);
-export const flojosDelDia = (state, iso) => flojosDe([...(state.sesiones || [])].reverse().find((x) => x.plan === iso && x.detalle));
+// Las que ya te sabes enteras no se repiten.
+export const conAlgoQuePreguntar = (claves, state) => claves.filter((k) => quedaAlgo(k, state.tarjetas?.[k]));
+export const flojosDelDia = (state, iso) => conAlgoQuePreguntar(flojosDe([...(state.sesiones || [])].reverse().find((x) => x.plan === iso && x.detalle)), state);
 
 const RAPIDAS = 10;
 
@@ -113,9 +115,17 @@ function Carta({ clave, quedan, total, sabidos, anotarDato, contestar, dejar }) 
 export function Tarjetas({ state, persist, preset, clearPreset }) {
   const hoyIso = isoLocal(new Date());
   // respuestas: si se supo a la primera; sabidos: huecos ya acertados de cada tarjeta; primeros: cómo salió cada hueco
-  // la primera vez que se preguntó (true o false); anotadas: las ya guardadas en el progreso.
-  const nueva = (claves, titulo, planFecha = null) => ({ dia: hoyIso, claves: [...claves].sort(), cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, sabidos: {}, primeros: {}, anotadas: [], vuelta: 0 });
-  const mismas = (r, claves) => !!r && r.claves.join() === [...claves].sort().join();
+  // la primera vez que se preguntó (true o false); puestos: huecos que ya se sabían y no se preguntan; antes: cómo iba cada
+  // dato al empezar (lib/tarjetas.js); anotadas: las ya guardadas en el progreso. todo: preguntar también lo sabido.
+  const nueva = (claves, titulo, planFecha = null, todo = false) => {
+    const puestos = Object.fromEntries(claves.map((k) => [k, todo ? [] : datosPuestos(k, state.tarjetas?.[k])]));
+    return {
+      dia: hoyIso, claves: [...claves].sort(), cola: [...claves], total: claves.length, titulo, planFecha, respuestas: {}, primeros: {}, anotadas: [], vuelta: 0,
+      puestos, sabidos: puestos, antes: Object.fromEntries(claves.map((k) => [k, datosTarjeta(k, state.tarjetas?.[k])])),
+    };
+  };
+  // ¿La ronda a medias es la de estas tarjetas? Puede tener más: las que ya se han sabido en ella dejan de estar flojas.
+  const mismas = (r, claves) => !!r && claves.every((k) => r.claves.includes(k)) && (r.claves.length === claves.length || r.planFecha === hoyIso);
   const [ronda, setRondaSolo] = useState(() => {
     if (!preset?.claves?.length) return null;
     const aMedias = leerRonda();
@@ -134,14 +144,16 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
   const cerrar = (r) => {
     const n = Object.keys(r.respuestas).length;
     if (n) {
-      let next = anotarTarjetas(state, Object.fromEntries(Object.entries(r.respuestas).filter(([k]) => !r.anotadas.includes(k))));
+      let next = anotarTarjetas(state, Object.fromEntries(Object.entries(r.respuestas).filter(([k]) => !r.anotadas.includes(k))),
+        Object.fromEntries(Object.keys(r.respuestas).filter((k) => r.antes?.[k]).map((k) => [k, { antes: r.antes[k], primeros: r.primeros?.[k] }])));
       if (r.planFecha && !r.cola.length) next = { ...next, diario: recortarDiario({ ...(state.diario || {}), [r.planFecha]: { ...((state.diario || {})[r.planFecha] || {}), tarjetas: true } }) };
       persist(next);
       const primeros = r.primeros || {}, datos = Object.values(primeros).flatMap((x) => Object.values(x));
+      const fijados = Object.entries(r.antes || {}).reduce((s, [k, x]) => s + datosTarjeta(k, next.tarjetas[k]).d.filter((v, i) => v > x.d[i] && v >= SABIDO).length, 0);
       setResumen({
-        aMedias: !!r.cola.length, n, sabidas: Object.values(r.respuestas).filter(Boolean).length,
+        aMedias: !!r.cola.length, n, fijados, sabidas: Object.values(r.respuestas).filter(Boolean).length,
         datos: datos.length, bien: datos.filter(Boolean).length,
-        no: Object.keys(r.respuestas).filter((k) => !r.respuestas[k]).map((k) => ({ k, mal: Object.values(primeros[k] || {}).filter((x) => !x).length, de: numDatos(k), frases: frasesFalladas(k, (i) => primeros[k]?.[i] === false) })),
+        no: Object.keys(r.respuestas).filter((k) => !r.respuestas[k]).map((k) => ({ k, mal: Object.values(primeros[k] || {}).filter((x) => !x).length, de: numDatos(k) - (r.puestos?.[k]?.length || 0), frases: frasesFalladas(k, (i) => primeros[k]?.[i] === false) })),
       });
     }
     guardarRonda(r.cola.length ? { ...r, anotadas: Object.keys(r.respuestas) } : null);
@@ -157,7 +169,7 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
   const contestar = (sabia) => {
     const [k, ...resto] = ronda.cola;
     // Dicha entera de memoria a la primera: cuentan todos sus datos. Si no se sabía, no se sabe cuáles fallaron.
-    const primeros = sabia && !(k in ronda.respuestas) ? { ...ronda.primeros, [k]: { ...Object.fromEntries(Array.from({ length: numDatos(k) }, (_, i) => [i, true])), ...ronda.primeros?.[k] } } : ronda.primeros;
+    const primeros = sabia && !(k in ronda.respuestas) ? { ...ronda.primeros, [k]: { ...Object.fromEntries(Array.from({ length: numDatos(k) }, (_, i) => [i, true]).filter(([i]) => !ronda.puestos?.[k]?.includes(i))), ...ronda.primeros?.[k] } } : ronda.primeros;
     const r = { ...ronda, primeros, cola: sabia ? resto : [...resto, k], vuelta: ronda.vuelta + 1, respuestas: k in ronda.respuestas ? ronda.respuestas : { ...ronda.respuestas, [k]: sabia } };
     if (r.cola.length) setRonda(r); else cerrar(r);
   };
@@ -167,11 +179,12 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
   }
 
   const temas = temasConTarjetas();
-  const aMedias = leerRonda();
+  const aMedias = leerRonda(), sabidos = datosSabidos(state.tarjetas);
   return (
     <div>
       {resumen && (
         <Ficha codigo={resumen.aMedias ? "TARJETAS · A MEDIAS" : "TARJETAS · HECHO"} titulo={resumen.datos && resumen.no.every((x) => x.mal) ? `${resumen.bien} de ${resumen.datos} datos a la primera` : `${resumen.sabidas} de ${resumen.n} tarjetas a la primera`}>
+          {resumen.fijados > 0 && <p style={{ ...p, color: C.ok, fontWeight: 600 }}>{resumen.fijados === 1 ? "1 dato más que ya te sabes: desde ahora sale puesto." : `${resumen.fijados} datos más que ya te sabes: desde ahora salen puestos.`}</p>}
           {resumen.no.length > 0 ? (
             <>
               <p style={pSmall}>{resumen.sabidas ? `${resumen.sabidas === 1 ? "1 tarjeta entera" : `${resumen.sabidas} tarjetas enteras`} de ${resumen.n}. ` : ""}Esto es lo que has fallado. Vuelve en la próxima sesión, con pregunta:</p>
@@ -187,6 +200,7 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
       )}
       <Ficha codigo="TARJETAS" titulo="El dato que falta">
         <p style={p}>Cada tarjeta es un artículo del núcleo sin sus datos clave: los mismos que el tribunal cambia para hacer las opciones falsas. En cada hueco eliges entre tres; cuando te salgan solas, prueba a decirlas de memoria (se cambia en la propia tarjeta).</p>
+        <p style={pSmall}>Un dato acertado a la primera dos días distintos ya no se te pregunta: sale puesto, y se repasa a las dos semanas. {sabidos > 0 && <b style={{ color: C.ink }}>{sabidos === 1 ? "Ya llevas 1 dato aprendido." : `Ya llevas ${sabidos} datos aprendidos.`}</b>}</p>
         <div style={{ display: "grid", gap: 8 }}>
           {aMedias && <button className="cta" style={ctaPrimary} onClick={() => setRonda(aMedias)}>Seguir donde lo dejaste ({aMedias.cola.length === 1 ? "queda 1" : `quedan ${aMedias.cola.length}`}) →</button>}
           {deHoy.length > 0 && !mismas(aMedias, deHoy) && <button className="cta" style={aMedias ? ctaGhost : ctaPrimary} onClick={() => setRonda(nueva(shuffle(deHoy), "Lo flojo de hoy", hoyIso))}>Lo flojo de la sesión de hoy ({deHoy.length}) →</button>}
@@ -199,12 +213,15 @@ export function Tarjetas({ state, persist, preset, clearPreset }) {
           {temas.sort((a, b) => (a[0] === b[0] ? +a.slice(1) - +b.slice(1) : a[0] === "G" ? -1 : 1)).map((t) => <Chip key={t} on={tema === t} onClick={() => setTema(tema === t ? null : t)}>{t}</Chip>)}
         </div>
         {tema && (() => {
-          const claves = tarjetasDeTema(tema);
+          const claves = tarjetasDeTema(tema), faltan = conAlgoQuePreguntar(claves, state);
           return (
             <>
               <Label>{tema} · {temaTitulo(tema)}</Label>
               <p style={pSmall}>{claves.map((k) => `${empezada((state.nucleo || {})[k]) ? "" : "(sin empezar) "}${UNIDAD.get(k).titulo}`).join(" · ")}</p>
-              <button className="cta" style={ctaPrimary} onClick={() => setRonda(nueva(claves, tema))}>{claves.length === 1 ? "Hacer la tarjeta →" : `Hacer las ${claves.length} tarjetas →`}</button>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {faltan.length > 0 && <button className="cta" style={ctaPrimary} onClick={() => setRonda(nueva(faltan, tema))}>{faltan.length === 1 ? "Lo que te falta: 1 tarjeta →" : `Lo que te falta: ${faltan.length} tarjetas →`}</button>}
+                <button className="cta" style={faltan.length ? ctaGhost : ctaPrimary} onClick={() => setRonda(nueva(claves, tema, null, true))}>{claves.length === 1 ? "La tarjeta entera" : `Las ${claves.length} enteras`}</button>
+              </div>
             </>
           );
         })()}

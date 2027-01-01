@@ -3,7 +3,12 @@
    Una tarjeta por artículo del núcleo (src/data/tarjetas.js), con los
    datos que faltan en huecos. En cada hueco se elige entre tres, o se
    dice de memoria y se destapa (se cambia en la propia tarjeta).
-   Registro en state.tarjetas[clave] = { v, f, ultima }.
+   Registro en state.tarjetas[clave] = { v, f, ultima, d, c }:
+     v, f → veces que ha salido y veces que se ha fallado algo;
+     d    → por hueco, aciertos seguidos a la primera en rondas de días distintos (hasta SABIDO);
+     c    → última vez que se preguntaron todos los huecos.
+   Un dato con SABIDO aciertos sale ya puesto y solo se preguntan los demás, para no repetir siempre
+   lo mismo. Pasados CADUCA días se vuelve a preguntar todo una vez, por si se ha olvidado.
    Acertarla entera no da el artículo por aprendido (eso solo lo hace
    una pregunta del test); fallarla lo trae a la sesión siguiente.
    ------------------------------------------------------------------ */
@@ -12,6 +17,8 @@ import { TARJETAS } from "../data/tarjetas.js";
 import { versionDe } from "../data/reescritas.js";
 
 const DIA = 86_400_000;
+export const SABIDO = 2;
+const CADUCA = 14 * DIA;
 export { TARJETAS };
 
 // Parte un texto en trozos: los que van entre {{ }} son huecos, con la correcta (t) y las opciones (la correcta, primero).
@@ -24,6 +31,28 @@ export const partir = (texto) => texto.split(/(\{\{.*?\}\})/).filter(Boolean)
 
 // Cuántos huecos tiene una tarjeta. Se numeran en el orden en que salen, frase a frase.
 export const numDatos = (clave) => (TARJETAS[clave] || []).flatMap(partir).filter((x) => x.hueco).length;
+// Cómo va cada dato de una tarjeta. De las tarjetas guardadas antes de llevar la cuenta por dato solo se sabe si se
+// falló algo: si nunca, cuentan los aciertos enteros.
+export function datosTarjeta(clave, t) {
+  const n = numDatos(clave);
+  if (!t) return { d: Array(n).fill(0), c: 0, ultima: 0 };
+  if (Array.isArray(t.d) && t.d.length === n) return { d: t.d, c: t.c || 0, ultima: t.ultima || 0 };
+  return { d: Array(n).fill(t.f ? 0 : Math.min(t.v || 0, SABIDO)), c: t.ultima || 0, ultima: t.ultima || 0 };
+}
+// Huecos que ya se saben y salen puestos (ninguno si toca repasar la tarjeta entera).
+export function datosPuestos(clave, t, ahora = Date.now()) {
+  const { d, c } = datosTarjeta(clave, t);
+  return ahora - c > CADUCA ? [] : d.flatMap((x, i) => (x >= SABIDO ? [i] : []));
+}
+export const quedaAlgo = (clave, t, ahora) => datosPuestos(clave, t, ahora).length < numDatos(clave);
+export const datosSabidos = (tarjetas = {}) => NUCLEO.reduce((s, u) => s + datosTarjeta(u.clave, tarjetas[u.clave]).d.filter((x) => x >= SABIDO).length, 0);
+// Datos de una tarjeta tras una ronda. antes: datosTarjeta al empezarla; primeros: cómo salió cada hueco la primera vez.
+// Repetirla el mismo día no suma: saberlo es acertarlo otro día.
+const trasRonda = (antes, primeros, ahora) => {
+  const d = antes.d.map((x, i) => (primeros[i] === undefined ? x : !primeros[i] ? 0 : ahora - antes.ultima < DIA / 2 ? Math.max(x, 1) : Math.min(SABIDO, x + 1)));
+  return { d, c: d.every((_, i) => primeros[i] !== undefined) ? ahora : antes.c };
+};
+
 // Las frases de una tarjeta en las que se falló algún hueco (fallado: número → sí o no), en trozos con el dato
 // fallado marcado y sin lo que queda lejos por delante y por detrás.
 const CERCA = 60;
@@ -83,22 +112,24 @@ export function elegirTarjetas({ nucleo = {}, tarjetas = {}, n = 10, ahora = Dat
     const dias = Math.min(10, (ahora - Math.max(r?.ultima || 0, t?.ultima || 0)) / DIA);
     return (u.valor + 0.15) * (superada(r) ? 0.5 : 1) * fallo * dias * (t?.f && t.f * 2 >= t.v ? 1.5 : 1);
   };
-  const libres = NUCLEO.filter((u) => empezada(nucleo[u.clave]) && !(evitarHoy && nucleo[u.clave].proxima <= fin.getTime()) && ahora - (tarjetas[u.clave]?.ultima || 0) > DIA / 2);
+  const libres = NUCLEO.filter((u) => empezada(nucleo[u.clave]) && quedaAlgo(u.clave, tarjetas[u.clave], ahora) && !(evitarHoy && nucleo[u.clave].proxima <= fin.getTime()) && ahora - (tarjetas[u.clave]?.ultima || 0) > DIA / 2);
   return libres.sort((x, y) => puntos(y) - puntos(x)).slice(0, n).map((u) => u.clave);
 }
 
 export const tarjetasDeTema = (tema) => NUCLEO.filter((u) => u.tema === tema).sort((x, y) => y.valor - x.valor).map((u) => u.clave);
 export const temasConTarjetas = () => [...new Set(NUCLEO.map((u) => u.tema))];
 
-// Guarda una ronda: respuestas = { clave: true si se sabía a la primera }.
-export function anotarTarjetas(state, respuestas, ahora = Date.now()) {
+// Guarda una ronda: respuestas = { clave: true si se sabía a la primera }. datos (opcional) = { clave: { antes, primeros } },
+// para la cuenta de cada dato; se calcula desde el principio de la ronda, así que guardarla dos veces no suma de más.
+export function anotarTarjetas(state, respuestas, datos = {}, ahora = Date.now()) {
   const tarjetas = { ...(state.tarjetas || {}) }, nucleo = { ...(state.nucleo || {}) };
   for (const [clave, sabia] of Object.entries(respuestas)) {
     if (!UNIDAD.has(clave)) continue;
     const t = tarjetas[clave] || { v: 0, f: 0 };
-    tarjetas[clave] = { v: t.v + 1, f: t.f + (sabia ? 0 : 1), ultima: ahora };
+    tarjetas[clave] = { ...t, v: t.v + 1, f: t.f + (sabia ? 0 : 1), ultima: ahora };
     const r = nucleo[clave];
     if (!sabia && empezada(r) && r.proxima > ahora + DIA) nucleo[clave] = { ...r, proxima: ahora + DIA };
   }
+  for (const [clave, { antes, primeros }] of Object.entries(datos)) if (tarjetas[clave] && primeros) tarjetas[clave] = { ...tarjetas[clave], ...trasRonda(antes, primeros, ahora) };
   return { ...state, tarjetas, nucleo };
 }

@@ -69,7 +69,8 @@ export const sabidoAntes = (u, historial = {}) => {
      2. los demás que tocan hoy, antes los que más caen y más esperan;
      3. artículos nuevos: unos 7 de cada 30 (20 mientras haya poco repaso),
         primero los del bloque del día y los que más puntos quitan. Si se
-        acumula repaso entran menos, pero siempre alguno.
+        acumula repaso, 6 (con 3 la sesión se hacía repetitiva y, simulando
+        hasta el examen, no se llegaba sabiendo más).
    En la fase final (finalDesde: cuándo empezó) toca todo lo que no ha
    salido desde entonces, primero lo que más cae, y no entra nada nuevo
    mientras quede repaso.
@@ -83,7 +84,7 @@ export function planNucleo({ nucleo = {}, historial = {}, temas = [], n = 30, ah
   const fallos = tocan.filter(esFallo), resto = tocan.filter((u) => !esFallo(u));
   const interes = (u) => u.valor * (1.1 - sabidoAntes(u, historial));
   const sinEmpezar = NUCLEO.filter((u) => !empezada(nucleo[u.clave])).sort((x, y) => (temas.includes(y.tema) - temas.includes(x.tema)) || interes(y) - interes(x));
-  const cupo = Math.round((n * (tocan.length < n / 3 ? 20 : 7)) / 30), minimo = finalDesde ? 0 : Math.round(n / 10);
+  const cupo = Math.round((n * (tocan.length < n / 3 ? 20 : 7)) / 30), minimo = finalDesde ? 0 : Math.round(n / 5);
   const nNuevos = Math.min(sinEmpezar.length, Math.max(minimo, Math.min(cupo, n - tocan.length)));
   const hueco = n - nNuevos;
   // Como mucho dos tercios del hueco para los fallos, para que también avance lo que va bien.
