@@ -113,4 +113,74 @@ export default [
     "c": 2,
     "exp": "DFL 1/2017, art. 96.2.a), segundo párrafo: «Con carácter excepcional, y a la vista de la memoria de viabilidad y sostenibilidad económica, el porcentaje se podrá reducir hasta un mínimo de un 5 por ciento, o incrementar de forma proporcionada y motivada hasta un máximo de un 15 por ciento» (c). El 3 por 100 de a) y b) y el 20 por 100 de b) y d) no figuran en el artículo."
   },
+  {
+    "id": "E30-F09",
+    "tema": "E30",
+    "variante_de": "R-NAV20-048",
+    "q": "Conforme a lo establecido en el artículo 110.2 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, las ampliaciones de las instalaciones agrícolas o ganaderas preexistentes son actuaciones permitidas en suelo no urbanizable si, entre otras condiciones, no implican en su conjunto un aumento de la superficie construida del:",
+    "o": [
+      "10 por 100.",
+      "15 por 100.",
+      "20 por 100.",
+      "25 por 100."
+    ],
+    "c": 2,
+    "exp": "DFL 1/2017, art. 110.2.d): son actuaciones permitidas las ampliaciones que, en su conjunto, «no impliquen aumento del 20 por 100 de la superficie construida» (c). Hacen falta además dos cosas: la autorización del departamento competente en ordenación del territorio y que no requieran nueva demanda de servicios. Las demás cifras no son del artículo. El otro número de la lista de permitidas son los 15 m² de las casetas de aperos (letra b)."
+  },
+  {
+    "id": "E30-F10",
+    "tema": "E30",
+    "variante_de": "E30-09",
+    "q": "De acuerdo con el artículo 110 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, ¿cuál de las siguientes actuaciones en suelo no urbanizable requiere la autorización regulada en su artículo 117?",
+    "o": [
+      "El cierre de una parcela de cultivo.",
+      "El cambio de uso de un pajar preexistente a almacén comercial.",
+      "La contención de un talud no vinculada a ningún uso constructivo.",
+      "Una instalación de riego de apoyo a una explotación agrícola."
+    ],
+    "c": 1,
+    "exp": "DFL 1/2017, art. 110.4.b): «Los cambios de uso o actividad en edificaciones preexistentes» son actuaciones autorizables y precisan la autorización del art. 117 (b). Las otras tres están en la lista de permitidas del art. 110.2, que no la precisan: los cierres de parcela (letra c), la contención y los movimientos de tierras no vinculados a usos constructivos (letra e) y las instalaciones de riego o drenaje de apoyo a las explotaciones agrícolas (letra f). Regla: si cambia el uso, hay que pedir autorización."
+  },
+  {
+    "id": "E30-F11",
+    "tema": "E30",
+    "variante_de": "R-NAV23-040",
+    "q": "Conforme a lo establecido en el artículo 110.5 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, si la edificación preexistente en suelo no urbanizable sobre la que se quiere actuar no está en situación legal, la solicitud de la nueva actuación deberá:",
+    "o": [
+      "Incluir la solicitud de legalización de los usos, actividades y edificaciones preexistentes.",
+      "Presentarse una vez concedida la legalización de los usos, actividades y edificaciones preexistentes.",
+      "Limitarse a obras de conservación de los usos, actividades y edificaciones preexistentes.",
+      "Acompañarse del compromiso de demoler las edificaciones preexistentes."
+    ],
+    "c": 0,
+    "exp": "DFL 1/2017, art. 110.5: las construcciones preexistentes deben estar en situación legal y, «en caso contrario, la solicitud de nueva actuación sobre las mismas deberá incluir la solicitud de legalización de los usos y actividades y edificaciones preexistentes» (a). Van juntas: no hay que esperar a tener antes la legalización (b). El precepto no limita la actuación a obras de conservación (c) ni pide un compromiso de demolición (d)."
+  },
+  {
+    "id": "E30-F12",
+    "tema": "E30",
+    "variante_de": "R-NAV26L-004",
+    "q": "Conforme a lo establecido en el artículo 117.1 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, si transcurren dos meses sin que el departamento competente en materia de ordenación del territorio y urbanismo comunique acto alguno al ayuntamiento, la autorización de la actividad en suelo no urbanizable se entenderá:",
+    "o": [
+      "Otorgada.",
+      "Denegada.",
+      "Caducada.",
+      "Desistida."
+    ],
+    "c": 1,
+    "exp": "DFL 1/2017, art. 117.1.c): transcurridos dos meses sin comunicación del departamento «se entenderá denegada la autorización» (b). Es silencio negativo. El artículo no habla de caducidad (c) ni de desistimiento (d). El mismo artículo tiene otros dos meses: los que tiene el ayuntamiento para remitir el expediente; si no lo hace, el interesado puede pedir la autorización directamente al departamento."
+  },
+  {
+    "id": "E30-F13",
+    "tema": "E30",
+    "variante_de": "R-ATNAV25-049",
+    "q": "Señale la respuesta INCORRECTA sobre el procedimiento de autorización de actividades autorizables en suelo no urbanizable del artículo 117 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo:",
+    "o": [
+      "La solicitud se presenta ante el ayuntamiento en cuyo ámbito se va a implantar la actividad.",
+      "El ayuntamiento informa de si la solicitud se ajusta al planeamiento urbanístico municipal.",
+      "Las licencias municipales necesarias pueden otorgarse antes de que recaiga la autorización.",
+      "La resolución se notifica al ayuntamiento, al promotor y, en su caso, al concejo afectado."
+    ],
+    "c": 2,
+    "exp": "DFL 1/2017, art. 117.3: las licencias municipales «solo podrán otorgarse con posterioridad a que haya recaído la autorización»; la c) dice lo contrario y es la INCORRECTA. Las demás son del art. 117.1: solicitud ante el ayuntamiento (a), informe municipal sobre el ajuste al planeamiento (b) y notificación al ayuntamiento, al promotor y, en su caso, al concejo (d). Orden: primero la autorización, después la licencia."
+  },
 ];

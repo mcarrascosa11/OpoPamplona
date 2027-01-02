@@ -12,10 +12,12 @@ import G2 from "./variantes/G2.js";
 import G4 from "./variantes/G4.js";
 import G6 from "./variantes/G6.js";
 import G7 from "./variantes/G7.js";
+import G9 from "./variantes/G9.js";
 import G10 from "./variantes/G10.js";
 import G12 from "./variantes/G12.js";
 import E1 from "./variantes/E1.js";
 import E3 from "./variantes/E3.js";
+import E4 from "./variantes/E4.js";
 import E6 from "./variantes/E6.js";
 import E7 from "./variantes/E7.js";
 import E8 from "./variantes/E8.js";
@@ -59,10 +61,12 @@ export const VARIANTES = [
   ...G4,
   ...G6,
   ...G7,
+  ...G9,
   ...G10,
   ...G12,
   ...E1,
   ...E3,
+  ...E4,
   ...E6,
   ...E7,
   ...E8,

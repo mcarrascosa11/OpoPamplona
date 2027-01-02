@@ -185,4 +185,32 @@ export default [
     "c": 2,
     "exp": "DF 142/2004, art. 9.3.c): «Declaración jurada del solicitante indicando que no se han efectuado obras en la vivienda que alteren sus condiciones de habitabilidad o su superficie después del 1 de julio de 1985» (c). Si ha habido obras con proyecto técnico desde esa fecha, se aportan los proyectos (9.3.d). El 1 de marzo de 1944 (a) es la fecha de la construcción en la exención del anexo I (3.5.a). Las otras dos no figuran en el decreto."
   },
+  {
+    "id": "E18-F14",
+    "tema": "E18",
+    "variante_de": "R-NAV20-089",
+    "q": "Una vivienda existente tiene una cocina independiente de 5 m², una sala de estar de 9 m², un dormitorio de 8 m² y un aseo de 1,5 m² al que se entra directamente desde la cocina. Cada pieza permite inscribir la figura mínima exigida. Conforme al artículo 11 del anexo I del Decreto Foral 142/2004, de 22 de marzo, por el que se regulan las condiciones mínimas de habitabilidad de las viviendas en la Comunidad Foral de Navarra, ¿qué condición se incumple?",
+    "o": [
+      "La superficie de la cocina.",
+      "La superficie de la sala de estar.",
+      "La superficie del aseo.",
+      "El acceso al aseo."
+    ],
+    "c": 3,
+    "exp": "DF 142/2004, anexo I, art. 11.2.d): «Ninguna dependencia que contenga el inodoro tendrá acceso directo a cocina» (d). Las superficies cumplen justas: cocina independiente, al menos 5 m² (a); sala de estar sin cocina, 9 m² (b), que serían 12 m² si la contuviera; aseo, no menor de 1,5 m² (c). También cumple el dormitorio: el primero, 8 m²; los demás, 6 m²."
+  },
+  {
+    "id": "E18-F15",
+    "tema": "E18",
+    "variante_de": "R-NOA22B-027",
+    "q": "Conforme a lo establecido en el artículo 2.2 del Decreto Foral 142/2004, de 22 de marzo, por el que se regulan las condiciones mínimas de habitabilidad de las viviendas en la Comunidad Foral de Navarra, no podrán suscribirse ni mantenerse válidamente contratos de agua, gas o electricidad en la modalidad de suministros para vivienda cuando no se cuente con:",
+    "o": [
+      "Licencia de primera utilización.",
+      "Certificado final de obra.",
+      "Cédula de habitabilidad en vigor.",
+      "Libro del Edificio."
+    ],
+    "c": 2,
+    "exp": "DF 142/2004, art. 2.2.b): no pueden suscribirse ni mantenerse esos contratos «cuando no se cuente con cédula de habitabilidad en vigor» (c). Es la misma cédula que exigen notarios, registradores y agentes inmobiliarios (letra c). Ojo con el verbo «mantenerse»: también afecta a los contratos ya firmados si la cédula deja de estar en vigor. El artículo no menciona la licencia de primera utilización (a), el certificado final de obra (b) ni el Libro del Edificio (d)."
+  },
 ];

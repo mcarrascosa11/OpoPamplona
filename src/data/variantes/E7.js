@@ -57,4 +57,46 @@ export default [
     "c": 2,
     "exp": "DA DB-SUA/2, tabla 2 (itinerario accesible): «se admite que los estrechamientos puntuales tengan una anchura menor de 1 m pero no inferior a 0,80 m». La c) baja ese mínimo a 0,70 m, así que es la INCORRECTA. Las demás son tolerancias de la tabla: entrada que no sea principal (SUA 9-1.1.1) (a), giro de al menos 1,20 m de diámetro libre de obstáculos (b) y mesetas intermedias de al menos 1,20 m (SUA 1-4.3.3) (d)."
   },
+  {
+    "id": "E7-F05",
+    "tema": "E7",
+    "variante_de": "R-ATNAV25-094",
+    "q": "En un edificio existente, una rampa de 12 m de longitud forma parte de un itinerario accesible. Según la tabla 2 del Documento de Apoyo DA DB-SUA/2 «Adecuación efectiva de las condiciones de accesibilidad en edificios existentes», ¿cuál es la pendiente máxima que se admite en esa rampa?",
+    "o": [
+      "6 %.",
+      "8 %.",
+      "10 %.",
+      "12 %."
+    ],
+    "c": 1,
+    "exp": "DA DB-SUA/2, tabla 2 (SUA 1-4.3.1): se admiten rampas de hasta 3 m con el 12 %, de hasta 10 m con el 10 %, de hasta 15 m con el 8 % y sin límite de longitud con el 6 %. Con 12 m se pasa de los 10 m y no se llega a 15: 8 % (b). El 12 % (d) y el 10 % (c) son para rampas más cortas y el 6 % (a) solo obliga a partir de 15 m. Escalera para recordarla: 3-10-15 m → 12-10-8 %, y después 6 %."
+  },
+  {
+    "id": "E7-F06",
+    "tema": "E7",
+    "variante_de": "E7-10",
+    "q": "Según la tabla 2 del Documento de Apoyo DA DB-SUA/2 «Adecuación efectiva de las condiciones de accesibilidad en edificios existentes», ¿por debajo de qué número de alojamientos se admite que un establecimiento existente de uso Residencial Público no disponga de alojamientos accesibles para usuarios de silla de ruedas?",
+    "o": [
+      "5 alojamientos.",
+      "10 alojamientos.",
+      "50 alojamientos.",
+      "100 alojamientos."
+    ],
+    "c": 1,
+    "exp": "DA DB-SUA/2, tabla 2 (SUA 9-1.2.2): «Se admite que no dispongan de alojamientos accesibles para usuarios de silla de ruedas los establecimientos de uso Residencial Público existentes que tengan menos de 10 alojamientos» (b). Los 5 (a), 50 (c) y 100 (d) son los escalones que usa el DB-SUA para fijar cuántos alojamientos accesibles hacen falta, no esta tolerancia."
+  },
+  {
+    "id": "E7-F07",
+    "tema": "E7",
+    "variante_de": "R-ATNAV25-093",
+    "q": "Según la tabla 2 del Documento de Apoyo DA DB-SUA/2 «Adecuación efectiva de las condiciones de accesibilidad en edificios existentes», en las escaleras de uso público se admiten, sin medidas compensatorias, las variaciones existentes entre contrahuellas de un mismo tramo cuando no sean superiores a:",
+    "o": [
+      "± 1 cm.",
+      "± 2 cm.",
+      "± 3 cm.",
+      "± 5 cm."
+    ],
+    "c": 0,
+    "exp": "DA DB-SUA/2, tabla 2 (SUA 1-4.2.2): en uso público se admiten las variaciones existentes «siempre que éstas no sean superiores a ± 1 cm, o se dispongan medidas compensatorias que reduzcan el riesgo» (a). En uso privado se admiten las existentes sin esa condición. Los 5 cm (d) son de otra línea de la tabla: el desnivel que se admite en los accesos, salvado con una pendiente no mayor del 25 %."
+  },
 ];
