@@ -1,7 +1,8 @@
 // Qué preguntas salen en cada tipo de tanda: sesión de hoy, refuerzo y simulacro Pamplona.
 import { REPARTO_PAMPLONA } from "./data/reparto.js";
 import { preguntasVencidas } from "./lib/repaso.js";
-import { preguntaDeUnidad } from "./lib/nucleo.js";
+import { preguntaDeUnidad, unidadDe } from "./lib/nucleo.js";
+import { datoDe, mismoDato, ultimaVezDato, repetidasAlFinal } from "./lib/dato.js";
 import { VARIANTES, ACTIVA_POR_ID, FUERA_NUCLEO, TODAS_ACTIVAS, NUM_REFUERZO, shuffle, intercalar, seleccionarAdaptativas } from "./base.jsx";
 
 // Sesión de hoy: sale del plan de artículos del núcleo (src/lib/nucleo.js). Primero, los que se fallaron la
@@ -15,12 +16,14 @@ const elegirVersion = (state) => (q) => {
 };
 export const seleccionHoy = (state, plan, bloque, n) => {
   const version = elegirVersion(state);
+  // Preguntas que ya no pueden salir en la tanda: las elegidas y las que piden su mismo dato.
   const usadas = new Set();
+  const usar = (q) => mismoDato(q.variante_de || q.id).forEach((id) => usadas.add(id));
   const pendientes = new Set(state.falladas || []);
   const deUnidades = (unidades) => unidades.map((u) => {
     const q = preguntaDeUnidad(u, { porId: ACTIVA_POR_ID, falladas: state.falladas, historial: state.preguntas, usadas });
     if (!q) return null;
-    usadas.add(q.id);
+    usar(q);
     const v = version(q);
     // Si ya se ha visto y no es un fallo pendiente, sale antes cualquier variante del artículo sin ver.
     if (pendientes.has(q.id) || !vistasDe(state, v)) return v;
@@ -29,10 +32,13 @@ export const seleccionHoy = (state, plan, bloque, n) => {
   const fallos = deUnidades(plan.fallos), resto = deUnidades([...plan.repaso, ...plan.nuevos]);
   const faltan = n - fallos.length - resto.length;
   if (faltan > 0) {
-    const delBloque = FUERA_NUCLEO.filter((q) => bloque.temas.includes(q.tema));
-    const vencidas = preguntasVencidas(delBloque, state.preguntas, state.falladas, Date.now(), (t) => REPARTO_PAMPLONA[t]).slice(0, faltan);
-    const ya = new Set(vencidas.map((q) => q.id));
-    resto.push(...vencidas.map(version), ...seleccionarAdaptativas(delBloque.filter((q) => !ya.has(q.id)), state.preguntas, state.falladas, faltan - vencidas.length, (t) => REPARTO_PAMPLONA[t]));
+    const delBloque = FUERA_NUCLEO.filter((q) => bloque.temas.includes(q.tema) && !usadas.has(q.id));
+    const vencidas = [];
+    for (const q of preguntasVencidas(delBloque, state.preguntas, state.falladas, Date.now(), (t) => REPARTO_PAMPLONA[t])) {
+      if (vencidas.length >= faltan) break;
+      if (!usadas.has(q.id)) { vencidas.push(q); usar(q); }
+    }
+    resto.push(...vencidas.map(version), ...seleccionarAdaptativas(delBloque.filter((q) => !usadas.has(q.id)), state.preguntas, state.falladas, faltan - vencidas.length, (t) => REPARTO_PAMPLONA[t]));
   }
   return [...shuffle(fallos), ...intercalar(resto)];
 };
@@ -52,31 +58,40 @@ export const seleccionRefuerzo = (state, refuerzo) => {
   const elegidas = [];
   for (const { tema } of base) {
     const candidatas = TODAS_ACTIVAS.filter((q) => q.tema === tema && !q.variante_de);
-    const deFallos = shuffle(candidatas.filter((q) => fallados.has(q.id))).slice(0, Math.ceil(cupos[tema] / 2));
-    const usados = new Set(deFallos.map((q) => q.id));
+    const deFallos = repetidasAlFinal(shuffle(candidatas.filter((q) => fallados.has(q.id)))).slice(0, Math.ceil(cupos[tema] / 2));
+    const usados = new Set(deFallos.flatMap((q) => mismoDato(q.id)));
     const otras = seleccionarAdaptativas(candidatas.filter((q) => !usados.has(q.id)), state.preguntas, state.falladas, cupos[tema] - deFallos.length);
     elegidas.push(...deFallos, ...otras);
   }
   return intercalar(elegidas.map((q) => (fallados.has(q.id) ? elegirVersion(state)(q) : q)));
 };
 
-// Simulacro Pamplona: 100 preguntas con el reparto estimado por tema. Para medir el nivel
-// sin inflarlo, se eligen primero las que no has visto y después las que hace más que no salen; van mezcladas.
+// Simulacro Pamplona: 100 preguntas con el reparto estimado por tema. Para medir el nivel sin inflarlo, se
+// eligen primero las de un dato que no ha salido nunca y después las que hace más que no salen; van mezcladas.
+// Como en los exámenes reales (29 revisados), ningún dato se pregunta dos veces, ni con otras palabras, y de
+// un mismo artículo salen como mucho dos preguntas.
+const MAX_POR_ARTICULO = 2;
 export const seleccionPamplona = (state) => {
   const historial = state.preguntas || {};
-  const elegir = (lista, n) => shuffle(lista)
-    .map((q) => ({ q, vista: (historial[q.id]?.vistas || 0) > 0 ? historial[q.id].ultima || 1 : 0 }))
-    .sort((x, y) => x.vista - y.vista)
-    .slice(0, n)
-    .map((x) => x.q);
-  const elegidas = [];
+  const elegidas = [], datos = new Set(), articulos = new Map();
+  const elegir = (lista, n, tope = MAX_POR_ARTICULO) => {
+    const orden = shuffle(lista).map((q) => ({ q, vista: ultimaVezDato(q.id, historial) })).sort((x, y) => x.vista - y.vista);
+    let faltan = n;
+    for (const { q } of orden) {
+      if (faltan <= 0) break;
+      const u = unidadDe(q), d = datoDe(q.id);
+      if (datos.has(d) || (u && (articulos.get(u) || 0) >= tope)) continue;
+      elegidas.push(q); datos.add(d); faltan -= 1;
+      if (u) articulos.set(u, (articulos.get(u) || 0) + 1);
+    }
+    return faltan;
+  };
   for (const [t, n] of Object.entries(REPARTO_PAMPLONA)) {
     if (!n) continue;
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => q.tema === t && !q.variante_de), n));
+    const delTema = TODAS_ACTIVAS.filter((q) => q.tema === t && !q.variante_de);
+    const faltan = elegir(delTema, n);
+    if (faltan) elegir(delTema, faltan, Infinity);
   }
-  if (elegidas.length < 100) {
-    const usados = new Set(elegidas.map((q) => q.id));
-    elegidas.push(...elegir(TODAS_ACTIVAS.filter((q) => !usados.has(q.id) && !q.variante_de && (REPARTO_PAMPLONA[q.tema] || 0) > 0), 100 - elegidas.length));
-  }
+  if (elegidas.length < 100) elegir(TODAS_ACTIVAS.filter((q) => !q.variante_de && (REPARTO_PAMPLONA[q.tema] || 0) > 0), 100 - elegidas.length);
   return intercalar(elegidas);
 };

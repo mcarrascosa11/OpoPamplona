@@ -197,6 +197,16 @@ async function main() {
     }
   }
 
+  // Grupos de src/data/mismoDato.js: ids que existen y que no están en dos grupos.
+  const datos = (f) => import(pathToFileURL(path.join(ROOT, "src", "data", f)).href);
+  const { MISMO_DATO } = await datos("mismoDato.js");
+  const { REALES } = await datos("reales.js");
+  const todas = new Set([...preguntas, ...REALES].map((p) => p.id)), enGrupo = new Set();
+  for (const id of MISMO_DATO.flat()) {
+    if (!todas.has(id) || enGrupo.has(id)) { console.error(`mismoDato.js: ${id} no existe o está repetido.`); counts.ERROR++; }
+    enGrupo.add(id);
+  }
+
   // Los avisos editoriales no bloquean el trabajo, pero una incoherencia
   // estructural sí: podría romper el test o mezclar el historial de estudio.
   if (counts.ERROR > 0) {

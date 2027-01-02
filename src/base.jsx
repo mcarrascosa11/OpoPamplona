@@ -7,6 +7,7 @@ import { REPASOS } from "./data/repasos.js";
 import { REPARTO_PAMPLONA, BLOQUES_SEMANA } from "./data/reparto.js";
 import { unidadDe } from "./lib/nucleo.js";
 import { rendimientoTema } from "./lib/acierto.js";
+import { datoDe } from "./lib/dato.js";
 import { fechaDeIso, planDelDia } from "./lib/plan.js";
 
 // El historial conserva todas las preguntas contestadas. El banco de estudio,
@@ -215,7 +216,7 @@ export const seleccionarAdaptativas = (preguntas, historial, falladas, cantidad,
   const resultado = [];
   const disponibles = [...ponderadas];
 
-  while (resultado.length < Math.min(cantidad, disponibles.length)) {
+  while (resultado.length < cantidad && disponibles.length) {
     const total = disponibles.reduce((s, x) => s + x.peso, 0);
     let r = Math.random() * total;
 
@@ -230,7 +231,9 @@ export const seleccionarAdaptativas = (preguntas, historial, falladas, cantidad,
     }
 
     resultado.push(elegido.q);
-    disponibles.splice(disponibles.indexOf(elegido), 1);
+    // Fuera también las que piden el mismo dato con otras palabras.
+    const dato = datoDe(elegido.q.id);
+    for (let i = disponibles.length - 1; i >= 0; i--) if (datoDe(disponibles[i].q.id) === dato) disponibles.splice(i, 1);
   }
 
   return resultado;

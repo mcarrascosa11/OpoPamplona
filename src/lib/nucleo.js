@@ -14,6 +14,7 @@
    y sigue saliendo de vez en cuando para que no se olvide.
    ------------------------------------------------------------------ */
 import { NUCLEO } from "../data/nucleo.js";
+import { ultimaVezDato } from "./dato.js";
 
 const DIA = 86_400_000;
 const MARGEN = 12 * 3_600_000; // un acierto unas horas antes de su fecha también cuenta
@@ -92,14 +93,14 @@ export function planNucleo({ nucleo = {}, historial = {}, temas = [], n = 30, ah
   return { fallos: fallos.slice(0, nFallos), repaso: resto.slice(0, hueco - nFallos), nuevos: sinEmpezar.slice(0, nNuevos), tocan: tocan.length, sinEmpezar: sinEmpezar.length };
 }
 
-// Pregunta con la que sale una unidad: antes una fallada sin resolver, después una no vista (mejor si es
-// de examen real) y si no, la que hace más tiempo que no sale.
+// Pregunta con la que sale una unidad: antes una fallada sin resolver, después una no vista (primero las de
+// un dato que aún no ha salido, y mejor si es de examen real) y si no, la que hace más tiempo que no sale.
 export function preguntaDeUnidad(u, { porId, falladas = [], historial = {}, usadas = new Set() }) {
   const mal = new Set(falladas);
   const puntos = (q) => {
     const h = historial[q.id];
     if (mal.has(q.id)) return -1e15;
-    if (!h?.vistas) return -1e14 - (q.real ? 1 : 0);
+    if (!h?.vistas) return (ultimaVezDato(q.id, historial) ? -1e13 : -1e14) - (q.real ? 1 : 0);
     return h.ultima || 0;
   };
   return u.preguntas.map((id) => porId.get(id)).filter((q) => q && q.estado !== "retirada" && !usadas.has(q.id))

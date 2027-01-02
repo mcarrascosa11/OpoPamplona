@@ -33,6 +33,8 @@ pushes en un solo día).
   artículos: el progreso de Marcos se guarda con ellas en `state.nucleo`.
 - 68 preguntas propias están reescritas en `src/data/reescritas/` y mandan sobre su versión de `src/data/preguntas/` y
   `src/data/variantes/`: para corregir una de esas, edita allí.
+- `src/data/mismoDato.js` agrupa las preguntas que piden el mismo dato con otras palabras: en una tanda sale solo una
+  de cada grupo. Al añadir una pregunta (no variante) cuyo dato ya pregunta otra, apúntala en su grupo.
 - Tarjetas: `src/data/tarjetas/`, una o dos frases por artículo del núcleo con los datos en huecos
   `{{correcta|falsa|falsa}}`. Todo artículo del núcleo necesita la suya. Comprueba el dato con el texto del
   tema y que las falsas lo sean de verdad en ese hueco (cuidado con las listas de orden intercambiable).
