@@ -6,6 +6,7 @@ import { BLOQUES_SEMANA, bloqueDelDia, pesoBloque } from "../data/reparto.js";
 import { siguienteRepaso, NIVELES_SEGURIDAD, consejoSeguridad } from "../lib/repaso.js";
 import { UNIDAD, unidadDe, superada, empezada, PARA_SUPERAR, anotarNucleo } from "../lib/nucleo.js";
 import { sesionesPendientes, isoLocal, fechaDeIso, planDelDia } from "../lib/plan.js";
+import { repetidasAlFinal } from "../lib/dato.js";
 import { versionDe } from "../data/reescritas.js";
 import { esPreguntaActiva, REALES_ACTIVAS, PREGUNTAS_ACTIVAS, TODAS_ACTIVAS, ACTIVA_POR_ID, DEPENDE_ORDEN, PREGUNTA_POR_ID, realesDeExamen, C, MONO, SANS, TITULO_SIMULACRO_PAMPLONA, shuffle, ordenOpciones, temaRepasoDePlan, leerRepasoDePlan, temasRefuerzo, NUM_REFUERZO, seleccionarAdaptativas, fmtTime, CLAVE_TANDA, leerTanda, borrarTanda, contestadasTanda, Ficha, Stat, Chip, Label, p, pSmall, ctaPrimary, ctaGhost, selectStyle } from "../base.jsx";
 import { planDeSesion, textoPlan } from "./Inicio.jsx";
@@ -138,7 +139,7 @@ const iniciar = () => {
       ? base // el examen entero, en su orden original
       : modo === "aprendido"
       ? seleccionarAdaptativas(base, state.preguntas, state.falladas, num)
-      : shuffle(base).slice(0, Math.min(num, base.length));
+      : repetidasAlFinal(shuffle(base)).slice(0, Math.min(num, base.length));
 
   const seleccion = seleccionBase.map((q) => ({
     ...q,
