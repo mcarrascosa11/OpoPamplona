@@ -57,4 +57,60 @@ export default [
     "c": 2,
     "exp": "Ley Foral 10/2010, art. 42 quinquies.11: «El plazo máximo para resolver el procedimiento contradictorio para la declaración de una vivienda deshabitada y notificar su resolución será de un año desde su incoación, transcurrido el cual se producirá la caducidad». El procedimiento se inicia mediante acuerdo (art. 42 quinquies.4), así que el año se cuenta desde el acuerdo de inicio del 2 de junio de 2025 y llega al 2 de junio de 2026: es la c). Como no se aceptó ninguna medida de fomento, no hubo resolución de suspensión a efectos del cómputo del plazo máximo de resolución (art. 42 quinquies.8 y 9). La d) cuenta el año desde la notificación del acuerdo de inicio, y no desde la incoación. La a) aplica seis meses desde la incoación, y la b), seis meses desde la notificación: seis meses es el tiempo de efectiva habitación que permite archivar el procedimiento (art. 42 quinquies.10) o cancelar la inscripción en el Registro (art. 42 sexies.5), no el plazo para resolver."
   },
+  {
+    "id": "E14-F05",
+    "tema": "E14",
+    "variante_de": "E14-16",
+    "q": "Conforme a lo establecido en el artículo 42 bis.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, si una persona es titular de dos viviendas, ¿cuál se presumirá destinada a esparcimiento o recreo?",
+    "o": [
+      "La de mayor valor catastral.",
+      "La que tenga menor consumo en los suministros.",
+      "La que no tenga la consideración de vivienda habitual.",
+      "La que ella misma designe en el Registro General de Viviendas."
+    ],
+    "c": 2,
+    "exp": "Ley Foral 10/2010, art. 42 bis.3.b): con dos viviendas, se presume de esparcimiento o recreo «la vivienda que conforme al punto anterior no tenga la consideración de vivienda habitual» (c). El mayor valor catastral (a) solo entra a partir de tres viviendas, y entre las que no sean la habitual y tengan consumo. El consumo en los suministros (b) sirve para saber cuál es la habitual cuando faltan IRPF y padrón. La ley no prevé que la designe el titular (d)."
+  },
+  {
+    "id": "E14-F06",
+    "tema": "E14",
+    "variante_de": "E14-04",
+    "q": "Conforme a lo establecido en el artículo 42 bis.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, por esa sola circunstancia no tendrán la consideración de viviendas deshabitadas:",
+    "o": [
+      "La segunda y la tercera residencia de una misma unidad familiar.",
+      "Las radicadas fuera del ámbito geográfico de la Comunidad Foral de Navarra.",
+      "Las que estén fuera de ordenación y cuenten con cédula de habitabilidad.",
+      "Las respuestas a) y c) son correctas."
+    ],
+    "c": 1,
+    "exp": "Ley Foral 10/2010, art. 42 bis.3.e): «Las viviendas radicadas fuera del ámbito geográfico de la Comunidad Foral de Navarra» (b); aun así, cuentan para saber cuántas viviendas tiene el titular. La a) falla porque como segunda residencia se admite «únicamente una vivienda por persona o unidad familiar». La c) falla porque las fuera de ordenación solo quedan excluidas si no cuentan con cédula (letra f). Al ser falsas a) y c), tampoco vale la d)."
+  },
+  {
+    "id": "E14-F07",
+    "tema": "E14",
+    "variante_de": "R-NAV26-071",
+    "q": "Conforme a lo establecido en el artículo 42 bis.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, las viviendas usadas de forma efectiva mediante arrendamiento por temporadas no se consideran deshabitadas si tienen, al menos, una ocupación anual no inferior a:",
+    "o": [
+      "Treinta días.",
+      "Sesenta días.",
+      "Noventa días.",
+      "Ciento ochenta días."
+    ],
+    "c": 0,
+    "exp": "Ley Foral 10/2010, art. 42 bis.3.d): deben tener «al menos, una ocupación no inferior a treinta días en un año» y cumplir los requisitos legales para su ejercicio (a). Las demás cifras no están en el artículo. No mezclar con la presunción general del apartado 2: más de seis meses consecutivos sin uso residencial en el curso de un año."
+  },
+  {
+    "id": "E14-F08",
+    "tema": "E14",
+    "variante_de": "R-ATNAV20-041",
+    "q": "Conforme a lo establecido en el artículo 79.2 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, se podrá obtener copia de las cédulas de habitabilidad en vigor que consten en el Registro General de Viviendas de Navarra:",
+    "o": [
+      "Acreditando la propiedad o un título legítimo de ocupación.",
+      "Acreditando un interés legítimo y directo en la vivienda.",
+      "Sin acreditar la propiedad ni un título legítimo de ocupación.",
+      "Con el consentimiento expreso de la persona titular."
+    ],
+    "c": 2,
+    "exp": "Ley Foral 10/2010, art. 79.2.b): «se podrá obtener copia de las cédulas de habitabilidad en vigor sin necesidad de acreditar la propiedad o un título legítimo de ocupación de la vivienda» (c). Es información de acceso público, igual que la dirección, la superficie, el tipo de protección, el certificado energético o las ayudas públicas obtenidas. La lista del artículo no incluye quién es el titular."
+  },
 ];

@@ -57,4 +57,60 @@ export default [
     "c": 2,
     "exp": "LOE, art. 19.9.g): las garantías no cubren «Los daños que tengan su origen en un incendio o explosión, salvo por vicios o defectos de las instalaciones propias del edificio». Esa salvedad deja dentro de la cobertura los de la c). Las otras tres son exclusiones literales: inmuebles contiguos o adyacentes (a) (letra b), bienes muebles situados en el edificio (b) (letra c) y mal uso o falta de mantenimiento adecuado (d) (letra e)."
   },
+  {
+    "id": "E1-F05",
+    "tema": "E1",
+    "variante_de": "E1-06",
+    "q": "Conforme a lo establecido en el artículo 6.2 de la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, ¿cuál de los siguientes extremos no figura entre los que se harán constar en el acta de recepción de la obra?",
+    "o": [
+      "Las partes que intervienen.",
+      "El coste final de la ejecución material de la obra.",
+      "Las garantías exigidas, en su caso, al constructor.",
+      "Las instrucciones de uso y mantenimiento del edificio."
+    ],
+    "c": 3,
+    "exp": "Ley 38/1999, art. 6.2: el acta recoge las partes que intervienen (a), la fecha del certificado final, el coste final de la ejecución material (b), la declaración de recepción con o sin reservas y las garantías que, en su caso, se exijan al constructor (c). Las instrucciones de uso y mantenimiento (d) no: van a la documentación de la obra ejecutada, que forma el Libro del Edificio (art. 7). Al acta se adjunta el certificado final de obra."
+  },
+  {
+    "id": "E1-F06",
+    "tema": "E1",
+    "variante_de": "R-ATNAV20-031",
+    "q": "De acuerdo con el artículo 6.3 de la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, si el promotor rechaza la recepción de la obra, el rechazo deberá ser:",
+    "o": [
+      "Motivado por escrito en el acta, fijando el nuevo plazo para la recepción.",
+      "Motivado por escrito en el certificado final, fijando el nuevo plazo para la recepción.",
+      "Motivado por escrito en el acta, fijando la indemnización que proceda.",
+      "Motivado por escrito en el Libro de Órdenes, fijando la indemnización que proceda."
+    ],
+    "c": 0,
+    "exp": "Ley 38/1999, art. 6.3: «el rechazo deberá ser motivado por escrito en el acta, en la que se fijará el nuevo plazo para efectuar la recepción» (a). No se hace en el certificado final de obra (b), que firman el director de obra y el director de la ejecución, ni en el Libro de Órdenes (d), y el artículo no habla de fijar una indemnización (c). Causas del rechazo: que la obra no esté terminada o no se ajuste a las condiciones contractuales."
+  },
+  {
+    "id": "E1-F07",
+    "tema": "E1",
+    "variante_de": "R-EST22-031",
+    "q": "Según la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, no es una obligación del director de la ejecución de la obra:",
+    "o": [
+      "Suscribir el acta de replanteo o de comienzo de obra y el certificado final de obra.",
+      "Verificar la adecuación de la cimentación proyectada a las características del terreno.",
+      "Verificar la recepción en obra de los productos, ordenando ensayos y pruebas precisas.",
+      "Elaborar y suscribir la liquidación final de las unidades de obra ejecutadas."
+    ],
+    "c": 1,
+    "exp": "Ley 38/1999, art. 12.3.b): «Verificar el replanteo y la adecuación de la cimentación y de la estructura proyectadas a las características geotécnicas del terreno» es obligación del director de obra, no del director de la ejecución (b). Las demás son del art. 13.2: suscribir acta de replanteo y certificado final (a) y elaborar certificaciones y liquidación final (d), letra e); verificar la recepción de productos (c), letra b). Truco: cimentación y terreno, director de obra; materiales y control, director de la ejecución."
+  },
+  {
+    "id": "E1-F08",
+    "tema": "E1",
+    "variante_de": "R-CAS26-050",
+    "q": "Según el artículo 3.1 de la Ley 38/1999, de 5 de noviembre, de Ordenación de la Edificación, que «el uso normal del edificio no suponga riesgo de accidente para las personas» define el requisito básico de:",
+    "o": [
+      "Utilización, relativo a la funcionalidad.",
+      "Accesibilidad, relativo a la funcionalidad.",
+      "Seguridad de utilización, relativo a la seguridad.",
+      "Seguridad estructural, relativo a la seguridad."
+    ],
+    "c": 2,
+    "exp": "Ley 38/1999, art. 3.1.b.3): «Seguridad de utilización, de tal forma que el uso normal del edificio no suponga riesgo de accidente para las personas» (c). La utilización a secas (a) es un requisito de funcionalidad (a.1): que los espacios y las instalaciones permitan realizar las funciones previstas. La accesibilidad (b) es el a.2 y la seguridad estructural (d), el b.1, sobre daños en los elementos estructurales."
+  },
 ];

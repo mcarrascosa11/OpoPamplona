@@ -141,4 +141,74 @@ export default [
     "c": 2,
     "exp": "Decreto Foral 45/2011, anexo PN8, epígrafe C.3: «Se autorizará exclusivamente una Caseta de ocio, y sus edificaciones auxiliares, o Caseta de aperos por Huerta de ocio». Es una u otra, no las dos: la c) es la INCORRECTA. Las demás son ciertas: «la distancia mínima a linderos de las construcciones será de 3 metros» (a); «No se podrá, en ningún caso, otorgar cédula de habitabilidad a las Casetas de ocio» (b); y las construcciones no podrán «destinarse a vivienda habitual, permanente o temporal» (d) (epígrafe C.5)."
   },
+  {
+    "id": "E51-F11",
+    "tema": "E51",
+    "variante_de": "R-NAV20-063",
+    "q": "Según el anexo PN3 «Áreas de Especial Protección» del Plan de Ordenación Territorial del Área Central (POT 3), aprobado por Decreto Foral 45/2011, de 16 de mayo, la «Zona Fluvial. Sistema de Cauces y Riberas» pertenece a la siguiente subcategoría del suelo no urbanizable de protección:",
+    "o": [
+      "Suelo de prevención de riesgos.",
+      "Suelo de valor ambiental.",
+      "Suelo de valor paisajístico.",
+      "Suelo de valor cultural."
+    ],
+    "c": 1,
+    "exp": "POT 3, anexo PN3, apartado 1: el suelo de valor ambiental agrupa Vegetación de Especial Interés, Conectividad Territorial, Lugares de Especial Interés Geológico, Humedales y Zona Fluvial (b). La trampa es la a): las zonas inundables sí son suelo de prevención de riesgos (art. 22 de la Normativa), pero la zona fluvial se protege por su valor ambiental. En el paisajístico (c) están los paisajes singulares y los naturales; en el cultural (d), los caminos históricos."
+  },
+  {
+    "id": "E51-F12",
+    "tema": "E51",
+    "variante_de": "R-NAV26-006",
+    "q": "Según el anexo PN3 «Áreas de Especial Protección» del Plan de Ordenación Territorial del Área Central (POT 3), aprobado por Decreto Foral 45/2011, de 16 de mayo, ¿cuál de los siguientes lugares no figura entre los paisajes singulares del ámbito?",
+    "o": [
+      "El entorno de la ermita de Santa María de Eunate.",
+      "El enclave de las balsas de Loza e Iza.",
+      "Los robledales de Barbatain, Ordériz y Gulina.",
+      "La Higa de Monreal y Peña Izaga."
+    ],
+    "c": 2,
+    "exp": "POT 3, anexo PN3: los robledales de Quercus robur de Barbatain, Ordériz y Gulina son Vegetación de Especial Interés, es decir, suelo de valor ambiental, no paisajístico (c). Los paisajes singulares del POT 3 son el entorno de Santa María de Eunate (a), la Higa de Monreal y Peña Izaga (d), la Cubeta de Ollo, Peña de Etxauri, el Alto de los Pinos y el enclave de las balsas de Loza e Iza (b)."
+  },
+  {
+    "id": "E51-F13",
+    "tema": "E51",
+    "variante_de": "R-NAV20-058",
+    "q": "Según el anexo PN9 «Paisaje» del Plan de Ordenación Territorial del Área Central (POT 3), aprobado por Decreto Foral 45/2011, de 16 de mayo, son paisajes singulares:",
+    "o": [
+      "Los espacios geográficos cuya estructura refleja los modos tradicionales o actuales de ocupación.",
+      "Los ámbitos inalterados o escasamente intervenidos, de forma reversible, por las actividades humanas.",
+      "Los lugares del medio natural que, por sus valores estéticos o culturales, merecen protección especial.",
+      "Los parajes de excepcional valor identitario por sus méritos patrimoniales, escénicos y simbólicos."
+    ],
+    "c": 3,
+    "exp": "POT, anexo PN9, apartado 5.2.1: «Los paisajes singulares son parajes de excepcional valor identitario por sus méritos patrimoniales, escénicos, religiosos, histórico-culturales y simbólicos» (d). La a) es la definición de los paisajes humanizados, la b) la de los naturales y la c) la del Paisaje Protegido de la Ley Foral 9/1996. Palabra clave de cada uno: singular = identidad; natural = sin intervenir; humanizado = ocupación del espacio."
+  },
+  {
+    "id": "E51-F14",
+    "tema": "E51",
+    "variante_de": "R-NAV26-040",
+    "q": "Según el anexo PN9 «Paisaje» del Plan de Ordenación Territorial del Área Central (POT 3), aprobado por Decreto Foral 45/2011, de 16 de mayo, se entiende por elementos de paisaje:",
+    "o": [
+      "Las estructuras territoriales funcionales dentro de la unidad de paisaje.",
+      "Las partes en las que puede dividirse un componente de paisaje.",
+      "Las grandes unidades geográficas que obedecen a conjuntos geológicos extensos.",
+      "Los fragmentos del territorio de notable magnitud con fisonomía diferenciada."
+    ],
+    "c": 0,
+    "exp": "POT, anexo PN9, apartado 5.1: «Se entiende por elementos de paisaje las estructuras territoriales funcionales dentro de la unidad de paisaje» (a). La b) lo dice al revés: es el componente el que sale de dividir un elemento. La c) es el tipo de paisaje y la d), la unidad de paisaje. De mayor a menor: tipo → unidad → elemento → componente."
+  },
+  {
+    "id": "E51-F15",
+    "tema": "E51",
+    "variante_de": "R-NAV22-070",
+    "q": "Según el anexo PN9 «Paisaje» del Plan de Ordenación Territorial del Área Central (POT 3), aprobado por Decreto Foral 45/2011, de 16 de mayo, para evitar confusiones con la categoría de «Paisaje Cultural» de la Ley Foral 14/2005, los paisajes apreciablemente intervenidos por las personas se denominan en los POT:",
+    "o": [
+      "Paisajes identitarios.",
+      "Paisajes antropizados.",
+      "Paisajes humanizados.",
+      "Paisajes protegidos."
+    ],
+    "c": 2,
+    "exp": "POT, anexo PN9, apartado 2.2.3: se adopta la expresión «paisajes humanizados» para los paisajes que, con independencia de su valor, hayan sido apreciablemente intervenidos por las personas (c). Se dividen en agropecuarios, forestales, urbanos y mixtos. El Paisaje Protegido (d) es una figura de la Ley Foral 9/1996 de espacios naturales. Las a) y b) no son denominaciones del anexo para ese grupo."
+  },
 ];
