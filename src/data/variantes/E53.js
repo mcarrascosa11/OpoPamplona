@@ -169,4 +169,116 @@ export default [
     "c": 0,
     "exp": "NUG del Plan Municipal, art. 28, apartado 9 bis: la suma de esas superficies construidas «no podrá superar los 200 m2» (a), y en esas circunstancias solo puede haber un establecimiento de Residencia Eventual. Los 400 de la d) son la distancia, en metros, que deben guardar los locales de apuestas y de juego (apartado 21). 250 y 300 m² no figuran en el artículo."
   },
+  {
+    "id": "E53-F13",
+    "tema": "E53",
+    "variante_de": "E53-61",
+    "q": "Según la Normativa Urbanística General del Plan Municipal de Pamplona (Texto Refundido aprobado por Acuerdo del Ayuntamiento de Pamplona de 18 de enero de 2008, con la modificación de 2013), la práctica de deportes organizados en suelo no urbanizable es una actividad:",
+    "o": [
+      "Autorizable en el suelo de alto valor para el cultivo y en el de mediano valor.",
+      "Prohibida en el suelo de alto valor para el cultivo y en el de mediano valor.",
+      "Autorizable en el suelo de alto valor para el cultivo y prohibida en el de mediano.",
+      "Prohibida en el suelo de alto valor para el cultivo y autorizable en el de mediano."
+    ],
+    "c": 3,
+    "exp": "NUG, arts. 66 y 67: en el suelo de alto valor para el cultivo se prohíben «la práctica de deportes organizados y las acampadas prolongadas»; en el de mediano valor, las dos son autorizables (d). Cuanto más valor tiene el suelo, más se prohíbe. Lo que sí es autorizable en el de alto valor son las acampadas de un día y las actividades comerciales ambulantes."
+  },
+  {
+    "id": "E53-F14",
+    "tema": "E53",
+    "variante_de": "E53-55",
+    "q": "Conforme a lo establecido en el artículo 65 de la Normativa Urbanística General del Plan Municipal de Pamplona, en el suelo forestal de especial protección está prohibida la siguiente actividad no constructiva:",
+    "o": [
+      "Las actividades científicas y divulgativas.",
+      "El pastoreo.",
+      "La apertura de pistas o caminos.",
+      "Todas las respuestas anteriores son correctas."
+    ],
+    "c": 1,
+    "exp": "NUG, art. 65.B: en el forestal de especial protección se prohíben, entre otras, la explotación minera, la roturación y la actividad agropecuaria, el pastoreo (b), el aprovechamiento maderero, las cortas a hecho y los deportes organizados y acampadas. Las actividades científicas y divulgativas (a) y la apertura de pistas o caminos (c) son autorizables, así que la d) es falsa. En el forestal natural (65.A) el pastoreo solo se prohíbe en zonas plantadas con menos de 10 años."
+  },
+  {
+    "id": "E53-F15",
+    "tema": "E53",
+    "variante_de": "E53-41",
+    "q": "Conforme a lo establecido en el artículo 28 de la Normativa Urbanística General del Plan Municipal de Pamplona, los locales destinados a establecimientos de apuestas deberán mantener una distancia mínima de 400 m respecto de:",
+    "o": [
+      "Los centros educativos y culturales.",
+      "Los centros deportivos y recreativos.",
+      "Otros locales de apuestas, bingos o casinos.",
+      "Todas las respuestas anteriores son correctas."
+    ],
+    "c": 3,
+    "exp": "NUG, art. 28.21 (modificación de 2021): 400 m «respecto de centros educativos, culturales, deportivos y recreativos» (a y b), y la distancia «se mantendrá también entre los propios locales de apuestas, juego con dinero, bingos y/o casinos» (c). Por eso d). Se aplica igual a la ampliación de los que ya existen y se mide por espacio de uso público, con la línea quebrada mínima entre fachadas."
+  },
+  {
+    "id": "E53-F16",
+    "tema": "E53",
+    "variante_de": "E53-60",
+    "q": "Conforme a lo establecido en el artículo 28 de la Normativa Urbanística General del Plan Municipal de Pamplona, en las Zonas Comerciales de Centralidad definidas en el plano 22, salvo en los lugares previstos en los planes especiales vigentes, no se permiten en planta baja los usos de:",
+    "o": [
+      "Vivienda, Residencia Comunitaria y Residencia Eventual.",
+      "Vivienda, Residencia Comunitaria y Oficinas.",
+      "Vivienda, Residencia Eventual y Garaje.",
+      "Residencia Comunitaria, Residencia Eventual y Dotaciones."
+    ],
+    "c": 0,
+    "exp": "NUG, art. 28.18: en las Zonas Comerciales de Centralidad «no se permiten en planta baja los siguientes usos: Vivienda, Residencia Comunitaria y Residencia Eventual» (a). Son los tres usos en los que se duerme; oficinas (b), garaje (c) y dotaciones (d) no están en ese apartado. En las Zonas de Relevancia Comercial (28.19) esos mismos tres sí se permiten, mientras no ocupen más del 50 % de los frentes de la unidad básica."
+  },
+  {
+    "id": "E53-F17",
+    "tema": "E53",
+    "variante_de": "E53-74",
+    "q": "Conforme a lo establecido en el artículo 31 de la Normativa Urbanística General del Plan Municipal de Pamplona, en las actuaciones distintas de los planeamientos que el Plan incorpora, una parcela con uso exclusivo «Comercial» u «Oficinas» ejecutará, salvo mayor exigencia, una plaza de aparcamiento por cada:",
+    "o": [
+      "50 m² construidos.",
+      "75 m² construidos.",
+      "100 m² construidos.",
+      "200 m² construidos."
+    ],
+    "c": 1,
+    "exp": "NUG, art. 31.B.3: «una plaza de aparcamiento por cada 75 m2 construidos» (b). Los 100 m² (c) son la cifra de los planeamientos que el Plan incorpora (31.A.3) y también la de los usos no residenciales en parcelas con vivienda; los 200 m² (d), la de las parcelas de uso exclusivo industrial (31.B.4). En vivienda, el mismo cambio: 1 plaza por vivienda en lo incorporado y 1,3 en el resto."
+  },
+  {
+    "id": "E53-F18",
+    "tema": "E53",
+    "variante_de": "E53-39",
+    "q": "Conforme a lo establecido en el artículo 31 de la Normativa Urbanística General del Plan Municipal de Pamplona, las plazas de aparcamiento legalmente existentes en las parcelas privadas del suelo urbano consolidado por la urbanización:",
+    "o": [
+      "No podrán eliminarse.",
+      "Podrán eliminarse si el edificio pierde el uso residencial.",
+      "No podrán sustituirse por otros usos.",
+      "Las respuestas a) y c) son correctas."
+    ],
+    "c": 3,
+    "exp": "NUG, art. 31.G: en esas parcelas «no podrán eliminarse plazas de aparcamiento legalmente existentes ni sustituirse por otros usos» (a y c; por eso d). El apartado no prevé la excepción de la b). También se aplica al suelo que esté en proceso de ser urbano consolidado por el desarrollo del planeamiento."
+  },
+  {
+    "id": "E53-F19",
+    "tema": "E53",
+    "variante_de": "E53-29",
+    "q": "Conforme a lo establecido en el artículo 6 de la Normativa Urbanística General del Plan Municipal de Pamplona, el Ayuntamiento deberá solicitar informe técnico sobre la conveniencia de la revisión del Plan, entre otros casos, cuando la población de derecho de Pamplona haya alcanzado los:",
+    "o": [
+      "200.000 habitantes.",
+      "225.000 habitantes.",
+      "250.000 habitantes.",
+      "300.000 habitantes."
+    ],
+    "c": 0,
+    "exp": "NUG, art. 6.a): «Que la población de Pamplona haya alcanzado los 200.000 habitantes “de derecho”» (a). Los otros dos casos van con el 75 %: licencia de edificación concedida al 75 % de las nuevas viviendas en suelo urbanizable, y ocupado el 75 % del suelo comercial y de actividad económica. Ojo: no obliga a revisar el Plan, obliga a pedir el informe y a adoptar después un acuerdo plenario."
+  },
+  {
+    "id": "E53-F20",
+    "tema": "E53",
+    "variante_de": "E53-27",
+    "q": "Conforme a lo establecido en el artículo 4 de la Normativa Urbanística General del Plan Municipal de Pamplona, con carácter general, la contradicción entre las determinaciones gráficas y escritas del Plan se resolverá en favor de:",
+    "o": [
+      "Las determinaciones escritas, por ser las que tienen valor normativo.",
+      "Las determinaciones gráficas, por ser las de mayor detalle.",
+      "La determinación más coherente con los objetivos y finalidades del Plan.",
+      "La determinación más favorable para los propietarios del suelo."
+    ],
+    "c": 2,
+    "exp": "NUG, art. 4: la contradicción «se resolverá en favor de aquella determinación que guarde mayor coherencia con los objetivos y finalidades de dicho Plan Municipal» (c). No manda el texto sobre el plano (a) ni al revés (b). La regla especial es para aprovechamientos, cesiones, beneficios y cargas: la interpretación más extensiva para las cesiones y cargas y la más restrictiva para los aprovechamientos privativos, lo contrario de la d)."
+  },
 ];
