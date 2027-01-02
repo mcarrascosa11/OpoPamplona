@@ -29,4 +29,18 @@ export default [
     "c": 3,
     "exp": "Ley Foral 4/2022, de 22 de marzo, de Cambio Climático y Transición Energética, art. 64 (adaptación al cambio climático en el medio urbano): menciona de forma expresa los SUDS (d). La Ley Foral 10/1988 (a) aparece en el mismo capítulo por otra cosa: ampara el Plan Director del Ciclo Integral del Agua de Uso Urbano 2019-2030. Las leyes de actividades con incidencia ambiental (b) y de residuos (c) no están en ese marco regulatorio."
   },
+  {
+    "id": "E59-F03",
+    "tema": "E59",
+    "variante_de": "E59-06",
+    "q": "De acuerdo con el marco regulatorio europeo que recoge la guía «Recomendaciones básicas. Diseño de SUDS en Navarra» (NILSA, febrero de 2023), la evaluación y gestión de los riesgos de inundación es el objeto de la:",
+    "o": [
+      "Directiva 91/271/CEE.",
+      "Directiva 2000/60/CE.",
+      "Directiva 2006/118/CE.",
+      "Directiva 2007/60/CE."
+    ],
+    "c": 3,
+    "exp": "Directiva 2007/60/CE, relativa a la evaluación y gestión de los riesgos de inundación (d). Las otras: 91/271/CEE, tratamiento de aguas residuales urbanas (a); 2000/60/CE, Directiva Marco del Agua (b); 2006/118/CE, contaminación de acuíferos (c). Falta una de las cinco que cita la guía: la 2006/7/CE, de aguas de baño. La de inundaciones es la más reciente."
+  },
 ];

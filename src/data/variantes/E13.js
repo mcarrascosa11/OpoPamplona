@@ -127,4 +127,32 @@ export default [
     "c": 1,
     "exp": "LF 10/2010, art. 3 bis.3: la satisfacción del derecho es directamente exigible «ante la Administración de la Comunidad Foral de Navarra» (b). El empadronamiento sirve para saber quién tiene el derecho (3 bis.1), pero no obliga al Ayuntamiento (a y d). La Bolsa de alquiler (c) es otro instrumento de la ley (art. 13), no la garantía de este artículo."
   },
+  {
+    "id": "E13-F10",
+    "tema": "E13",
+    "variante_de": "E13-17",
+    "q": "Conforme a lo establecido en el artículo 34.3 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, la competencia para otorgar cédulas de habitabilidad será delegable en:",
+    "o": [
+      "Las mancomunidades.",
+      "Los colegios profesionales.",
+      "Los ayuntamientos.",
+      "Ninguna de las respuestas anteriores es correcta."
+    ],
+    "c": 2,
+    "exp": "Ley Foral 10/2010, art. 34.3: «La competencia para otorgar cédulas de habitabilidad será delegable en los Ayuntamientos» (c). Por eso la d) es falsa. El artículo no menciona las mancomunidades (a) ni los colegios profesionales (b)."
+  },
+  {
+    "id": "E13-F11",
+    "tema": "E13",
+    "variante_de": "R-NAV23-077",
+    "q": "Conforme a lo establecido en el artículo 34.9 de la Ley Foral 10/2010, de 10 de mayo, del Derecho a la Vivienda en Navarra, no procederá la concesión o renovación de la cédula de habitabilidad, con independencia de la titularidad del edificio, cuando este tenga realizado el Informe de Evaluación de Edificios con el resultado de:",
+    "o": [
+      "Exclusivamente No apto.",
+      "No apto o No apto provisionalmente.",
+      "No apto provisionalmente o Apto con deficiencias leves.",
+      "No apto, No apto provisionalmente o Apto con deficiencias leves."
+    ],
+    "c": 1,
+    "exp": "Ley Foral 10/2010, art. 34.9: no procede la cédula «cuando el edificio, con independencia de su titularidad, tenga realizado el Informe de Evaluación de Edificios con el resultado de No apto o No apto provisionalmente» (b). «Apto con deficiencias leves» sí permite la cédula (c y d falsas). Dos reglas distintas: con un solo propietario hay que presentar un informe apto cuando sea exigible; con cualquier titularidad, un no apto bloquea la cédula."
+  },
 ];

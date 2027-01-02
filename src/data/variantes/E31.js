@@ -253,4 +253,32 @@ export default [
     "c": 0,
     "exp": "DFL 1/2017, art. 157.2.c): el agente urbanizador es un sistema de actuación privada, con la compensación y la reparcelación voluntaria (a). Los tres de actuación pública son la cooperación (b), la ejecución forzosa (c) y la expropiación (d) (art. 157.3)."
   },
+  {
+    "id": "E31-F19",
+    "tema": "E31",
+    "variante_de": "R-EST22-051",
+    "q": "Conforme a lo establecido en el artículo 139.2 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, los gastos de urbanización se distribuirán entre los propietarios proporcionalmente:",
+    "o": [
+      "A la superficie de las fincas que aporten.",
+      "Al valor catastral de las fincas que aporten.",
+      "Al número de parcelas que se les adjudiquen.",
+      "Al aprovechamiento que les corresponda."
+    ],
+    "c": 3,
+    "exp": "DFL 1/2017, art. 139.2: «Los gastos de urbanización se distribuirán entre los propietarios proporcionalmente al aprovechamiento que les corresponda» (d). Si el proyecto de urbanización tiene fases, también se reparten entre ellas según su aprovechamiento. Ni la superficie aportada (a), ni el valor catastral (b), ni el número de parcelas (c) son el criterio de este artículo."
+  },
+  {
+    "id": "E31-F20",
+    "tema": "E31",
+    "variante_de": "R-NAV20-035",
+    "q": "Conforme a lo establecido en el artículo 139.3 del Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el texto refundido de la Ley Foral de Ordenación del Territorio y Urbanismo, el pago de los gastos de urbanización podrá realizarse, previo acuerdo con los propietarios interesados, cediendo éstos:",
+    "o": [
+      "Terrenos edificables, gratuitamente y libres de cargas.",
+      "Terrenos dotacionales, gratuitamente y libres de cargas.",
+      "Terrenos edificables, con las cargas que los graven.",
+      "Terrenos dotacionales, con las cargas que los graven."
+    ],
+    "c": 0,
+    "exp": "DFL 1/2017, art. 139.3: el pago puede hacerse «cediendo éstos, gratuitamente y libres de cargas, terrenos edificables en la proporción que se estime suficiente para compensarlos» (a). Tienen que ser edificables: el artículo no habla de terrenos dotacionales (b y d). Y libres de cargas, no con ellas (c). Hace falta acuerdo previo con los propietarios."
+  },
 ];

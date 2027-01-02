@@ -57,4 +57,32 @@ export default [
     "c": 2,
     "exp": "DB-SI, SI 4, tabla 1.1, uso Pública concurrencia: el sistema de alarma se exige «Si la ocupación excede de 500 personas» (y debe ser apto para emitir mensajes por megafonía), y el sistema de detección de incendio, «Si la superficie construida excede de 1000 m²». Con 600 personas hace falta sistema de alarma y con 800 m² no hace falta sistema de detección (c). La a) y la b) exigen la detección como si el umbral fuera de 500 m², que en este uso es el de las bocas de incendio equipadas. La b) y la d) prescinden de la alarma, que en Pública concurrencia depende de la ocupación y no de la superficie."
   },
+  {
+    "id": "E3-F05",
+    "tema": "E3",
+    "variante_de": "R-ATUPNA25-011",
+    "q": "Conforme al apartado 4.1 de la Sección SI 3 del Documento Básico SI «Seguridad en caso de incendio» del Código Técnico de la Edificación, cuando deban existir varias escaleras y estas sean no protegidas y no compartimentadas, para calcular su capacidad de evacuación:",
+    "o": [
+      "Debe considerarse inutilizada en su totalidad alguna de ellas.",
+      "Debe considerarse inutilizada la mitad de la anchura de cada una.",
+      "Deben considerarse inutilizadas todas menos la más ancha.",
+      "No es preciso suponer inutilizada en su totalidad ninguna de ellas."
+    ],
+    "c": 0,
+    "exp": "CTE DB-SI, SI 3, apartado 4.1.2: cuando las escaleras son no protegidas y no compartimentadas, «debe considerarse inutilizada en su totalidad alguna de ellas, bajo la hipótesis más desfavorable» (a). La d) es la regla de las otras: con escaleras protegidas, especialmente protegidas o compartimentadas como los sectores de incendio, no es preciso suponer inutilizada ninguna en su totalidad. Las b) y c) no están en el DB."
+  },
+  {
+    "id": "E3-F06",
+    "tema": "E3",
+    "variante_de": "R-ATUPNA25-013",
+    "q": "Según la tabla 4.1 de la Sección SI 3 del Documento Básico SI «Seguridad en caso de incendio» del Código Técnico de la Edificación, ¿qué anchura mínima resulta del cálculo para una escalera no protegida prevista para la evacuación descendente de 240 personas?",
+    "o": [
+      "1,00 m.",
+      "1,20 m.",
+      "1,50 m.",
+      "1,60 m."
+    ],
+    "c": 2,
+    "exp": "CTE DB-SI, SI 3, tabla 4.1: escalera no protegida para evacuación descendente, A ≥ P / 160; 240 / 160 = 1,50 m (c). Los 1,20 m (b) salen de dividir entre 200, que es la fórmula de puertas, pasos, pasillos y rampas. 1,00 m (a) es el mínimo general de los pasillos y 1,60 m (d) no sale de ninguna fórmula. Regla: se baja más despacio que se anda, 160 en escaleras y 200 en llano."
+  },
 ];

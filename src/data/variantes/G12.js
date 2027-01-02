@@ -29,4 +29,18 @@ export default [
     "c": 1,
     "exp": "Estrategia 2030, Plan de Acción, LE4: sus metas son incrementar la superficie permeable del municipio y reducir el consumo de agua potable por debajo de 100 litros por habitante y día (b). Entre sus acciones están la estrategia de drenaje urbano sostenible, terminar las redes separativas y usar aguas grises. Las otras cifras no figuran en la línea."
   },
+  {
+    "id": "G12-F03",
+    "tema": "G12",
+    "variante_de": "G12-07",
+    "q": "Según la Estrategia de Transición Energética y Cambio Climático 2030 del Ayuntamiento de Pamplona, el objetivo de eficiencia energética para 2030 es una mejora, respecto al escenario futuro tendencial (BAU), del:",
+    "o": [
+      "16 %.",
+      "32,5 %.",
+      "37 %.",
+      "39 %."
+    ],
+    "c": 3,
+    "exp": "ETEyCC 2030, objetivos de mitigación: eficiencia energética, 39 % de mejora respecto al escenario BAU (d). Los otros números son de la misma Estrategia, pero de otra cosa: 16 % (a) son las renovables del escenario tendencial, 32,5 % (b) la eficiencia del Marco 2030 europeo y 37 % (c) el objetivo de renovables de Pamplona. Los tres objetivos de Pamplona juntos: 64 % emisiones, 39 % eficiencia, 37 % renovables."
+  },
 ];
